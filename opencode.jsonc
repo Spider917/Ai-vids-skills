@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "tokenrouter/deepseek/deepseek-v4.1-flash:free",
+  "providers": {
+    "tokenrouter": {
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.sandbase.ai",
+        "apiKey": "{env:TOKENROUTER_API_KEY}"
+      },
+      "models": {
+        "deepseek/deepseek-v4.1-flash:free": {
+          "name": "DeepSeek V4.1 Flash (Free)"
+        }
+      }
+    }
+  }
+}
