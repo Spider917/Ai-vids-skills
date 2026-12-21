@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phistory Studio — turn a topic into a finished AI Short with reusable video skills, an ideas-to-topics engine and a live render preview.">
+  <meta name="theme-color" content="#11130f">
+  <title>Phistory Studio — AI Video Workbench</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311130f'/%3E%3Cpath d='M22 16h16c8 0 13 5 13 12s-5 12-13 12h-6v8H22V16zm10 8v8h5c3 0 5-1.5 5-4s-2-4-5-4h-5z' fill='%23f1542f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-phase="idle">
+
+  <a class="skip-link" href="#studio">Skip to the studio</a>
+
+  <!-- ───────────────────────────── TOP BAR ───────────────────────────── -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Phistory Studio home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M8 5.5h7.2c3.7 0 6 2.2 6 5.5s-2.3 5.5-6 5.5H11v6H8v-17Zm3 3v5h3.8c1.8 0 3-.9 3-2.5s-1.2-2.5-3-2.5H11Z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-word">PHISTORY <span>STUDIO</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link is-active" href="#studio" data-nav="studio">Studio</a>
+      <a class="nav-link" href="#ideas" data-nav="ideas">Ideas Lab</a>
+      <a class="nav-link" href="#shelf" data-nav="shelf">Render Shelf</a>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="engine-pill" title="Rendering runs in local demo mode">
+        <i aria-hidden="true"></i> Preview engine
+      </span>
+      <a class="channel-chip" href="#shelf" aria-label="Phistory channel, jump to render shelf">
+        <span class="avatar" aria-hidden="true">P</span>
+        <span class="channel-text"><b>Phistory</b><small>@Ph.istory</small></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ───────────────────────────── HERO ───────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span> AI VIDEO WORKBENCH <span class="slash">/</span> <span class="eyebrow-muted">BUILT FOR PHISTORY</span></p>
+        <h1 id="hero-title"><span class="h1-line">Type an idea.</span> <em>Get a finished Short.</em></h1>
+        <p class="lede">Pick a skill, hand it a topic, and watch the studio research, script, narrate and render it — while every source and frame gets checked along the way.</p>
+      </div>
+
+      <aside class="hero-board" aria-label="Studio at a glance">
+        <div class="hero-board-top">
+          <span class="mini-label">TODAY IN THE STUDIO</span>
+          <span class="live-pill"><i aria-hidden="true"></i> LIVE</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>01</strong><span>skill ready<br>to render</span></div>
+          <div class="hero-stat"><strong>99</strong><span>film styles<br>in beta</span></div>
+          <div class="hero-stat"><strong>~40s</strong><span>finished<br>runtime</span></div>
+        </div>
+        <a class="hero-latest" href="#shelf">
+          <span class="hero-latest-thumb"><img src="assets/img/frame-sabah.jpg" alt="Map frame from the Sabah claim Short" width="209" height="376" loading="lazy"></span>
+          <span class="hero-latest-copy">
+            <span class="mini-label">LATEST CUT</span>
+            <b>Where did the Philippines' claim on Sabah come from?</b>
+            <small>Map Shorts · 00:42 · watch in preview <span aria-hidden="true">→</span></small>
+          </span>
+        </a>
+      </aside>
+    </section>
+
+    <!-- ───────────────────────────── STUDIO ───────────────────────────── -->
+    <section class="workspace" id="studio" aria-label="Create a video">
+      <div class="workspace-grid">
+
+        <!-- LEFT: CONTROLS -->
+        <div class="controls">
+
+          <!-- 01 · SKILL -->
+          <section class="panel" aria-labelledby="skill-heading">
+            <header class="panel-head">
+              <span class="step-no" aria-hidden="true">01</span>
+              <div class="panel-head-copy">
+                <h2 id="skill-heading">Choose a skill</h2>
+                <p>Each skill is a full crew in a folder: research, script, voice, edit and QA.</p>
+              </div>
+              <span class="panel-aside">2 installed</span>
+            </header>
+
+            <div class="skill-grid" role="radiogroup" aria-label="Video skill">
+              <div class="skill-card is-selected" role="radio" aria-checked="true" tabindex="0" data-skill="map-shorts">
+                <div class="skill-top">
+                  <span class="skill-icon skill-icon-map" aria-hidden="true">
+                    <svg viewBox="0 0 44 44" fill="none">
+                      <path d="M7 12.5 16.5 9l11 3.5L36 9v22.5L27.5 35l-11-3.5L7 35V12.5Z" fill="#17392E" stroke="#F5EFE2" stroke-width="1.6" stroke-linejoin="round"/>
+                      <path d="M16.5 9v22.5M27.5 12.5V35" stroke="#F5EFE2" stroke-width="1.4" opacity=".55"/>
+                      <path d="M10.5 24c3.8-4.4 7.6-2.2 10.5.4 3 2.6 6.8 4.4 12.5.4" stroke="#F1B23F" stroke-width="1.8" stroke-linecap="round"/>
+                      <circle cx="30" cy="14.5" r="4.6" fill="#F1542F"/>
+                      <circle cx="30" cy="14.5" r="1.7" fill="#FFF8EA"/>
+                    </svg>
+                  </span>
+                  <span class="badge badge-live">READY</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </div>
+                <h3>Map Shorts Studio</h3>
+                <p>Researched geography &amp; map-animation Shorts. Hook first, source checked, rendered end to end.</p>
+                <div class="skill-tags">
+                  <span>9:16</span><span>1080p</span><span>&lt; 45 sec</span><span>No API key</span>
+                </div>
+                <div class="skill-foot">
+                  <button type="button" class="skill-link" data-brief="map-shorts">Skill brief <span aria-hidden="true">↗</span></button>
+                  <span class="skill-version">v1.0 · 6 stages</span>
+                </div>
+              </div>
+
+              <div class="skill-card" role="radio" aria-checked="false" tabindex="-1" data-skill="lemo-opuscar">
+                <div class="skill-top">
+                  <span class="skill-icon skill-icon-lemo" aria-hidden="true">
+                    <span class="lemo-99">99</span>
+                    <svg viewBox="0 0 44 44" fill="none"><path d="M31 9.5 33.1 14.9 38.5 17 33.1 19.1 31 24.5 28.9 19.1 23.5 17 28.9 14.9 31 9.5Z" fill="#F1542F"/><path d="M11 27.5 12.4 31.1 16 32.5 12.4 33.9 11 37.5 9.6 33.9 6 32.5 9.6 31.1 11 27.5Z" fill="#F1B23F"/></svg>
+                  </span>
+                  <span class="badge badge-beta">BETA</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </div>
+                <h3>Lemo Opuscar</h3>
+                <p>Code-drawn films in 99 art styles. Pick a look, bring a story, get a widescreen film with an original score.</p>
+                <div class="skill-tags">
+                  <span>16:9</span><span>24 fps</span><span>99 styles</span><span>Code-drawn</span>
+                </div>
+                <div class="skill-foot">
+                  <button type="button" class="skill-link" data-brief="lemo-opuscar">Skill brief <span aria-hidden="true">↗</span></button>
+                  <span class="skill-version">beta · 6 stages</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 · TOPIC -->
+          <section class="panel" id="topic-panel" aria-labelledby="topic-heading">
+            <header class="panel-head">
+              <span class="step-no" aria-hidden="true">02</span>
+              <div class="panel-head-copy">
+                <h2 id="topic-heading">Set the topic</h2>
+                <p>One line is enough. A sharp question or a bold claim works best.</p>
+              </div>
+              <button type="button" class="text-btn" id="random-topic">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>
+                Surprise me
+              </button>
+            </header>
+
+            <div class="topic-field" id="topic-field">
+              <label class="sr-only" for="topic-input">Video topic</label>
+              <textarea id="topic-input" rows="2" maxlength="160" spellcheck="true" placeholder="e.g. Why does Russia own a tiny piece of land between Poland and Lithuania?"></textarea>
+              <div class="topic-foot">
+                <span class="topic-hint" id="topic-hint">Be specific — a question or a bold claim gives the script its hook.</span>
+                <span class="topic-counter"><b id="topic-count">0</b>/160</span>
+              </div>
+            </div>
+
+            <div class="chips-row" aria-label="Topic suggestions">
+              <span class="chips-label">Try one</span>
+              <button type="button" class="chip topic-chip" data-topic="Why does Russia own a tiny piece of land between Poland and Lithuania?">Kaliningrad's odd border</button>
+              <button type="button" class="chip topic-chip" data-topic="Which country has the most time zones?">Most time zones</button>
+              <button type="button" class="chip topic-chip" data-topic="What if the Moon disappeared tomorrow?">No Moon what-if</button>
+              <button type="button" class="chip topic-chip" data-topic="The true size of Africa compared with the world">True size of Africa</button>
+            </div>
+
+            <details class="fine-tune" id="fine-details">
+              <summary>
+                <span class="fine-title"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="17" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg> Fine-tune the output</span>
+                <span class="summary-meta" id="settings-summary">Christopher · Auto length · Captions on</span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="fine-body">
+                <div class="fine-grid">
+                  <label class="field">
+                    <span class="field-label">Narrator voice</span>
+                    <span class="select-wrap">
+                      <select id="voice-select">
+                        <option value="Christopher · Confident">Christopher · Confident</option>
+                        <option value="Andrew · Natural">Andrew · Natural</option>
+                        <option value="Brian · Upbeat">Brian · Upbeat</option>
+                        <option value="Ava · Warm">Ava · Warm</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </label>
+                  <div class="field">
+                    <span class="field-label" id="length-label">Target length</span>
+                    <div class="pill-select" role="group" aria-labelledby="length-label" id="length-pills">
+                      <button type="button" class="pill-btn is-active" data-length="auto" aria-pressed="true">Auto</button>
+                      <button type="button" class="pill-btn" data-length="30" aria-pressed="false">30 sec</button>
+                      <button type="button" class="pill-btn" data-length="45" aria-pressed="false">45 sec</button>
+                    </div>
+                  </div>
+                  <label class="field field-style" id="style-row" hidden>
+                    <span class="field-label">Film style</span>
+                    <span class="select-wrap">
+                      <select id="style-select">
+                        <option value="art-deco">Art Deco</option>
+                        <option value="neon-tubes">Neon Tubes</option>
+                        <option value="watercolor">Watercolor Brush</option>
+                        <option value="swiss-motion">Swiss Motion Graphics</option>
+                        <option value="blueprint">Engineering Blueprint</option>
+                        <option value="satellite-briefing">Satellite Briefing</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </label>
+                </div>
+                <div class="toggle-row">
+                  <label class="switch">
+                    <input type="checkbox" id="captions-toggle" checked>
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="switch-copy"><b>Burned-in captions</b><small>Karaoke-style, timed to the voice</small></span>
+                  </label>
+                  <label class="switch">
+                    <input type="checkbox" id="music-toggle" checked>
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="switch-copy"><b>Music &amp; sound design</b><small>Score, whooshes and hits mixed under the voice</small></span>
+                  </label>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <!-- CREATE BAR -->
+          <div class="create-bar">
+            <div class="create-bar-copy">
+              <span class="create-kicker">READY WHEN YOU ARE</span>
+              <p id="create-summary">Map Shorts Studio · 9:16 · ~42 sec · Christopher voice</p>
+            </div>
+            <button type="button" class="btn btn-accent btn-create" id="create-btn">
+              <span class="btn-create-label" id="create-btn-label">Create video</span>
+              <span class="btn-create-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: PREVIEW -->
+        <aside class="preview-panel" id="preview-panel" aria-labelledby="preview-heading">
+          <header class="preview-head">
+            <div class="preview-head-left">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <h2 id="preview-heading">Preview</h2>
+              <span class="preview-state" id="preview-state">STANDBY</span>
+            </div>
+            <span class="preview-time" id="preview-time">00:00 / 00:42</span>
+          </header>
+
+          <div class="stage" id="stage" data-mode="idle" data-aspect="portrait">
+            <span class="crop-mark crop-tl" aria-hidden="true"></span>
+            <span class="crop-mark crop-tr" aria-hidden="true"></span>
+            <span class="crop-mark crop-bl" aria-hidden="true"></span>
+            <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+            <div class="stage-rail stage-rail-left" aria-hidden="true">
+              <span>9:16</span><i></i><span>1080 × 1920</span>
+            </div>
+            <div class="stage-rail stage-rail-right" aria-hidden="true">
+              <span>AI LOOKUP</span><i></i><span>BLURRED UNTIL RENDER</span>
+            </div>
+
+            <div class="device" id="device">
+              <span class="device-island" aria-hidden="true"></span>
+              <div class="device-screen" id="screen">
+
+                <!-- IDLE -->
+                <div class="screen-layer screen-idle" id="screen-idle">
+                  <img class="idle-img" id="idle-img" src="assets/img/lookup-2.jpg" alt="" width="324" height="640">
+                  <div class="idle-shade" aria-hidden="true"></div>
+                  <div class="idle-top">
+                    <span class="idle-brand">PHISTORY <i>ORIGINAL</i></span>
+                    <span class="idle-ratio" id="idle-ratio">9:16</span>
+                  </div>
+                  <div class="idle-copy">
+                    <span class="idle-kicker" id="idle-kicker">MAP SHORTS STUDIO</span>
+                    <h3 class="idle-title" id="idle-title">Your next Short</h3>
+                    <p class="idle-hint" id="idle-hint">Set a topic, then press Create video.</p>
+                  </div>
+                  <div class="idle-bottom">
+                    <span class="idle-fake-line"></span>
+                    <span class="idle-fake-line short"></span>
+                  </div>
+                </div>
+
+                <!-- GENERATING -->
+                <div class="screen-layer screen-generating" id="screen-generating" aria-hidden="true">
+                  <div class="blur-stack" id="blur-stack"></div>
+                  <div class="gen-shade" aria-hidden="true"></div>
+                  <div class="scan-line" aria-hidden="true"></div>
+
+                  <div class="gen-top">
+                    <span class="gen-chip"><i aria-hidden="true"></i> AI LOOKUP</span>
+                    <span class="gen-count" id="gen-step-count">01 / 06</span>
+                  </div>
+
+                  <div class="gen-center">
+                    <div class="gen-ring" aria-hidden="true">
+                      <svg viewBox="0 0 100 100">
+                        <circle class="ring-track" cx="50" cy="50" r="42"></circle>
+                        <circle class="ring-fill" id="gen-ring-fill" cx="50" cy="50" r="42"></circle>
+                      </svg>
+                      <span class="gen-percent" id="gen-percent">0%</span>
+                    </div>
+                    <p class="gen-stage" id="gen-stage">Reading the brief</p>
+                    <p class="gen-sub" id="gen-sub">Warming up the studio…</p>
+                  </div>
+
+                  <div class="gen-bottom">
+                    <div class="gen-progress" role="progressbar" aria-label="Render progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gen-progress">
+                      <div class="gen-progress-fill" id="gen-fill"></div>
+                    </div>
+                    <div class="gen-meta">
+                      <span id="gen-eta">~14s left</span>
+                      <span id="gen-bar-step">Step 1 of 6</span>
+                    </div>
+                  </div>
+
+                  <div class="gen-caption" aria-hidden="true">
+                    <span class="gen-caption-chip" id="gen-caption-chip">Finding the imagery…</span>
+                  </div>
+                </div>
+
+                <!-- READY -->
+                <div class="screen-layer screen-ready" id="screen-ready" aria-hidden="true">
+                  <video id="result-video" playsinline loop muted preload="metadata" poster="assets/img/demo-poster.jpg">
+                    <source src="assets/demo-sabah.mp4" type="video/mp4">
+                  </video>
+
+                  <div class="ready-still" id="ready-still" hidden>
+                    <img id="ready-still-img" src="assets/img/styles/art-deco-poster.webp" alt="">
+                    <div class="ready-still-shade" aria-hidden="true"></div>
+                    <div class="ready-still-copy">
+                      <span id="ready-kicker">ART DECO · LEMO OPUSCAR</span>
+                      <b id="ready-title">Your film title</b>
+                    </div>
+                  </div>
+
+                  <div class="ready-top">
+                    <span class="ready-badge" id="ready-badge">✓ RENDER COMPLETE</span>
+                    <button type="button" class="ready-sound" id="sound-btn" aria-pressed="false">Sound on</button>
+                  </div>
+
+                  <button type="button" class="play-toggle" id="play-toggle" aria-label="Play preview video">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                  </button>
+
+                  <div class="playback" id="playback-bar">
+                    <div class="playback-track"><div class="playback-fill" id="playback-fill"></div></div>
+                    <span class="playback-time" id="playback-time">00:00 / 00:42</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="stage-caption" id="stage-caption">Preview · sample imagery from the shelf</div>
+          </div>
+
+          <div class="result-bar" id="result-bar" hidden>
+            <div class="result-copy">
+              <span class="mini-label">FINAL CUT</span>
+              <b id="result-title">Title</b>
+              <small id="result-meta">Map Shorts · 9:16 · 00:42</small>
+            </div>
+            <div class="result-actions" id="result-actions"></div>
+          </div>
+
+          <div class="pipeline">
+            <div class="pipeline-head">
+              <span class="mini-label">PRODUCTION PIPELINE</span>
+              <span class="pipeline-summary" id="pipeline-summary">6 stages · ~14 sec demo</span>
+            </div>
+            <ol class="pipeline-list" id="pipeline-list"></ol>
+          </div>
+
+          <footer class="preview-foot">
+            <span class="preview-note" id="preview-note">Demo renderer — plays the finished Sabah clip as the final output.</span>
+            <button type="button" class="text-btn preview-reset" id="preview-reset" hidden>Cancel render</button>
+          </footer>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── IDEAS LAB ───────────────────────────── -->
+    <section class="ideas" id="ideas" aria-labelledby="ideas-heading">
+      <div class="ideas-noise" aria-hidden="true"></div>
+      <header class="ideas-head">
+        <div class="ideas-head-copy">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-bar" aria-hidden="true"></span> IDEAS LAB <span class="slash">/</span> <span class="eyebrow-muted">TOPIC ENGINE</span></p>
+          <h2 id="ideas-heading">One messy thought in. <em>Five sharp topics out.</em></h2>
+        </div>
+        <p class="ideas-lede">Not sure what to make next? Dump your notes, obsessions or half-formed questions. The topic engine finds the angle, writes the hook and scores the curiosity gap — then sends the winner straight to the studio.</p>
+      </header>
+
+      <div class="ideas-grid">
+        <!-- INPUT -->
+        <div class="idea-box">
+          <div class="idea-box-head">
+            <label class="mini-label mini-label-dark" for="ideas-input">YOUR RAW IDEAS</label>
+            <button type="button" class="text-btn text-btn-dark" id="ideas-example">Try an example <span aria-hidden="true">↻</span></button>
+          </div>
+          <textarea id="ideas-input" rows="6" spellcheck="true" placeholder="e.g. Cold War borders, places that look fake but are real, food rivalries, deep-sea creatures…"></textarea>
+          <div class="idea-box-meta">
+            <span id="ideas-count">0 characters</span>
+            <span>Brain-dump friendly · no prompt writing</span>
+          </div>
+
+          <div class="idea-controls">
+            <div class="control-group">
+              <span class="field-label" id="angle-label">Pick an angle</span>
+              <div class="pill-select pill-select-dark" role="group" aria-labelledby="angle-label" id="angle-pills">
+                <button type="button" class="pill-btn is-active" data-angle="auto" aria-pressed="true">Auto</button>
+                <button type="button" class="pill-btn" data-angle="origin" aria-pressed="false">Hidden origin</button>
+                <button type="button" class="pill-btn" data-angle="myth" aria-pressed="false">Myth-buster</button>
+                <button type="button" class="pill-btn" data-angle="whatif" aria-pressed="false">What if</button>
+                <button type="button" class="pill-btn" data-angle="countdown" aria-pressed="false">Countdown</button>
+                <button type="button" class="pill-btn" data-angle="versus" aria-pressed="false">Versus</button>
+              </div>
+            </div>
+            <div class="control-group control-group-count">
+              <span class="field-label" id="count-label">How many</span>
+              <div class="pill-select pill-select-dark" role="group" aria-labelledby="count-label" id="count-pills">
+                <button type="button" class="pill-btn" data-count="3" aria-pressed="false">3</button>
+                <button type="button" class="pill-btn is-active" data-count="5" aria-pressed="true">5</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-accent btn-generate" id="generate-topics-btn">
+            <span id="generate-label">Generate topics</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9 12 3.5Z" fill="currentColor"/><path d="M19 16.5 19.8 18.7 22 19.5 19.8 20.3 19 22.5 18.2 20.3 16 19.5 18.2 18.7 19 16.5Z" fill="currentColor"/></svg>
+          </button>
+          <p class="idea-footnote">Topics are built from your words and a curated angle library. Nothing leaves this page.</p>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="topic-results">
+          <div class="results-head">
+            <span class="mini-label mini-label-light">GENERATED TOPICS</span>
+            <span class="results-meta" id="topics-meta">5 angles · from your ideas</span>
+          </div>
+          <div class="topic-list" id="topic-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── RENDER SHELF ───────────────────────────── -->
+    <section class="shelf" id="shelf" aria-labelledby="shelf-heading">
+      <header class="shelf-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span> RENDER SHELF <span class="slash">/</span> <span class="eyebrow-muted">RECENT CUTS</span></p>
+          <h2 id="shelf-heading">Already made in this workspace.</h2>
+        </div>
+        <p>Finished videos and their research packs, pulled straight from the project folder. Load one into the preview or steal its topic.</p>
+      </header>
+
+      <div class="shelf-grid">
+        <article class="shelf-card shelf-featured">
+          <div class="shelf-thumb">
+            <img src="assets/img/demo-poster.jpg" alt="Satellite map frame showing the Philippines, Sabah and Malaysia" loading="lazy">
+            <span class="duration-pill">00:42</span>
+            <button type="button" class="play-badge" data-load-sample aria-label="Watch the Sabah Short in the preview">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            </button>
+          </div>
+          <div class="shelf-body">
+            <div class="shelf-tags">
+              <span class="badge badge-live">RENDERED</span>
+              <span class="shelf-tag">Map Shorts</span>
+              <span class="shelf-date">21 Dec 2026</span>
+            </div>
+            <h3>Where Did The Philippines' Claim On Sabah Come From?</h3>
+            <p>93-word narration · sourced facts · 1080×1920 · Christopher voice · 42 seconds.</p>
+            <div class="shelf-actions">
+              <button type="button" class="btn btn-dark btn-sm" data-load-sample>Watch in preview</button>
+              <button type="button" class="text-btn text-btn-dark" data-use-sample>Use as topic <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="shelf-card shelf-next">
+          <span class="shelf-next-word" aria-hidden="true">NEXT</span>
+          <span class="mini-label mini-label-light">EMPTY SLOT</span>
+          <h3>Your idea goes here.</h3>
+          <p>Every finished Short lands on this shelf with its sources, upload pack and final MP4.</p>
+          <a href="#studio" class="btn btn-cream btn-sm">Start a new video <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="shelf-card shelf-pack">
+          <span class="mini-label mini-label-light">INSIDE EVERY PACK</span>
+          <ul class="pack-list">
+            <li><span>01</span><div><b>Researched facts</b><small>Every number tied to a source link</small></div></li>
+            <li><span>02</span><div><b>Final MP4</b><small>Frames checked before delivery</small></div></li>
+            <li><span>03</span><div><b>Upload pack</b><small>Title, description, tags, pinned comment</small></div></li>
+            <li><span>04</span><div><b>Topic log</b><small>Logged so the channel never repeats itself</small></div></li>
+          </ul>
+          <div class="pack-foot">No API keys needed · nothing is auto-uploaded</div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot-brand">
+      <span class="brand-mark brand-mark-sm" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M8 5.5h7.2c3.7 0 6 2.2 6 5.5s-2.3 5.5-6 5.5H11v6H8v-17Zm3 3v5h3.8c1.8 0 3-.9 3-2.5s-1.2-2.5-3-2.5H11Z" fill="currentColor"/></svg>
+      </span>
+      <span>PHISTORY STUDIO</span>
+    </div>
+    <p>Skills live in <code>tools/</code> · renders land in <code>results/</code> · this page is a local, read-only front end.</p>
+    <a href="#top" class="text-btn text-btn-dark">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <!-- ───────────────────────────── SKILL BRIEF MODAL ───────────────────────────── -->
+  <div class="modal" id="skill-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close skill brief">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <header class="modal-head">
+        <span class="mini-label mini-label-dark" id="modal-kicker">SKILL BRIEF</span>
+        <h2 id="modal-title">Map Shorts Studio</h2>
+        <p id="modal-desc"></p>
+        <div class="modal-meta" id="modal-meta"></div>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-foot">
+        <div class="modal-command-wrap">
+          <span class="mini-label mini-label-dark">RUN IT IN YOUR AGENT</span>
+          <code id="modal-command">/map-shorts:make "your topic"</code>
+        </div>
+        <button type="button" class="btn btn-accent" id="modal-use">Use this skill <span aria-hidden="true">→</span></button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
