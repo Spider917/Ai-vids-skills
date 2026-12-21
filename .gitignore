@@ -7,3 +7,7 @@ results/**/out/
 results/**/stills*/
 results/**/node_modules
 results/**/contact_final.jpg.tmp
+
+# Local secrets (never commit)
+.env
+.env.*
