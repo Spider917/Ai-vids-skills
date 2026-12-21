@@ -1,0 +1,382 @@
+{
+ "watermark": "YOUR CHANNEL",
+ "res": "10m",
+ "intro": 0,
+ "tail": 1.6,
+ "shapes": {
+  "bolivia": {
+   "country": "Bolivia",
+   "iso": "bo",
+   "label": "Bolivia",
+   "simplify": 0.005,
+   "min_area": 0.05
+  },
+  "chile": {
+   "country": "Chile",
+   "iso": "cl",
+   "label": "Chile",
+   "clip": [
+    -76,
+    -28,
+    -66,
+    -16
+   ],
+   "simplify": 0.004,
+   "min_area": 0.01,
+   "alpha": 0.75
+  },
+  "ethiopia": {
+   "country": "Ethiopia",
+   "iso": "et",
+   "label": "Ethiopia",
+   "simplify": 0.005,
+   "min_area": 0.05
+  },
+  "eritrea": {
+   "country": "Eritrea",
+   "iso": "er",
+   "label": "Eritrea",
+   "simplify": 0.003,
+   "min_area": 0.01,
+   "alpha": 0.75
+  },
+  "djibouti": {
+   "country": "Djibouti",
+   "iso": "dj",
+   "label": "Djibouti",
+   "simplify": 0.002,
+   "min_area": 0.005,
+   "alpha": 0.75
+  },
+  "italy_rome": {
+   "country": "Italy",
+   "iso": "it",
+   "label": "Italy",
+   "clip": [
+    11.9,
+    41.5,
+    13.0,
+    42.2
+   ],
+   "simplify": 0.0005,
+   "min_area": 0.0005,
+   "alpha": 0.6
+  },
+  "vatican": {
+   "country": "Vatican",
+   "iso": "va",
+   "label": "Vatican",
+   "simplify": 2e-05,
+   "min_area": 1e-07,
+   "z": 1
+  },
+  "italy_sm": {
+   "country": "Italy",
+   "iso": "it",
+   "label": "Italy",
+   "clip": [
+    12.1,
+    43.7,
+    12.9,
+    44.3
+   ],
+   "simplify": 0.0005,
+   "min_area": 0.0005,
+   "alpha": 0.6
+  },
+  "san_marino": {
+   "country": "San Marino",
+   "iso": "sm",
+   "label": "San Marino",
+   "simplify": 0.0002,
+   "min_area": 1e-05,
+   "z": 1
+  }
+ },
+ "events": [
+  {
+   "at": "These",
+   "view": [
+    -4.0,
+    -10.0,
+    3.5
+   ]
+  },
+  {
+   "at": "These",
+   "stamp": "ALMOST|A BEACH",
+   "shift": -0.25,
+   "hold": 2.0,
+   "shake": true,
+   "kick": true
+  },
+  {
+   "at": "These",
+   "flashshapes": [
+    "bolivia",
+    "ethiopia",
+    "eritrea",
+    "chile"
+   ],
+   "shift": -0.25
+  },
+  {
+   "at": "see",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 10
+  },
+  {
+   "at": "Number four",
+   "fly": [
+    -19.5,
+    -66.0,
+    5.6
+   ]
+  },
+  {
+   "at": "Bolivia.",
+   "show": "bolivia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Chile",
+   "show": "chile"
+  },
+  {
+   "at": "Chile",
+   "badge2": "LOST TO CHILE",
+   "hold": 1.4,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "118",
+   "dashline": [
+    [
+     -17.952,
+     -69.318
+    ],
+    [
+     -18.445,
+     -70.304
+    ]
+   ],
+   "label": "118 KM",
+   "label_at": 0.5,
+   "label_dx": 60
+  },
+  {
+   "at": "118",
+   "badge2": "{n} KM TO THE SEA",
+   "count": [
+    0,
+    118
+   ],
+   "hold": 1.4,
+   "y": 1560
+  },
+  {
+   "at": "navy.",
+   "badge2": "STILL HAS A NAVY!",
+   "hold": 1.0,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "Number three",
+   "fly": [
+    10.5,
+    40.5,
+    5.6
+   ]
+  },
+  {
+   "at": "Ethiopia.",
+   "show": "ethiopia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Eritrea",
+   "show": "eritrea"
+  },
+  {
+   "at": "1993,",
+   "badge2": "COAST LOST IN 1993",
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "sea",
+   "zoom": [
+    11.35,
+    42.55,
+    8.7
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "sea",
+   "show": "djibouti"
+  },
+  {
+   "at": "42",
+   "dashline": [
+    [
+     11.09,
+     42.616
+    ],
+    [
+     11.468,
+     42.604
+    ]
+   ],
+   "label": "42 KM",
+   "label_at": 0.5,
+   "label_dx": 120
+  },
+  {
+   "at": "42",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 8
+  },
+  {
+   "at": "Number two",
+   "fly": [
+    41.8,
+    12.4,
+    11.1
+   ]
+  },
+  {
+   "at": "Vatican.",
+   "show": "vatican",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Vatican.",
+   "arrow": [
+    [
+     42.0,
+     12.62
+    ],
+    [
+     41.908,
+     12.46
+    ]
+   ],
+   "color": [
+    255,
+    226,
+    40
+   ],
+   "dur": 0.6
+  },
+  {
+   "at": "country,",
+   "badge2": "A WHOLE COUNTRY",
+   "hold": 1.0,
+   "y": 520
+  },
+  {
+   "at": "24",
+   "dashline": [
+    [
+     41.903,
+     12.453
+    ],
+    [
+     41.705,
+     12.338
+    ]
+   ],
+   "label": "24 KM",
+   "label_at": 0.5,
+   "label_dx": 120
+  },
+  {
+   "at": "beach.",
+   "badge2": "24 KM TO THE BEACH",
+   "hold": 1.0,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "And number one",
+   "fly": [
+    43.97,
+    12.47,
+    10.2
+   ]
+  },
+  {
+   "at": "San",
+   "show": "san_marino",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "13",
+   "dashline": [
+    [
+     43.983,
+     12.482
+    ],
+    [
+     44.094,
+     12.547
+    ]
+   ],
+   "label": "13 KM",
+   "label_at": 0.5,
+   "label_dx": 110
+  },
+  {
+   "at": "13",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 8
+  },
+  {
+   "at": "Adriatic",
+   "tag": "Adriatic Sea",
+   "pos": [
+    44.03,
+    12.78
+   ]
+  },
+  {
+   "at": "Landlocked,",
+   "badge2": "LANDLOCKED...",
+   "hold": 0.8,
+   "y": 520
+  },
+  {
+   "at": "sea",
+   "badge2": "...WITH A SEA VIEW!",
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "view.",
+   "outro": true,
+   "delay": 0.7
+  }
+ ],
+ "id": "example_almost_beach",
+ "title": "These Countries ALMOST Had A Beach 🤯😱 #countries #geography #shorts",
+ "narration": "These countries almost had a beach. And number one can literally see it. Number four is Bolivia. It lost its coast to Chile in the 1880s. Now the ocean is 118 kilometers away, and Bolivia still has a navy. Number three is Ethiopia. When Eritrea split off in 1993, it lost its whole coast. Now the sea is just 42 kilometers away. Number two is the Vatican. A whole country, only 24 kilometers from the beach. And number one is San Marino. Just 13 kilometers from the Adriatic Sea. Landlocked, but with a sea view.",
+ "edge_rate": "+18%"
+}

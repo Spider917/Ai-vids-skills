@@ -1,0 +1,354 @@
+{
+ "watermark": "YOUR CHANNEL",
+ "res": "10m",
+ "intro": 0,
+ "tail": 1.6,
+ "speed": 1.12,
+ "id": "example_big_small",
+ "title": "The BIGGEST vs SMALLEST Country On Every Continent",
+ "narration": "Every continent has a giant and a speck. And number one is 35 million to one. Number four: South America. Brazil is 52 times bigger than tiny Suriname. Number three: Africa. Algeria versus Seychelles, a handful of islands. Algeria wins by over 5,000 times. Number two: Oceania. Australia versus Nauru, just 21 square kilometers. Australia is 360,000 times bigger. And number one: Europe. Russia versus Vatican City. Russia is 35 million times bigger. The Pope can walk across his whole country in fifteen minutes. Crossing Russia by train takes a week.",
+ "shapes": {
+  "brazil": {
+   "country": "Brazil",
+   "iso": "br",
+   "label": "Brazil",
+   "simplify": 0.01,
+   "min_area": 0.3
+  },
+  "suriname": {
+   "country": "Suriname",
+   "iso": "sr",
+   "label": "Suriname",
+   "simplify": 0.004,
+   "min_area": 0.05,
+   "z": 3
+  },
+  "algeria": {
+   "country": "Algeria",
+   "iso": "dz",
+   "label": "Algeria",
+   "simplify": 0.01,
+   "min_area": 0.3
+  },
+  "seychelles": {
+   "country": "Seychelles",
+   "iso": "sc",
+   "label": "Seychelles",
+   "simplify": 0.0005,
+   "min_area": 0.0005,
+   "z": 3
+  },
+  "australia": {
+   "country": "Australia",
+   "iso": "au",
+   "label": "Australia",
+   "simplify": 0.01,
+   "min_area": 1.0
+  },
+  "nauru": {
+   "country": "Nauru",
+   "iso": "nr",
+   "label": "Nauru",
+   "simplify": 0.0002,
+   "min_area": 1e-06,
+   "z": 1
+  },
+  "russia": {
+   "country": "Russia",
+   "iso": "ru",
+   "label": "Russia",
+   "simplify": 0.03,
+   "min_area": 2.0,
+   "clip": [
+    19,
+    41,
+    180,
+    82
+   ]
+  },
+  "vatican": {
+   "poly": [
+    [
+     12.4457,
+     41.9025
+    ],
+    [
+     12.4472,
+     41.9001
+    ],
+    [
+     12.451,
+     41.9003
+    ],
+    [
+     12.4537,
+     41.9011
+    ],
+    [
+     12.4568,
+     41.9015
+    ],
+    [
+     12.4583,
+     41.9022
+    ],
+    [
+     12.458,
+     41.9036
+    ],
+    [
+     12.456,
+     41.9041
+    ],
+    [
+     12.4546,
+     41.9064
+    ],
+    [
+     12.452,
+     41.9071
+    ],
+    [
+     12.449,
+     41.9068
+    ],
+    [
+     12.4466,
+     41.9055
+    ],
+    [
+     12.4457,
+     41.904
+    ]
+   ],
+   "iso": "va",
+   "label": "Vatican City",
+   "min_area": 1e-07,
+   "z": 1
+  }
+ },
+ "events": [
+  {
+   "at": "Every",
+   "view": [
+    20.0,
+    40.0,
+    2.2
+   ]
+  },
+  {
+   "at": "Every",
+   "stamp": "GIANT|vs SPECK",
+   "shift": -0.25,
+   "hold": 2.2,
+   "shake": true,
+   "kick": true
+  },
+  {
+   "at": "Every",
+   "flashshapes": [
+    "brazil",
+    "algeria",
+    "australia",
+    "russia"
+   ],
+   "shift": -0.25
+  },
+  {
+   "at": "35",
+   "badge2": "35,000,000 : 1",
+   "hold": 1.4,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "Number four",
+   "fly": [
+    -14.0,
+    -57.0,
+    3.3
+   ]
+  },
+  {
+   "at": "Brazil",
+   "show": "brazil",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "52",
+   "badge2": "{n}× BIGGER",
+   "count": [
+    1,
+    52
+   ],
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "Suriname.",
+   "show": "suriname",
+   "kick": true
+  },
+  {
+   "at": "Number three",
+   "fly": [
+    8.0,
+    25.0,
+    3.0
+   ]
+  },
+  {
+   "at": "Algeria",
+   "show": "algeria",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Seychelles,",
+   "show": "seychelles"
+  },
+  {
+   "at": "Seychelles,",
+   "zoom": [
+    -4.62,
+    55.45,
+    8.3
+   ],
+   "dur": 1.3,
+   "fade_flags": true
+  },
+  {
+   "at": "5,000",
+   "badge2": "{n}× BIGGER",
+   "count": [
+    1,
+    5189
+   ],
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "Number two",
+   "fly": [
+    -22.0,
+    145.0,
+    3.2
+   ]
+  },
+  {
+   "at": "Australia",
+   "show": "australia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Nauru,",
+   "show": "nauru"
+  },
+  {
+   "at": "Nauru,",
+   "zoom": [
+    -0.52,
+    166.93,
+    12.6
+   ],
+   "dur": 1.4,
+   "fade_flags": true
+  },
+  {
+   "at": "21",
+   "badge2": "21 KM²",
+   "hold": 1.4,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "360,000",
+   "badge2": "{n}× BIGGER",
+   "count": [
+    1,
+    366000
+   ],
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "And number one",
+   "fly": [
+    50.0,
+    70.0,
+    2.5
+   ]
+  },
+  {
+   "at": "Russia",
+   "show": "russia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Vatican",
+   "show": "vatican",
+   "shift": 0.9
+  },
+  {
+   "at": "Vatican",
+   "zoom": [
+    41.9036,
+    12.4525,
+    15.3
+   ],
+   "dur": 1.5,
+   "fade_flags": true
+  },
+  {
+   "at": "35",
+   "badge2": "{n}× BIGGER",
+   "count": [
+    1,
+    35000000
+   ],
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "walk",
+   "badge2": "15 MIN WALK",
+   "hold": 1.6,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "Crossing",
+   "fly": [
+    55.0,
+    75.0,
+    2.6
+   ]
+  },
+  {
+   "at": "train",
+   "badge2": "7 DAYS BY TRAIN",
+   "hold": 1.5,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "week.",
+   "outro": true,
+   "delay": 0.7
+  }
+ ],
+ "edge_rate": "+18%"
+}

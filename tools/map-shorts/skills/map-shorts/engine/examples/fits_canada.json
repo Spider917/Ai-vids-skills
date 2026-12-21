@@ -1,0 +1,283 @@
+{
+ "id": "example_fits_canada",
+ "title": "How Many Countries Fit Inside Canada",
+ "watermark": "YOUR CHANNEL",
+ "res": "10m",
+ "intro": 0,
+ "tail": 1.4,
+ "edge_rate": "+18%",
+ "narration": "Canada is way bigger than you think. Watch how much fits inside. First, the entire United Kingdom. It disappears into one corner. Canada is forty one times bigger. Now add Japan. All of it, twenty six times over. Next, drop in India. Over a billion people, and Canada is still three times larger. Finally, the whole European Union. Twenty seven countries, four hundred million people. And look, they all fit inside Canada, with room to spare. Canada is so empty, it has two million lakes, and almost nobody to swim in them.",
+ "shapes": {
+  "canada": {
+   "country": "Canada",
+   "iso": "ca",
+   "simplify": 0.03,
+   "min_area": 0.5,
+   "color": [
+    120,
+    180,
+    255
+   ],
+   "opacity": 0.2,
+   "label": "CANADA"
+  },
+  "uk": {
+   "country": "United Kingdom",
+   "iso": "gb",
+   "simplify": 0.01,
+   "min_area": 0.03,
+   "z": 3,
+   "label": "UK"
+  },
+  "japan": {
+   "country": "Japan",
+   "iso": "jp",
+   "simplify": 0.01,
+   "min_area": 0.03,
+   "z": 3,
+   "label": "JAPAN"
+  },
+  "india": {
+   "country": "India",
+   "iso": "in",
+   "simplify": 0.02,
+   "min_area": 0.3,
+   "z": 3,
+   "label": "INDIA"
+  },
+  "eu": {
+   "country": "France",
+   "union": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden"
+   ],
+   "clip": [
+    -11,
+    34,
+    34,
+    71
+   ],
+   "simplify": 0.03,
+   "min_area": 0.1,
+   "color": [
+    130,
+    160,
+    255
+   ],
+   "opacity": 0.6,
+   "z": 2,
+   "label": "EU"
+  }
+ },
+ "events": [
+  {
+   "at": "Canada",
+   "view": [
+    58,
+    -97,
+    3.4
+   ]
+  },
+  {
+   "at": "Canada",
+   "stamp": "FITS INSIDE|CANADA",
+   "shift": -0.2,
+   "hold": 2.0,
+   "kick": true,
+   "shake": true
+  },
+  {
+   "at": "Canada",
+   "show": "canada",
+   "shift": -0.2
+  },
+  {
+   "at": "Watch",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 8
+  },
+  {
+   "at": "First",
+   "show": "uk"
+  },
+  {
+   "at": "disappears",
+   "drag": "uk",
+   "to": [
+    49,
+    -62
+   ],
+   "dur": 1.3,
+   "sfx": "shrink",
+   "sfx_delay": 0.6
+  },
+  {
+   "at": "corner",
+   "badge2": "UK FITS",
+   "hold": 1.3,
+   "kick": true,
+   "y": 1560
+  },
+  {
+   "at": "forty",
+   "badge2": "{n}x BIGGER",
+   "count": [
+    1,
+    41
+   ],
+   "hold": 1.5,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "Japan",
+   "show": "japan"
+  },
+  {
+   "at": "All",
+   "drag": "japan",
+   "to": [
+    53,
+    -124
+   ],
+   "dur": 1.2,
+   "sfx": "shrink",
+   "sfx_delay": 0.5
+  },
+  {
+   "at": "six",
+   "badge2": "{n}x BIGGER",
+   "count": [
+    1,
+    26
+   ],
+   "hold": 1.4,
+   "kick": true,
+   "y": 1560
+  },
+  {
+   "at": "Next",
+   "show": "india"
+  },
+  {
+   "at": "drop",
+   "drag": "india",
+   "to": [
+    57,
+    -99
+   ],
+   "dur": 1.3,
+   "sfx": "shrink",
+   "sfx_delay": 0.5
+  },
+  {
+   "at": "billion",
+   "badge2": "1.4 BILLION PEOPLE",
+   "hold": 1.4,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "larger",
+   "badge2": "{n}x BIGGER",
+   "count": [
+    1,
+    3
+   ],
+   "hold": 1.3,
+   "kick": true,
+   "y": 1560
+  },
+  {
+   "at": "Finally",
+   "show": "eu"
+  },
+  {
+   "at": "European",
+   "drag": "eu",
+   "to": [
+    63,
+    -93
+   ],
+   "dur": 1.5,
+   "sfx": "shrink",
+   "sfx_delay": 0.6
+  },
+  {
+   "at": "seven",
+   "badge2": "27 COUNTRIES",
+   "hold": 1.4,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "million",
+   "badge2": "400 MILLION PEOPLE",
+   "hold": 1.4,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "look",
+   "zoom": [
+    59,
+    -96,
+    3.5
+   ]
+  },
+  {
+   "at": "fit",
+   "badge2": "THEY ALL FIT",
+   "hold": 1.5,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "spare",
+   "badge2": "ROOM TO SPARE",
+   "hold": 1.5,
+   "kick": true,
+   "y": 1560
+  },
+  {
+   "at": "lakes",
+   "badge2": "2 MILLION LAKES",
+   "hold": 1.5,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "them",
+   "outro": true,
+   "delay": 0.5
+  }
+ ]
+}

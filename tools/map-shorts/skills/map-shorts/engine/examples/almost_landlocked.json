@@ -1,0 +1,479 @@
+{
+ "watermark": "YOUR CHANNEL",
+ "res": "10m",
+ "id": "example_almost_landlocked",
+ "title": "These Countries ALMOST Got Landlocked",
+ "narration": "These countries almost got landlocked. And number one has just one port. Number five is Lithuania. Only 90 kilometers of coast, and half of it is a skinny sand spit. Number four is Belgium. Just 66 kilometers of beach, and one tram line runs along the whole thing. Number three is Togo. 56 kilometers of coast, for a country almost 600 kilometers long. Number two is Slovenia. Only 47 kilometers, squeezed between Italy and Croatia. And number one is Jordan. Just 26 kilometers of coast on the Red Sea. One city, one port, one very crowded beach.",
+ "intro": 0,
+ "tail": 1.6,
+ "speed": 1.12,
+ "shapes": {
+  "lithuania": {
+   "country": "Lithuania",
+   "iso": "lt",
+   "label": "Lithuania",
+   "simplify": 0.002,
+   "min_area": 0.005,
+   "z": 2
+  },
+  "belgium": {
+   "country": "Belgium",
+   "iso": "be",
+   "label": "Belgium",
+   "simplify": 0.002,
+   "min_area": 0.005,
+   "z": 2
+  },
+  "togo": {
+   "country": "Togo",
+   "iso": "tg",
+   "label": "Togo",
+   "simplify": 0.002,
+   "min_area": 0.005,
+   "z": 2
+  },
+  "slovenia": {
+   "country": "Slovenia",
+   "iso": "si",
+   "label": "Slovenia",
+   "simplify": 0.002,
+   "min_area": 0.005,
+   "z": 2
+  },
+  "jordan": {
+   "country": "Jordan",
+   "iso": "jo",
+   "label": "Jordan",
+   "simplify": 0.002,
+   "min_area": 0.005,
+   "z": 2
+  }
+ },
+ "events": [
+  {
+   "at": "These",
+   "view": [
+    35.0,
+    18.0,
+    4.2
+   ]
+  },
+  {
+   "at": "These",
+   "stamp": "ALMOST|LANDLOCKED",
+   "shift": -0.25,
+   "hold": 2.2,
+   "shake": true,
+   "kick": true
+  },
+  {
+   "at": "These",
+   "flashshapes": [
+    "lithuania",
+    "belgium",
+    "togo",
+    "slovenia",
+    "jordan"
+   ],
+   "shift": -0.25
+  },
+  {
+   "at": "port",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 10
+  },
+  {
+   "at": "Number five",
+   "fly": [
+    55.3,
+    23.6,
+    6.7
+   ]
+  },
+  {
+   "at": "Lithuania",
+   "show": "lithuania",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "90",
+   "zoom": [
+    55.6,
+    21.25,
+    8.4
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "90",
+   "coast": "Lithuania",
+   "text": "90 km / 56 mi",
+   "offset": 70
+  },
+  {
+   "at": "spit",
+   "badge2": "SAND SPIT",
+   "hold": 1.3,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "spit",
+   "tag": "Curonian Spit",
+   "pos": [
+    55.42,
+    21.0
+   ]
+  },
+  {
+   "at": "Number four",
+   "fly": [
+    50.6,
+    4.5,
+    7.1
+   ]
+  },
+  {
+   "at": "Belgium",
+   "show": "belgium",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "66",
+   "zoom": [
+    51.15,
+    2.95,
+    8.8
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "66",
+   "coast": "Belgium",
+   "polyline": [
+    [
+     51.087,
+     2.546
+    ],
+    [
+     51.15,
+     2.72
+    ],
+    [
+     51.23,
+     2.92
+    ],
+    [
+     51.3,
+     3.12
+    ],
+    [
+     51.35,
+     3.27
+    ],
+    [
+     51.373,
+     3.37
+    ]
+   ],
+   "text": "66 km / 41 mi",
+   "offset": 70,
+   "width": 12
+  },
+  {
+   "at": "tram",
+   "arrow": [
+    [
+     51.1,
+     2.56
+    ],
+    [
+     51.35,
+     3.3
+    ]
+   ],
+   "curve": -0.2,
+   "dur": 1.2,
+   "color": [
+    255,
+    226,
+    40
+   ]
+  },
+  {
+   "at": "tram",
+   "badge2": "ONE TRAM LINE",
+   "hold": 1.6,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "Number three",
+   "fly": [
+    8.6,
+    0.9,
+    6.4
+   ]
+  },
+  {
+   "at": "Togo",
+   "show": "togo",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "56",
+   "zoom": [
+    6.3,
+    1.4,
+    9.0
+   ],
+   "dur": 0.9,
+   "fade_flags": true
+  },
+  {
+   "at": "56",
+   "coast": "Togo",
+   "polyline": [
+    [
+     6.1,
+     1.2
+    ],
+    [
+     6.13,
+     1.3
+    ],
+    [
+     6.17,
+     1.45
+    ],
+    [
+     6.21,
+     1.62
+    ]
+   ],
+   "width": 12,
+   "text": "56 km / 35 mi",
+   "offset": 70
+  },
+  {
+   "at": "almost",
+   "zoom": [
+    8.6,
+    0.8,
+    6.4
+   ],
+   "dur": 0.8
+  },
+  {
+   "at": "600",
+   "dashline": [
+    [
+     11.13,
+     -0.17
+    ],
+    [
+     6.21,
+     1.62
+    ]
+   ],
+   "label": "581 KM",
+   "label_at": 0.5,
+   "label_dx": 140
+  },
+  {
+   "at": "long",
+   "badge2": "SO LONG",
+   "hold": 1.0,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "Number two",
+   "fly": [
+    46.1,
+    14.9,
+    7.6
+   ]
+  },
+  {
+   "at": "Slovenia",
+   "show": "slovenia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "47",
+   "zoom": [
+    45.53,
+    13.66,
+    9.8
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "47",
+   "coast": "Slovenia",
+   "polyline": [
+    [
+     45.598,
+     13.712
+    ],
+    [
+     45.565,
+     13.725
+    ],
+    [
+     45.548,
+     13.73
+    ],
+    [
+     45.545,
+     13.66
+    ],
+    [
+     45.53,
+     13.6
+    ],
+    [
+     45.528,
+     13.568
+    ],
+    [
+     45.51,
+     13.59
+    ],
+    [
+     45.476,
+     13.62
+    ]
+   ],
+   "width": 12,
+   "text": "47 km / 29 mi",
+   "offset": 70
+  },
+  {
+   "at": "squeezed",
+   "badge2": "SQUEEZED!",
+   "hold": 1.2,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "Italy",
+   "tag": "Italy",
+   "pos": [
+    45.66,
+    13.8
+   ]
+  },
+  {
+   "at": "Croatia",
+   "tag": "Croatia",
+   "pos": [
+    45.4,
+    13.7
+   ]
+  },
+  {
+   "at": "And number one",
+   "fly": [
+    31.2,
+    36.6,
+    6.5
+   ]
+  },
+  {
+   "at": "Jordan",
+   "show": "jordan",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "26",
+   "zoom": [
+    29.42,
+    34.98,
+    9.6
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "26",
+   "coast": "Jordan",
+   "polyline": [
+    [
+     29.535,
+     34.98
+    ],
+    [
+     29.52,
+     34.998
+    ],
+    [
+     29.48,
+     34.99
+    ],
+    [
+     29.43,
+     34.975
+    ],
+    [
+     29.4,
+     34.97
+    ],
+    [
+     29.365,
+     34.96
+    ]
+   ],
+   "width": 12,
+   "text": "26 km / 16 mi",
+   "offset": 70
+  },
+  {
+   "at": "Red",
+   "tag": "Red Sea",
+   "pos": [
+    29.22,
+    34.88
+   ]
+  },
+  {
+   "at": "city",
+   "tag": "Aqaba",
+   "pos": [
+    29.53,
+    35.01
+   ]
+  },
+  {
+   "at": "port",
+   "badge2": "1 CITY 1 PORT",
+   "hold": 1.2,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "crowded",
+   "badge2": "VERY CROWDED",
+   "hold": 1.0,
+   "kick": true,
+   "y": 520,
+   "shake": true
+  },
+  {
+   "at": "beach",
+   "outro": true,
+   "delay": 0.7
+  }
+ ],
+ "edge_rate": "+18%"
+}

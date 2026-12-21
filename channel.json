@@ -1,0 +1,7 @@
+{
+  "name": "Map Facts",
+  "handle": "@mapfacts",
+  "watermark": "MAP FACTS",
+  "voice": {"engine": "edge", "voice": "en-US-ChristopherNeural", "rate": "+18%"},
+  "competitors": ["@WorldJike", "@GeoGlobeTales", "@GeoLoopog"]
+}

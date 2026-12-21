@@ -1,0 +1,459 @@
+{
+ "id": "example_useless_coasts",
+ "title": "Countries With The Most USELESS Coastlines 🤯😱 #countries #geography #shorts",
+ "watermark": "YOUR CHANNEL",
+ "narration": "Having no coastline is bad. But having a coastline you can't even use? That's worse. Number five is Namibia. Over fifteen hundred kilometers of coast, and almost all of it is desert. The north is literally called the Skeleton Coast. Number four is Russia. One of the longest coastlines on Earth, but most of it faces the Arctic and stays frozen for months. Number three is Iraq. Just 58 kilometers of coast, squeezed between Kuwait and Iran, and most of its oil exports leave through this tiny gap. Number two is DR Congo. The second biggest country in Africa, with only 37 kilometers of coastline. And number one is Bosnia. Only 20 kilometers of coast, and in 2022 Croatia built a bridge to skip it completely. Poor Bosnia.",
+ "intro": 0,
+ "tail": 1.7,
+ "shapes": {
+  "mongolia": {
+   "country": "Mongolia",
+   "color": [
+    255,
+    60,
+    60
+   ],
+   "simplify": 0.05
+  },
+  "kazakhstan": {
+   "country": "Kazakhstan",
+   "color": [
+    255,
+    60,
+    60
+   ],
+   "simplify": 0.05
+  },
+  "chad": {
+   "country": "Chad",
+   "color": [
+    255,
+    60,
+    60
+   ],
+   "simplify": 0.05
+  },
+  "bolivia": {
+   "country": "Bolivia",
+   "color": [
+    255,
+    60,
+    60
+   ],
+   "simplify": 0.05
+  },
+  "niger": {
+   "country": "Niger",
+   "color": [
+    255,
+    60,
+    60
+   ],
+   "simplify": 0.05
+  },
+  "namibia": {
+   "country": "Namibia",
+   "iso": "na",
+   "label": "Namibia",
+   "simplify": 0.02,
+   "min_area": 0.2
+  },
+  "russia": {
+   "country": "Russia",
+   "iso": "ru",
+   "label": "Russia",
+   "simplify": 0.06,
+   "min_area": 0.3
+  },
+  "iraq": {
+   "country": "Iraq",
+   "iso": "iq",
+   "label": "Iraq",
+   "simplify": 0.01
+  },
+  "kuwait": {
+   "country": "Kuwait",
+   "iso": "kw",
+   "label": "Kuwait",
+   "simplify": 0.005,
+   "alpha": 0.85
+  },
+  "iran": {
+   "country": "Iran",
+   "iso": "ir",
+   "label": "Iran",
+   "simplify": 0.02,
+   "min_area": 0.2,
+   "alpha": 0.6
+  },
+  "drc": {
+   "country": "Democratic Republic of the Congo",
+   "iso": "cd",
+   "label": "DR Congo",
+   "simplify": 0.01
+  },
+  "bosnia": {
+   "country": "Bosnia and Herzegovina",
+   "iso": "ba",
+   "label": "Bosnia",
+   "simplify": 0.002
+  },
+  "croatia": {
+   "country": "Croatia",
+   "iso": "hr",
+   "label": "Croatia",
+   "simplify": 0.002,
+   "min_area": 0.001,
+   "alpha": 0.7
+  }
+ },
+ "events": [
+  {
+   "at": "Having",
+   "view": [
+    15.0,
+    20.0,
+    3.0
+   ]
+  },
+  {
+   "at": "no",
+   "flashshapes": [
+    "mongolia",
+    "kazakhstan",
+    "chad",
+    "bolivia",
+    "niger"
+   ]
+  },
+  {
+   "at": "use",
+   "flashshapes": [
+    "namibia",
+    "russia",
+    "iraq",
+    "drc",
+    "bosnia"
+   ],
+   "kick": true,
+   "shake": true,
+   "shake_amt": 10
+  },
+  {
+   "at": "worse",
+   "stamp": "USELESS|COASTLINES",
+   "hold": 0.8,
+   "shake": true,
+   "kick": true
+  },
+  {
+   "at": "Number five",
+   "fly": [
+    -22.0,
+    17.0,
+    5.9
+   ]
+  },
+  {
+   "at": "Namibia",
+   "show": "namibia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "coast",
+   "coast": "Namibia",
+   "text": "1,572 km / 977 mi"
+  },
+  {
+   "at": "desert",
+   "badge2": "ALL DESERT",
+   "hold": 1.0,
+   "kick": true,
+   "shake": true,
+   "shake_amt": 10
+  },
+  {
+   "at": "Skeleton",
+   "zoom": [
+    -19.6,
+    13.0,
+    7.4
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "Skeleton",
+   "badge2": "SKELETON COAST",
+   "hold": 1.3,
+   "y": 520
+  },
+  {
+   "at": "Number four",
+   "fly": [
+    60.0,
+    95.0,
+    3.3
+   ]
+  },
+  {
+   "at": "Russia",
+   "show": "russia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "coastlines",
+   "coast": "Russia",
+   "text": "37,653 km / 23,396 mi",
+   "grow": 1.2
+  },
+  {
+   "at": "frozen",
+   "coast": "Russia",
+   "lat_min": 64,
+   "color": [
+    215,
+    238,
+    255
+   ],
+   "core": [
+    255,
+    255,
+    255
+   ],
+   "width": 20,
+   "blur": 16,
+   "grow": 0.6
+  },
+  {
+   "at": "frozen",
+   "badge2": "FROZEN",
+   "hold": 1.2,
+   "shake": true,
+   "kick": true
+  },
+  {
+   "at": "Number three",
+   "fly": [
+    32.0,
+    45.5,
+    6.0
+   ]
+  },
+  {
+   "at": "Iraq",
+   "show": "iraq",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "58",
+   "zoom": [
+    30.0,
+    48.3,
+    8.0
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "58",
+   "coast": "Iraq",
+   "text": "58 km / 36 mi",
+   "offset": 70
+  },
+  {
+   "at": "Kuwait",
+   "show": "kuwait"
+  },
+  {
+   "at": "Iran",
+   "show": "iran"
+  },
+  {
+   "at": "oil",
+   "arrow": [
+    [
+     29.85,
+     48.75
+    ],
+    [
+     27.95,
+     50.15
+    ]
+   ],
+   "curve": -0.25,
+   "dur": 0.8
+  },
+  {
+   "at": "exports",
+   "arrow": [
+    [
+     29.95,
+     48.55
+    ],
+    [
+     28.6,
+     49.35
+    ]
+   ],
+   "curve": 0.25,
+   "dur": 0.7
+  },
+  {
+   "at": "gap",
+   "badge2": "TINY GAP",
+   "hold": 1.0,
+   "kick": true,
+   "shake": true
+  },
+  {
+   "at": "Number two",
+   "fly": [
+    -3.5,
+    22.0,
+    5.3
+   ]
+  },
+  {
+   "at": "Congo",
+   "show": "drc",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "37",
+   "zoom": [
+    -6.0,
+    12.6,
+    8.2
+   ],
+   "dur": 1.0,
+   "fade_flags": true
+  },
+  {
+   "at": "37",
+   "coast": "Democratic Republic of the Congo",
+   "text": "37 km / 23 mi",
+   "offset": 70
+  },
+  {
+   "at": "coastline",
+   "badge2": "ONLY 37 KM",
+   "hold": 1.0,
+   "kick": true,
+   "shake": true
+  },
+  {
+   "at": "And number one",
+   "fly": [
+    44.0,
+    17.9,
+    7.3
+   ]
+  },
+  {
+   "at": "Bosnia",
+   "show": "bosnia",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "20",
+   "zoom": [
+    43.0,
+    17.62,
+    9.0
+   ],
+   "dur": 1.0
+  },
+  {
+   "at": "20",
+   "coast": "Bosnia and Herzegovina",
+   "polyline": [
+    [
+     42.89118,
+     17.65284
+    ],
+    [
+     42.93476,
+     17.55649
+    ],
+    [
+     42.93427,
+     17.57398
+    ],
+    [
+     42.92524,
+     17.60109
+    ],
+    [
+     42.92178,
+     17.61793
+    ],
+    [
+     42.93256,
+     17.60304
+    ]
+   ],
+   "text": "20 km / 12 mi",
+   "offset": 70,
+   "width": 12
+  },
+  {
+   "at": "Croatia",
+   "show": "croatia"
+  },
+  {
+   "at": "bridge",
+   "arrow": [
+    [
+     43.08,
+     17.3
+    ],
+    [
+     42.8,
+     17.82
+    ]
+   ],
+   "curve": -0.35,
+   "dur": 0.8,
+   "color": [
+    255,
+    226,
+    40
+   ]
+  },
+  {
+   "at": "skip",
+   "badge2": "SKIPPED!",
+   "hold": 1.0,
+   "kick": true,
+   "shake": true
+  },
+  {
+   "at": "Poor",
+   "zoom": [
+    43.55,
+    17.85,
+    7.9
+   ],
+   "dur": 0.6
+  },
+  {
+   "at": "Poor",
+   "cry": [
+    43.78,
+    17.85
+   ]
+  },
+  {
+   "at": "Bosnia",
+   "outro": true,
+   "delay": 0.7
+  }
+ ],
+ "edge_rate": "+18%"
+}

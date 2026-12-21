@@ -1,0 +1,307 @@
+{
+ "id": "example_other_side",
+ "title": "What's On The Other Side Of The Earth",
+ "watermark": "YOUR CHANNEL",
+ "res": "10m",
+ "intro": 0,
+ "tail": 1.5,
+ "edge_rate": "+18%",
+ "narration": "Dig straight down. Where do you end up? Almost nobody guesses right. Start in America, and dig straight through the planet. You come out in the middle of the Indian Ocean. You would drown. Now try China. Dig down, and you surface right next to Argentina. In Hawaii? You pop out in Botswana, deep in Africa. And the wildest one. Dig down in Spain, and you arrive in New Zealand, the only place where big land faces big land. The truth? Dig almost anywhere, and you just hit water. Earth is mostly ocean.",
+ "shapes": {
+  "usa": {
+   "country": "United States of America",
+   "iso": "us",
+   "clip": [
+    -128,
+    24,
+    -66,
+    50
+   ],
+   "simplify": 0.02,
+   "min_area": 0.2,
+   "alpha": 0.9,
+   "label": "USA"
+  },
+  "china": {
+   "country": "China",
+   "iso": "cn",
+   "simplify": 0.02,
+   "min_area": 0.2,
+   "z": 3,
+   "label": "CHINA"
+  },
+  "argentina": {
+   "country": "Argentina",
+   "iso": "ar",
+   "simplify": 0.02,
+   "min_area": 0.1,
+   "z": 3,
+   "label": "ARGENTINA"
+  },
+  "botswana": {
+   "country": "Botswana",
+   "iso": "bw",
+   "simplify": 0.01,
+   "min_area": 0.05,
+   "z": 3,
+   "label": "BOTSWANA"
+  },
+  "nz": {
+   "country": "New Zealand",
+   "iso": "nz",
+   "simplify": 0.01,
+   "min_area": 0.03,
+   "z": 3,
+   "label": "NEW ZEALAND"
+  },
+  "spain": {
+   "country": "Spain",
+   "iso": "es",
+   "clip": [
+    -10,
+    35,
+    5,
+    44
+   ],
+   "simplify": 0.01,
+   "min_area": 0.05,
+   "z": 3,
+   "label": "SPAIN"
+  }
+ },
+ "events": [
+  {
+   "at": "Dig",
+   "view": [
+    39,
+    -98,
+    3.4
+   ]
+  },
+  {
+   "at": "Dig",
+   "show": "usa"
+  },
+  {
+   "at": "Dig",
+   "stamp": "OTHER SIDE|OF EARTH?",
+   "shift": -0.2,
+   "hold": 2.2,
+   "kick": true,
+   "shake": true
+  },
+  {
+   "at": "guesses",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 10
+  },
+  {
+   "at": "America",
+   "tag": "DIG HERE",
+   "pos": [
+    39,
+    -98
+   ]
+  },
+  {
+   "at": "America",
+   "badge2": "DIG STRAIGHT DOWN",
+   "hold": 1.3,
+   "kick": true,
+   "y": 1560
+  },
+  {
+   "at": "through",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 8
+  },
+  {
+   "at": "Indian",
+   "fly": [
+    -40,
+    80,
+    3.0
+   ]
+  },
+  {
+   "at": "Ocean",
+   "cry": [
+    -40,
+    80
+   ],
+   "scale": 1.3
+  },
+  {
+   "at": "Ocean",
+   "badge2": "INDIAN OCEAN",
+   "hold": 1.5,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "drown",
+   "badge2": "YOU'D DROWN",
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "China",
+   "fly": [
+    32,
+    116,
+    3.5
+   ]
+  },
+  {
+   "at": "China",
+   "show": "china"
+  },
+  {
+   "at": "surface",
+   "fly": [
+    -33,
+    -62,
+    3.6
+   ]
+  },
+  {
+   "at": "surface",
+   "show": "argentina"
+  },
+  {
+   "at": "next",
+   "badge2": "RIGHT NEXT DOOR",
+   "hold": 1.3,
+   "kick": true,
+   "y": 1560
+  },
+  {
+   "at": "Argentina",
+   "badge2": "ARGENTINA",
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "Hawaii",
+   "fly": [
+    21,
+    -157,
+    4.3
+   ]
+  },
+  {
+   "at": "Hawaii",
+   "tag": "HAWAII",
+   "pos": [
+    20.6,
+    -157.0
+   ]
+  },
+  {
+   "at": "pop",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 8
+  },
+  {
+   "at": "Botswana",
+   "fly": [
+    -22,
+    24,
+    4.2
+   ]
+  },
+  {
+   "at": "Botswana",
+   "show": "botswana"
+  },
+  {
+   "at": "Botswana",
+   "badge2": "BOTSWANA",
+   "hold": 1.5,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "Africa",
+   "badge2": "SOUTHERN AFRICA",
+   "hold": 1.4,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "Spain",
+   "fly": [
+    40,
+    -4,
+    3.9
+   ]
+  },
+  {
+   "at": "Spain",
+   "show": "spain"
+  },
+  {
+   "at": "arrive",
+   "fly": [
+    -41,
+    173,
+    3.8
+   ]
+  },
+  {
+   "at": "arrive",
+   "show": "nz"
+  },
+  {
+   "at": "Zealand",
+   "badge2": "NEW ZEALAND",
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 520
+  },
+  {
+   "at": "faces",
+   "badge2": "LAND MEETS LAND",
+   "hold": 1.5,
+   "kick": true,
+   "y": 1560
+  },
+  {
+   "at": "anywhere",
+   "fly": [
+    5,
+    -150,
+    2.95
+   ]
+  },
+  {
+   "at": "anywhere",
+   "badge2": "DIG = SPLASH",
+   "hold": 1.4,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "water",
+   "badge2": "71% IS WATER",
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "ocean",
+   "outro": true,
+   "delay": 0.5
+  }
+ ]
+}

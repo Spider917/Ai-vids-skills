@@ -1,0 +1,14 @@
+{
+  "name": "map-shorts-local",
+  "owner": {
+    "name": "Map Shorts Studio"
+  },
+  "plugins": [
+    {
+      "name": "map-shorts",
+      "source": "./",
+      "description": "Map-animation geography Shorts studio (A to Z, free voice).",
+      "version": "1.0.0"
+    }
+  ]
+}

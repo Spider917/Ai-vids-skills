@@ -1,0 +1,342 @@
+{
+ "watermark": "YOUR CHANNEL",
+ "res": "10m",
+ "intro": 0,
+ "tail": 1.6,
+ "speed": 1.12,
+ "id": "example_regions_bigger",
+ "title": "These Regions Are BIGGER Than Whole Countries",
+ "narration": "These regions are bigger than entire countries, and number one is ridiculous. Number four: Queensland, Australia. Drop it on Iran, and Iran vanishes. Iran has over 90 million people, Queensland under six. Number three: Western Australia. It swallows Algeria, Africa's biggest country, with room to spare. Number two: Krasnoyarsk, Russia. Slide it onto Greenland, the biggest island on Earth. Gone. And number one: Sakha, also Russia. Over a million square miles, so as a country it would be the eighth largest on Earth, beating Argentina, with about one million people. Mostly frozen.",
+ "shapes": {
+  "queensland": {
+   "state": "Queensland",
+   "admin": "Australia",
+   "iso": "au",
+   "label": "Queensland",
+   "simplify": 0.01,
+   "min_area": 0.05,
+   "z": 1
+  },
+  "wa": {
+   "state": "Western Australia",
+   "admin": "Australia",
+   "iso": "au",
+   "label": "W. Australia",
+   "simplify": 0.01,
+   "min_area": 0.05,
+   "z": 1
+  },
+  "krasnoyarsk": {
+   "state": "Krasnoyarsk",
+   "admin": "Russia",
+   "iso": "ru",
+   "label": "Krasnoyarsk",
+   "simplify": 0.02,
+   "min_area": 0.05,
+   "z": 1
+  },
+  "sakha": {
+   "state": "Sakha (Yakutia)",
+   "admin": "Russia",
+   "iso": "ru",
+   "label": "Sakha",
+   "simplify": 0.02,
+   "min_area": 0.05,
+   "z": 1
+  },
+  "iran": {
+   "country": "Iran",
+   "iso": "ir",
+   "label": "Iran",
+   "simplify": 0.01,
+   "min_area": 0.05
+  },
+  "algeria": {
+   "country": "Algeria",
+   "iso": "dz",
+   "label": "Algeria",
+   "simplify": 0.01,
+   "min_area": 0.05
+  },
+  "greenland": {
+   "country": "Greenland",
+   "iso": "gl",
+   "label": "Greenland",
+   "simplify": 0.02,
+   "min_area": 0.05
+  },
+  "argentina": {
+   "country": "Argentina",
+   "iso": "ar",
+   "label": "Argentina",
+   "simplify": 0.01,
+   "min_area": 0.05
+  }
+ },
+ "events": [
+  {
+   "at": "These",
+   "view": [
+    22.0,
+    122.0,
+    2.5
+   ]
+  },
+  {
+   "at": "These",
+   "stamp": "BIGGER THAN|COUNTRIES",
+   "shift": -0.25,
+   "hold": 2.2,
+   "shake": true,
+   "kick": true
+  },
+  {
+   "at": "These",
+   "flashshapes": [
+    "queensland",
+    "wa",
+    "krasnoyarsk",
+    "sakha"
+   ],
+   "shift": -0.25
+  },
+  {
+   "at": "ridiculous",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 10
+  },
+  {
+   "at": "Number four",
+   "fly": [
+    -21.0,
+    145.0,
+    5.2
+   ]
+  },
+  {
+   "at": "Queensland",
+   "show": "queensland",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Drop",
+   "drag": "queensland",
+   "to": [
+    32.4,
+    54.0
+   ],
+   "dur": 1.5,
+   "sfx": "grow",
+   "sfx_delay": 1.0
+  },
+  {
+   "at": "Drop",
+   "zoom": [
+    32.4,
+    54.0,
+    5.2
+   ],
+   "dur": 1.5
+  },
+  {
+   "at": "Iran",
+   "show": "iran"
+  },
+  {
+   "at": "vanishes",
+   "kick": true,
+   "shake": true
+  },
+  {
+   "at": "90",
+   "badge2": "IRAN: 90M+ PEOPLE",
+   "hold": 1.4,
+   "y": 520
+  },
+  {
+   "at": "under",
+   "badge2": "QUEENSLAND: 5.6M",
+   "hold": 1.3,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "Number three",
+   "fly": [
+    -25.5,
+    122.0,
+    4.8
+   ]
+  },
+  {
+   "at": "Western",
+   "show": "wa",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "swallows",
+   "drag": "wa",
+   "to": [
+    28.0,
+    2.8
+   ],
+   "dur": 1.4,
+   "sfx": "grow",
+   "sfx_delay": 0.9
+  },
+  {
+   "at": "swallows",
+   "zoom": [
+    28.0,
+    2.8,
+    4.8
+   ],
+   "dur": 1.4
+  },
+  {
+   "at": "Algeria",
+   "show": "algeria"
+  },
+  {
+   "at": "Africa's",
+   "badge2": "AFRICA'S #1",
+   "hold": 1.2,
+   "y": 520
+  },
+  {
+   "at": "room",
+   "badge2": "+{n} SQ MI",
+   "count": [
+    0,
+    57000
+   ],
+   "hold": 1.4,
+   "y": 1560
+  },
+  {
+   "at": "Number two",
+   "fly": [
+    65.0,
+    95.0,
+    3.6
+   ]
+  },
+  {
+   "at": "Krasnoyarsk",
+   "show": "krasnoyarsk",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Slide",
+   "drag": "krasnoyarsk",
+   "to": [
+    72.5,
+    -41.0
+   ],
+   "dur": 1.5,
+   "sfx": "grow",
+   "sfx_delay": 1.0
+  },
+  {
+   "at": "Slide",
+   "zoom": [
+    71.5,
+    -41.0,
+    3.6
+   ],
+   "dur": 1.5
+  },
+  {
+   "at": "Greenland",
+   "show": "greenland"
+  },
+  {
+   "at": "Gone",
+   "badge2": "GREENLAND: GONE",
+   "hold": 1.2,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "And number one",
+   "fly": [
+    65.0,
+    125.0,
+    3.6
+   ]
+  },
+  {
+   "at": "Sakha",
+   "show": "sakha",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "million",
+   "badge2": "{n} SQ MI",
+   "count": [
+    0,
+    1190000
+   ],
+   "hold": 1.5,
+   "y": 1560
+  },
+  {
+   "at": "eighth",
+   "badge2": "#8 ON EARTH",
+   "hold": 1.2,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "at": "beating",
+   "drag": "sakha",
+   "to": [
+    -37.0,
+    -65.0
+   ],
+   "dur": 1.2,
+   "sfx": "shrink",
+   "sfx_delay": 0.8
+  },
+  {
+   "at": "beating",
+   "zoom": [
+    -37.0,
+    -65.0,
+    3.9
+   ],
+   "dur": 1.2
+  },
+  {
+   "at": "Argentina",
+   "show": "argentina"
+  },
+  {
+   "at": "people",
+   "badge2": "~1M PEOPLE",
+   "hold": 1.2,
+   "y": 520
+  },
+  {
+   "at": "Mostly",
+   "badge2": "MOSTLY FROZEN",
+   "hold": 1.2,
+   "kick": true,
+   "shake": true,
+   "y": 1560
+  },
+  {
+   "at": "frozen",
+   "outro": true,
+   "delay": 0.6
+  }
+ ],
+ "edge_rate": "+18%"
+}

@@ -1,0 +1,379 @@
+{
+ "watermark": "YOUR CHANNEL",
+ "res": "10m",
+ "intro": 0,
+ "tail": 1.6,
+ "speed": 1.12,
+ "id": "example_country_human",
+ "title": "I Built A HUMAN Out Of Countries",
+ "shapes": {
+  "head": {
+   "country": "Sierra Leone",
+   "iso": "sl",
+   "label": "Sierra Leone",
+   "simplify": 0.005,
+   "min_area": 0.05,
+   "z": 3
+  },
+  "body": {
+   "country": "Egypt",
+   "iso": "eg",
+   "label": "Egypt",
+   "simplify": 0.01,
+   "min_area": 0.05,
+   "z": 1
+  },
+  "larm": {
+   "country": "Chile",
+   "iso": "cl",
+   "label": "Chile",
+   "simplify": 0.02,
+   "min_area": 0.3,
+   "clip": [
+    -76,
+    -56,
+    -66,
+    -17
+   ],
+   "z": 2
+  },
+  "rarm": {
+   "country": "Malawi",
+   "iso": "mw",
+   "label": "Malawi",
+   "simplify": 0.005,
+   "min_area": 0.05,
+   "z": 2
+  },
+  "lleg": {
+   "country": "Vietnam",
+   "iso": "vn",
+   "label": "Vietnam",
+   "simplify": 0.01,
+   "min_area": 0.1,
+   "z": 2
+  },
+  "rleg": {
+   "country": "Italy",
+   "iso": "it",
+   "label": "Italy",
+   "simplify": 0.01,
+   "min_area": 0.5,
+   "drop": [
+    [
+     40.1,
+     9.0
+    ]
+   ],
+   "z": 2
+  }
+ },
+ "events": [
+  {
+   "at": "I",
+   "view": [
+    16.0,
+    10.0,
+    3.9
+   ]
+  },
+  {
+   "at": "I",
+   "stamp": "COUNTRY|HUMAN",
+   "shift": -0.25,
+   "hold": 2.2,
+   "shake": true,
+   "kick": true
+  },
+  {
+   "at": "I",
+   "flashshapes": [
+    "head",
+    "body",
+    "rarm",
+    "rleg"
+   ],
+   "shift": -0.25
+  },
+  {
+   "at": "disaster.",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 10
+  },
+  {
+   "at": "Number five,",
+   "fly": [
+    9.5,
+    -15.5,
+    5.4
+   ]
+  },
+  {
+   "at": "Sierra",
+   "show": "head",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "roundest",
+   "badge2": "ROUNDEST",
+   "hold": 1.2,
+   "kick": true,
+   "y": 520
+  },
+  {
+   "drag": "head",
+   "to": [
+    13.12,
+    -21.989
+   ],
+   "scale": 2.015,
+   "dur": 1.4,
+   "sfx": "grow",
+   "sfx_delay": 0.9099999999999999,
+   "clean": true,
+   "at": "roundest"
+  },
+  {
+   "at": "roundest",
+   "zoom": [
+    -3.0,
+    -21.5,
+    5.5
+   ],
+   "dur": 1.4
+  },
+  {
+   "at": "Number four,",
+   "zoom": [
+    20.0,
+    6.0,
+    4.4
+   ],
+   "dur": 1.0
+  },
+  {
+   "at": "Egypt,",
+   "show": "body",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "drag": "body",
+   "to": [
+    4.185,
+    -23.09
+   ],
+   "scale": 1.09,
+   "dur": 1.6,
+   "sfx": "grow",
+   "sfx_delay": 1.04,
+   "clean": true,
+   "at": "almost"
+  },
+  {
+   "at": "almost",
+   "zoom": [
+    -3.0,
+    -21.5,
+    5.5
+   ],
+   "dur": 1.6
+  },
+  {
+   "at": "core.",
+   "badge2": "STRONG CORE",
+   "hold": 1.2,
+   "kick": true,
+   "shake": true,
+   "y": 1660
+  },
+  {
+   "at": "Number three,",
+   "zoom": [
+    -12.0,
+    -20.0,
+    3.55
+   ],
+   "dur": 1.0
+  },
+  {
+   "at": "Chile",
+   "show": "larm",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "at": "Malawi.",
+   "show": "rarm",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "drag": "larm",
+   "to": [
+    2.975,
+    -29.764
+   ],
+   "scale": 0.348,
+   "dur": 1.8,
+   "sfx": "shrink",
+   "sfx_delay": 1.1700000000000002,
+   "clean": true,
+   "at": "Chile"
+  },
+  {
+   "drag": "rarm",
+   "to": [
+    3.451,
+    -13.384
+   ],
+   "scale": 1.485,
+   "dur": 1.8,
+   "sfx": "grow",
+   "sfx_delay": 1.1700000000000002,
+   "clean": true,
+   "at": "Chile"
+  },
+  {
+   "at": "4,000",
+   "zoom": [
+    -3.0,
+    -21.5,
+    5.5
+   ],
+   "dur": 1.1
+  },
+  {
+   "at": "4,000",
+   "badge2": "{n}+ KM",
+   "count": [
+    0,
+    4000
+   ],
+   "hold": 1.5,
+   "kick": true,
+   "y": 1660
+  },
+  {
+   "at": "Number two,",
+   "zoom": [
+    6.0,
+    42.0,
+    3.4
+   ],
+   "dur": 1.0
+  },
+  {
+   "at": "Vietnam,",
+   "show": "lleg",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "drag": "lleg",
+   "to": [
+    -7.46,
+    -25.052
+   ],
+   "scale": 0.98,
+   "dur": 1.9,
+   "sfx": "shrink",
+   "sfx_delay": 1.2349999999999999,
+   "clean": true,
+   "at": "shaped"
+  },
+  {
+   "at": "giant",
+   "zoom": [
+    -3.0,
+    -21.5,
+    5.5
+   ],
+   "dur": 1.1
+  },
+  {
+   "at": "S.",
+   "badge2": "GIANT S",
+   "hold": 1.0,
+   "kick": true,
+   "y": 1660
+  },
+  {
+   "at": "And number one,",
+   "zoom": [
+    24.0,
+    -5.0,
+    4.3
+   ],
+   "dur": 1.0
+  },
+  {
+   "at": "Italy.",
+   "show": "rleg",
+   "kick": true,
+   "kick_amt": 0.12
+  },
+  {
+   "drag": "rleg",
+   "to": [
+    -5.757,
+    -18.373
+   ],
+   "scale": 1.352,
+   "dur": 1.6,
+   "sfx": "grow",
+   "sfx_delay": 1.04,
+   "clean": true,
+   "at": "Obviously."
+  },
+  {
+   "at": "already",
+   "zoom": [
+    -3.0,
+    -21.5,
+    5.5
+   ],
+   "dur": 1.0
+  },
+  {
+   "at": "boot,",
+   "badge2": "FREE BOOT",
+   "hold": 1.2,
+   "kick": true,
+   "y": 1660
+  },
+  {
+   "at": "Put",
+   "zoom": [
+    -3.0,
+    -21.5,
+    5.4
+   ],
+   "dur": 1.0,
+   "fade_labels": true
+  },
+  {
+   "at": "Gary.",
+   "badge2": "MEET GARY",
+   "hold": 1.6,
+   "kick": true,
+   "shake": true,
+   "y": 1660
+  },
+  {
+   "at": "funny.",
+   "kick": true,
+   "shake": true,
+   "shake_amt": 14
+  },
+  {
+   "at": "funny.",
+   "outro": true,
+   "delay": 0.8
+  }
+ ],
+ "narration": "I built a human out of countries. And the legs are a disaster. Number five, the head: Sierra Leone, the roundest country on Earth. Number four, the body: Egypt, almost a perfect square. Very strong core. Number three, the arms: Chile and Malawi. Chile alone is over 4,000 kilometers long. Number two, the left leg: Vietnam, shaped like a giant S. And number one, the right leg: Italy. Obviously. It already comes with a boot, and Sicily is the ball. Put it all together, and meet Gary. He walks a little funny.",
+ "edge_rate": "+18%"
+}
