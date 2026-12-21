@@ -1,0 +1,378 @@
+{
+ "duration": 65.2785,
+ "frames30": 1958,
+ "source": "whisper",
+ "segments": [
+  [
+   0.0,
+   1.071708
+  ],
+  [
+   1.359687,
+   2.207458
+  ],
+  [
+   2.518333,
+   3.656562
+  ],
+  [
+   3.906229,
+   5.028729
+  ],
+  [
+   5.358167,
+   7.248937
+  ],
+  [
+   7.568875,
+   8.520917
+  ],
+  [
+   8.827604,
+   9.477187
+  ],
+  [
+   9.786812,
+   10.136604
+  ],
+  [
+   10.431729,
+   12.309812
+  ],
+  [
+   12.634479,
+   14.648208
+  ],
+  [
+   14.924542,
+   16.328521
+  ],
+  [
+   16.638042,
+   17.504313
+  ],
+  [
+   17.789729,
+   20.174437
+  ],
+  [
+   20.467813,
+   22.182854
+  ],
+  [
+   22.516562,
+   23.479833
+  ],
+  [
+   23.770104,
+   24.796229
+  ],
+  [
+   25.095937,
+   26.090312
+  ],
+  [
+   26.401937,
+   27.679479
+  ],
+  [
+   27.988583,
+   29.416854
+  ],
+  [
+   29.753708,
+   30.928021
+  ],
+  [
+   31.249979,
+   32.981708
+  ],
+  [
+   33.248312,
+   33.828625
+  ],
+  [
+   34.154375,
+   35.240958
+  ],
+  [
+   35.50075,
+   37.161646
+  ],
+  [
+   37.504687,
+   38.639125
+  ],
+  [
+   38.949417,
+   39.846083
+  ],
+  [
+   40.181333,
+   41.074604
+  ],
+  [
+   41.397813,
+   42.358583
+  ],
+  [
+   42.707521,
+   44.926812
+  ],
+  [
+   45.208125,
+   45.457208
+  ],
+  [
+   45.762708,
+   47.038688
+  ],
+  [
+   47.37,
+   47.965396
+  ],
+  [
+   48.298854,
+   49.405375
+  ],
+  [
+   49.74225,
+   51.165479
+  ],
+  [
+   51.488125,
+   54.017333
+  ],
+  [
+   54.345229,
+   56.499458
+  ],
+  [
+   56.807208,
+   57.669854
+  ],
+  [
+   57.986146,
+   60.231667
+  ],
+  [
+   60.541187,
+   61.912958
+  ],
+  [
+   62.246167,
+   64.131021
+  ],
+  [
+   64.453146,
+   65.2785
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "You're walking to school,",
+   "s": 0.0,
+   "e": 0.8
+  },
+  {
+   "text": "the street flickers,",
+   "s": 1.3,
+   "e": 2.04
+  },
+  {
+   "text": "September 23,",
+   "s": 2.48,
+   "e": 3.26
+  },
+  {
+   "text": "1972,",
+   "s": 3.88,
+   "e": 4.68
+  },
+  {
+   "text": "Markos just declared martial law,",
+   "s": 5.28,
+   "e": 7.08
+  },
+  {
+   "text": "the radio is dead,",
+   "s": 7.54,
+   "e": 8.34
+  },
+  {
+   "text": "newspapers,",
+   "s": 8.74,
+   "e": 9.02
+  },
+  {
+   "text": "gone,",
+   "s": 9.68,
+   "e": 9.86
+  },
+  {
+   "text": "soldiers sealed TV stations,",
+   "s": 10.32,
+   "e": 12.0
+  },
+  {
+   "text": "and Senator Benigno Aquino Jr.",
+   "s": 12.58,
+   "e": 14.42
+  },
+  {
+   "text": "is already under arrest.",
+   "s": 14.82,
+   "e": 16.08
+  },
+  {
+   "text": "By 4am,",
+   "s": 16.62,
+   "e": 17.28
+  },
+  {
+   "text": "about 100 people are packed into camp cream.",
+   "s": 17.62,
+   "e": 19.84
+  },
+  {
+   "text": "This is a dramatized what if.",
+   "s": 20.46,
+   "e": 22.0
+  },
+  {
+   "text": "The history is real,",
+   "s": 22.54,
+   "e": 23.2
+  },
+  {
+   "text": "the time travel isn't.",
+   "s": 23.74,
+   "e": 24.74
+  },
+  {
+   "text": "Schools close,",
+   "s": 24.74,
+   "e": 25.74
+  },
+  {
+   "text": "demonstrations are banned,",
+   "s": 26.3,
+   "e": 27.42
+  },
+  {
+   "text": "curfew starts at midnight,",
+   "s": 27.96,
+   "e": 29.06
+  },
+  {
+   "text": "student activists,",
+   "s": 29.7,
+   "e": 30.34
+  },
+  {
+   "text": "many from Cabotang,",
+   "s": 31.14,
+   "e": 32.14
+  },
+  {
+   "text": "Macabayan are hunted,",
+   "s": 32.34,
+   "e": 33.5
+  },
+  {
+   "text": "some go underground,",
+   "s": 34.1,
+   "e": 34.84
+  },
+  {
+   "text": "some join the new people's army,",
+   "s": 35.5,
+   "e": 36.96
+  },
+  {
+   "text": "your seatmate whispers,",
+   "s": 37.5,
+   "e": 38.32
+  },
+  {
+   "text": "keep your head down,",
+   "s": 38.88,
+   "e": 39.66
+  },
+  {
+   "text": "you cut your hair,",
+   "s": 40.12,
+   "e": 40.96
+  },
+  {
+   "text": "you stay inside,",
+   "s": 41.3,
+   "e": 41.84
+  },
+  {
+   "text": "state TV promises a new society.",
+   "s": 42.7,
+   "e": 44.58
+  },
+  {
+   "text": "Wait,",
+   "s": 44.58,
+   "e": 45.06
+  },
+  {
+   "text": "what can one student do?",
+   "s": 45.62,
+   "e": 46.86
+  },
+  {
+   "text": "You remember,",
+   "s": 47.38,
+   "e": 47.68
+  },
+  {
+   "text": "thousands detained,",
+   "s": 48.26,
+   "e": 49.02
+  },
+  {
+   "text": "over 3000 killed,",
+   "s": 49.72,
+   "e": 50.96
+  },
+  {
+   "text": "Markos holding power until 1986,",
+   "s": 51.48,
+   "e": 53.46
+  },
+  {
+   "text": "you can't just stand here and watch everything happen,",
+   "s": 54.26,
+   "e": 56.28
+  },
+  {
+   "text": "so what do you do?",
+   "s": 56.72,
+   "e": 57.48
+  },
+  {
+   "text": "Spread information like the student activists,",
+   "s": 58.0,
+   "e": 59.8
+  },
+  {
+   "text": "join the armed resistance,",
+   "s": 60.54,
+   "e": 61.54
+  },
+  {
+   "text": "or stay silent and follow orders,",
+   "s": 62.12,
+   "e": 63.96
+  },
+  {
+   "text": "comment below.",
+   "s": 64.36,
+   "e": 64.92
+  }
+ ]
+}

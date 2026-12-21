@@ -17,6 +17,15 @@
    "source": "user-requested topic (not sourced from competitor research)",
    "path": "results/lemo-opuscar/marcos-martial-law-justification",
    "skill": "lemo-opuscar"
+  },
+  {
+   "id": "ricks_time_travel_martial_law",
+   "date": "2026-12-21",
+   "title": "What If You Woke Up On The Day Marcos Declared Martial Law?",
+   "topic": "Time-travel what-if: reacting to the first day of martial law in the Philippines (Sept 23, 1972)",
+   "source": "user-requested topic (not sourced from competitor research)",
+   "path": "results/ricks-clips-style/time-travel-martial-law",
+   "skill": "ricks-clips-style"
   }
  ]
 }
