@@ -1,0 +1,22 @@
+CREDITS — "What Was Marcos Sr.'s Justification for Martial Law?" (Phistory)
+
+PICTURE
+- Artwork (paper texture, halftone dots, case file, icons, TV, car, stamps, grain, transitions): drawn procedurally in code in index.html (SVG + Canvas 2D). No stock images, photos, footage or generated images.
+
+VOICE
+- Kokoro offline TTS (kokoro-onnx) via the Lemo-Opuscar core voice tool. Voice: am_michael. No third-party voice recording used.
+
+MUSIC AND SOUND EFFECTS
+- Original score and all sound effects synthesized from scratch in music.py (NumPy + SciPy). No samples, loops or third-party recordings.
+
+FONTS (downloaded from Google Fonts into fonts/ + fonts.css; all SIL Open Font License 1.1)
+- Alfa Slab One — JM Type Foundry / Centro Tipo Editorial — OFL 1.1 — headlines
+- Bagel Fat One — Kyungwon Kim (JAMO) — OFL 1.1 — giant numerals / dates
+- JetBrains Mono (weights 500, 800) — JetBrains — OFL 1.1 — case labels, dates, captions/HUD
+- Noto Sans (weights 500, 900) — Adobe / Google — OFL 1.1 — caption bars and stamps
+  OFL text: https://openfontlicense.org
+
+TOOLS
+- Playwright / Chromium headless shell (Apache-2.0) for frame-by-frame capture.
+- FFmpeg (LGPL/GPL) for encoding, concat and loudness mastering.
+- Lemo-Opuscar Halftone Dossier style toolkit (official GitHub main, 2026-11-17 snapshot) for the rendering methodology; this film is an original Phistory production with no LemoLab credit or watermark.

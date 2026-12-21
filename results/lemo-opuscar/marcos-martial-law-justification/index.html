@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What Was Marcos Sr.'s Justification for Martial Law?</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F4ECDD; }
+  svg, canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #paper { mix-blend-mode: multiply; pointer-events: none; }
+  #fx { pointer-events: none; }
+  .mul { mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="boil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence id="boilT" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 15.2" result="gm"/>
+      <feComposite in="d" in2="gm" operator="in"/>
+    </filter>
+    <filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="21" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.9" result="gm"/>
+      <feComposite in="d" in2="gm" operator="in"/>
+    </filter>
+    <clipPath id="frameClip"><rect width="1080" height="1920"/></clipPath>
+  </defs>
+  <g clip-path="url(#frameClip)">
+    <g id="cam"><g id="world"></g></g>
+    <g id="hud"></g>
+    <g id="wipe"></g>
+    <rect id="flash" width="1080" height="1920" fill="#FFFFFF" opacity="0"/>
+    <rect id="fade" width="1080" height="1920" fill="#1D2340" opacity="0"/>
+  </g>
+</svg>
+<canvas id="paper" width="1080" height="1920"></canvas>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const W = 1080, H = 1920, FPS = 30, DUR = 59.8;
+window.DUR = DUR;
+const C = {
+  paper: '#F4ECDD', cream: '#FFF4E2', navy: '#1D2340', blue: '#2E55D6', pink: '#FF5A87',
+  yellow: '#FFC628', red: '#E8384F', night: '#18203F', night2: '#2A3568', mint: '#56C29E', gray: '#8A8174',
+};
+const F = {
+  slab: "'Alfa Slab One'", bagel: "'Bagel Fat One'", mono: "'JetBrains Mono', 'Noto Sans'", sans: "'Noto Sans'",
+};
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, str, attrs) { const e = el('text', attrs, parent); e.textContent = str; return e; }
+function tf(e, x = 0, y = 0, s = 1, r = 0, sy) {
+  e.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(4)} ${(sy ?? s).toFixed(4)})`);
+}
+function zoom(g, s, x = W / 2, y = H / 2) {
+  g.setAttribute('transform', `translate(${x} ${y}) scale(${s.toFixed(4)}) translate(${-x} ${-y})`);
+}
+function op(e, o) { e.setAttribute('opacity', Math.max(0, Math.min(1, o)).toFixed(3)); }
+function show(e, v) { e.style.display = v ? '' : 'none'; }
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  in: p => p * p * p,
+  io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back: p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const pop = (t, t0, d = 0.35) => t < t0 ? 0 : E.back(seg(t, t0, t0 + d));
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const mctx = document.createElement('canvas').getContext('2d');
+function measure(str, size, family, weight = 900) { mctx.font = `${weight} ${size}px ${family}`; return mctx.measureText(str).width; }
+function fitSize(str, maxW, family, start = 120, weight = 900, min = 28) {
+  let s = start;
+  while (s > min && measure(str, s, family, weight) > maxW) s -= 2;
+  return s;
+}
+
+function chars(parent, str, o) {
+  const { x, y, size, family, weight = 900, fill = C.navy, anchor = 'start', ls = 0, shadow, stroke, sw = 0 } = o;
+  const g = el('g', {}, parent);
+  const arr = [...str];
+  const widths = arr.map(c => measure(c, size, family, weight));
+  const total = widths.reduce((a, b) => a + b, 0) + ls * Math.max(0, arr.length - 1);
+  let cx = anchor === 'middle' ? x - total / 2 : anchor === 'end' ? x - total : x;
+  const items = arr.map((ch, i) => {
+    const cg = el('g', {}, g);
+    const base = { x: 0, y: 0, 'font-size': size, 'font-family': family, 'font-weight': weight, 'text-anchor': 'middle' };
+    if (shadow) txt(cg, ch, { ...base, x: shadow.dx, y: shadow.dy, fill: shadow.fill, class: 'mul' });
+    const st = stroke ? { stroke, 'stroke-width': sw, 'paint-order': 'stroke', 'stroke-linejoin': 'round' } : {};
+    if (ch !== ' ') txt(cg, ch, { ...base, fill, ...st });
+    const it = { g: cg, x: cx + widths[i] / 2, y, w: widths[i], size };
+    cx += widths[i] + ls;
+    tf(cg, it.x, it.y);
+    return it;
+  });
+  return { g, items, total };
+}
+function charsPop(c, t, t0, stagger = 0.025, d = 0.34, from = 60) {
+  c.items.forEach((it, i) => {
+    const s = t0 + i * stagger;
+    const p = seg(t, s, s + d);
+    const h = it.size * 0.35;
+    if (t < s) { op(it.g, 0); return; }
+    op(it.g, 1);
+    const sc = E.back(p);
+    const sq = 1 + 0.22 * Math.sin(p * Math.PI) * (1 - p);
+    it.g.setAttribute('transform', `translate(${it.x} ${it.y + from * (1 - E.out(p))}) translate(0 ${-h}) scale(${(sc / sq).toFixed(3)} ${(sc * sq).toFixed(3)}) translate(0 ${h})`);
+  });
+}
+
+// ---------- readcheck registry ----------
+const readTexts = [];
+function regBox(id, text, x0, y0, x1, y1, t0, t1, pass = false) {
+  readTexts.push({ id, text, x0: Math.round(x0), y0: Math.round(y0), x1: Math.round(x1), y1: Math.round(y1), t0, t1, ...(pass ? { pass: true } : {}) });
+}
+function regText(id, text, x, y, size, family, weight, anchor, t0, t1, pass = false) {
+  const w = measure(text, size, family, weight);
+  const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+  regBox(id, text, x0, y - size * 0.88, x0 + w, y + size * 0.22, t0, t1, pass);
+}
+
+function halftone(parent, { x0 = 0, y0 = 0, w = W, h = H, step = 24, angle = 15, color, f, maxK = 0.62 }) {
+  const a = angle * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  const n = Math.ceil(Math.hypot(w, h) / step / 2) + 2;
+  let d = '';
+  for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+    const u = i * step, v = j * step;
+    const x = x0 + w / 2 + u * ca - v * sa, y = y0 + h / 2 + u * sa + v * ca;
+    if (x < x0 - step || x > x0 + w + step || y < y0 - step || y > y0 + h + step) continue;
+    const s = clamp(f(x, y)); if (s < 0.05) continue;
+    const r = s * step * maxK;
+    d += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`;
+  }
+  return el('path', { d, fill: color }, parent);
+}
+const radial = (cx, cy, R, pw = 1.2) => (x, y) => Math.pow(clamp(1 - Math.hypot(x - cx, y - cy) / R), pw);
+const edge = (R = 1300, pw = 1.6) => (x, y) => Math.pow(clamp(Math.hypot(x - W / 2, y - H / 2) / R - 0.32), pw) * 1.3;
+function bg(parent, color) { return el('rect', { width: W, height: H, fill: color }, parent); }
+
+// ---------- caption bar (multiline) ----------
+function caption(parent, lines, { x = W / 2, y = 1640, size = 40 } = {}) {
+  const g = el('g', {}, parent);
+  const inner = el('g', {}, g);
+  const ws = lines.map(parts => parts.reduce((a, [s]) => a + measure(s, size, F.sans, 900), 0));
+  const maxW = Math.max(...ws), padX = 32, lineH = size * 1.22, hgt = lines.length * lineH + 28;
+  el('rect', { x: -maxW / 2 - padX + 9, y: -hgt / 2 + 9, width: maxW + padX * 2, height: hgt, rx: 16, fill: C.pink, class: 'mul' }, inner);
+  el('rect', { x: -maxW / 2 - padX, y: -hgt / 2, width: maxW + padX * 2, height: hgt, rx: 16, fill: C.navy }, inner);
+  lines.forEach((parts, i) => {
+    const t = el('text', { x: -ws[i] / 2, y: -hgt / 2 + 22 + (i + 0.76) * lineH, 'font-size': size, 'font-family': F.sans, 'font-weight': 900 }, inner);
+    parts.forEach(([s, col]) => { const sp = el('tspan', { fill: col || C.cream }, t); sp.textContent = s; });
+  });
+  return { g, inner, x, y, w: maxW + padX * 2, h: hgt, hgt };
+}
+function captionAnim(c, t, t0) {
+  if (t < t0) { op(c.g, 0); return; }
+  const p = seg(t, t0, t0 + 0.32);
+  op(c.g, seg(t, t0, t0 + 0.1));
+  tf(c.g, c.x, c.y + 38 * (1 - E.out(p)), lerp(0.82, 1, E.back(p)), -0.8 * (1 - p) - 0.35);
+}
+function addCaption(parent, sceneId, lines, fullText, t0, capEnd, y = 1640, size = 40) {
+  const cap = caption(parent, lines, { y, size });
+  const capStart = t0;
+  regBox(`cap-${sceneId}`, fullText, cap.x - cap.w / 2, cap.y - cap.h / 2, cap.x + cap.w / 2, cap.y + cap.h / 2, capStart + 0.10, capEnd, false);
+  return { cap, capStart };
+}
+
+// ---------- stamp ----------
+function stampEl(parent, str, { size = 130, color = C.red, family = F.sans, padX = 40, padY = 22, border = 10, maxW = 880 } = {}) {
+  let w = measure(str, size, family, 900) + padX * 2;
+  if (w > maxW) { size = Math.max(24, size * (maxW - padX * 2) / (w - padX * 2)); w = measure(str, size, family, 900) + padX * 2; }
+  const g = el('g', {}, parent);
+  const inner = el('g', { filter: 'url(#stampInk)' }, g);
+  const h = size * 1.08 + padY * 2;
+  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 20, fill: 'none', stroke: color, 'stroke-width': border }, inner);
+  el('rect', { x: -w / 2 + border * 1.8, y: -h / 2 + border * 1.8, width: w - border * 3.6, height: h - border * 3.6, rx: 10, fill: 'none', stroke: color, 'stroke-width': border * 0.35 }, inner);
+  txt(inner, str, { x: 0, y: size * 0.36, 'font-size': size, 'font-family': family, 'font-weight': 900, fill: color, 'text-anchor': 'middle' });
+  return { g, w, h, size };
+}
+function stampAnim(s, t, t0, x, y, rot) {
+  if (t < t0 - 0.09) { op(s.g, 0); return; }
+  const p = seg(t, t0 - 0.09, t0);
+  const after = Math.max(0, t - t0);
+  const bounce = 1 + 0.05 * Math.sin(after * 30) * Math.exp(-after * 9);
+  op(s.g, p < 1 ? 0.3 + 0.7 * p : 0.93);
+  tf(s.g, x, y, lerp(2.6, 1, E.in(p)) * bounce, rot);
+}
+function addStamp(parent, sceneId, str, opts, t0, t1, x, y, rot) {
+  const s = stampEl(parent, str, opts);
+  regBox(`stamp-${sceneId}`, str, x - s.w / 2, y - s.h / 2, x + s.w / 2, y + s.h / 2, t0 + 0.12, t1, false);
+  return s;
+}
+
+// ---------- drawing helpers ----------
+function rect(parent, x, y, w, h, attrs = {}) { return el('rect', { x, y, width: w, height: h, ...attrs }, parent); }
+function line(parent, x1, y1, x2, y2, attrs = {}) { return el('line', { x1, y1, x2, y2, ...attrs }, parent); }
+function circle(parent, cx, cy, r, attrs = {}) { return el('circle', { cx, cy, r, ...attrs }, parent); }
+function path(parent, d, attrs = {}) { return el('path', { d, ...attrs }, parent); }
+function starPts(cx, cy, R, r, n) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / n, rr = i % 2 ? r : R;
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  return pts;
+}
+function poly(parent, pts, attrs = {}) { return el('polygon', { points: pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '), ...attrs }, parent); }
+function popIn(g, t, t0, x, y, rot = 0, scale = 1, from = 90, dur = 0.42) {
+  if (t < t0) { op(g, 0); return; }
+  const p = seg(t, t0, t0 + dur);
+  op(g, 1);
+  tf(g, x, y + from * (1 - E.out(p)), scale * E.back(p), rot);
+}
+function folder(parent, w, h, fill = C.yellow, stroke = C.navy, lw = 8) {
+  const g = el('g', {}, parent);
+  path(g, `M${-w / 2} ${-h / 2} L${-w / 2 + w * 0.36} ${-h / 2} L${-w / 2 + w * 0.42} ${-h / 2 + 42} L${w / 2} ${-h / 2 + 42} L${w / 2} ${h / 2} L${-w / 2} ${h / 2} Z`, { fill, stroke, 'stroke-width': lw, 'stroke-linejoin': 'round' });
+  return g;
+}
+function starIcon(parent, cx, cy, R, fill = C.red, stroke = C.navy, lw = 6, r = 0.45, n = 12) {
+  return poly(parent, starPts(cx, cy, R, R * r, n), { fill, stroke, 'stroke-width': lw, 'stroke-linejoin': 'round' });
+}
+
+// ============================================================
+// build film
+// ============================================================
+const world = document.getElementById('world');
+const hud = document.getElementById('hud');
+const wipe = document.getElementById('wipe');
+const flash = document.getElementById('flash');
+const fade = document.getElementById('fade');
+const cam = document.getElementById('cam');
+const scenes = [];
+let hudUpdate = () => {}, wipeUpdate = () => {};
+const SHAKES = [];
+const FLASHES = [];
+
+function buildAll() {
+const T = {
+  l01: 0.45, l02: 3.50, l03: 9.94, l04: 16.19, l05: 22.18, l06: 27.17, l07: 32.55,
+  l08: 37.80, l09: 43.32, l10: 48.43,
+};
+const CUT = [0, 3.33, 9.81, 16.02, 22.05, 27.00, 32.38, 37.62, 43.14, 48.25, 55.73, 59.8];
+
+function scene(t0, t1, id, build) {
+  const g = el('g', {}, world); show(g, false);
+  const update = build(g);
+  scenes.push({ t0, t1, g, id, update });
+}
+
+// ---------- S1: hook ----------
+scene(0, CUT[1], 'hook', (g) => {
+  bg(g, C.blue);
+  halftone(g, { color: C.yellow, step: 25, angle: 15, f: radial(880, 380, 850, 1.3), maxK: 0.66 });
+  halftone(g, { color: C.navy, step: 25, angle: 70, f: edge(1200, 1.8), maxK: 0.58 }).setAttribute('class', 'mul');
+  const meta = txt(g, 'PHISTORY · CASE FILE 1081 · 1972', { x: 64, y: 122, 'font-size': 26, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'letter-spacing': 3 });
+  regText('hook-kicker', 'PHISTORY · CASE FILE 1081 · 1972', 64, 122, 26, F.mono, 800, 'start', 0.0, 3.32);
+
+  const s1 = fitSize('HE CALLED IT', 950, F.slab, 132, 400);
+  const s2 = fitSize('A RESCUE.', 950, F.slab, 182, 400);
+  const h1 = chars(g, 'HE CALLED IT', { x: 64, y: 286, size: s1, family: F.slab, weight: 400, fill: C.cream, shadow: { fill: C.pink, dx: 9, dy: 9 } });
+  const h2 = chars(g, 'A RESCUE.', { x: 64, y: 478, size: s2, family: F.slab, weight: 400, fill: C.yellow, shadow: { fill: C.navy, dx: 9, dy: 9 } });
+  const popEnd1 = 0.0 + 0.025 * 10 + 0.34, popEnd2 = 0.28 + 0.025 * 8 + 0.34;
+  regText('hook-h1', 'HE CALLED IT', 64, 286, s1, F.slab, 400, 'start', popEnd1, 3.2);
+  regText('hook-h2', 'A RESCUE.', 64, 478, s2, F.slab, 400, 'start', popEnd2, 3.2);
+
+  const fg = el('g', {}, g);
+  const fld = folder(fg, 820, 540, C.cream, C.navy, 9);
+  rect(fld, -350, -140, 700, 280, { rx: 8, fill: 'none', stroke: C.navy, 'stroke-width': 4, 'stroke-dasharray': '12 10' });
+  txt(fld, 'CASE NO. 1081', { x: 0, y: -70, 'font-size': 52, 'font-family': F.slab, fill: C.navy, 'text-anchor': 'middle' });
+  txt(fld, 'JUSTIFICATION FOR MARTIAL LAW', { x: 0, y: -12, 'font-size': 25, 'font-family': F.mono, 'font-weight': 800, fill: C.blue, 'text-anchor': 'middle', 'letter-spacing': 2 });
+  txt(fld, 'SUBJECT: FERDINAND E. MARCOS', { x: 0, y: 40, 'font-size': 23, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle', 'letter-spacing': 1 });
+  // paperclip
+  rect(fld, 280, -300, 34, 110, { rx: 17, fill: 'none', stroke: C.red, 'stroke-width': 8 });
+  const st = addStamp(g, 'hook', 'RESCUE?', { size: 156, color: C.red, border: 12 }, 0.86, 3.2, 540, 1120, -8);
+  SHAKES.push([0.86, 18, 0.34]); FLASHES.push([0.86, 0.32]);
+  const cap = addCaption(g, 'hook', [[['He called it a ', C.cream], ['rescue.', C.yellow]]], 'He called it a rescue.', 0.30, 3.20, 1640, 44);
+  return (t) => {
+    charsPop(h1, t, 0.0, 0.025, 0.34);
+    charsPop(h2, t, 0.28, 0.028, 0.34);
+    popIn(fg, t, 0.45, 540, 1080, -3, 1, 140, 0.5);
+    // subtle bob
+    if (t >= 0.95) tf(fg, 540, 1080 + Math.sin((t - 0.95) * 2.2) * 4, 1, -3);
+    stampAnim(st, t, 0.86, 540, 1120, -8);
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S2: the address ----------
+scene(CUT[1], CUT[2], 'address', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.yellow, step: 24, angle: 20, f: radial(700, 950, 760, 1.3), maxK: 0.64 });
+  halftone(g, { color: C.pink, step: 24, angle: 65, f: edge(1400, 1.7), maxK: 0.56 }).setAttribute('class', 'mul');
+  const hs = fitSize('THE ADDRESS', 920, F.slab, 108, 400);
+  const hd = chars(g, 'THE ADDRESS', { x: 64, y: 288, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  regText('addr-h', 'THE ADDRESS', 64, 288, hs, F.slab, 400, 'start', 3.33 + 0.025 * 10 + 0.34, 9.68);
+
+  // date block
+  const dg = el('g', {}, g);
+  rect(dg, -430, -66, 860, 132, { rx: 14, fill: C.navy });
+  rect(dg, -420, -56, 840, 112, { rx: 10, fill: 'none', stroke: C.yellow, 'stroke-width': 4 });
+  txt(dg, '23 SEP 1972', { x: 0, y: 27, 'font-size': 76, 'font-family': F.bagel, fill: C.yellow, 'text-anchor': 'middle', 'letter-spacing': 5 });
+  regText('addr-date', '23 SEP 1972', 540, 465, 76, F.bagel, 400, 'middle', 3.55, 9.68);
+
+  // TV set
+  const tv = el('g', {}, g);
+  // antenna
+  line(tv, -80, -370, -200, -490, { stroke: C.navy, 'stroke-width': 12, 'stroke-linecap': 'round' });
+  line(tv, 80, -370, 200, -490, { stroke: C.navy, 'stroke-width': 12, 'stroke-linecap': 'round' });
+  circle(tv, -200, -490, 14, { fill: C.red, stroke: C.navy, 'stroke-width': 6 });
+  circle(tv, 200, -490, 14, { fill: C.red, stroke: C.navy, 'stroke-width': 6 });
+  // cabinet
+  rect(tv, -410, -360, 820, 660, { rx: 34, fill: C.navy, stroke: C.navy, 'stroke-width': 9 });
+  rect(tv, -370, -318, 600, 520, { rx: 28, fill: C.cream, stroke: C.pink, 'stroke-width': 8 });
+  // screen contents
+  const scr = el('g', {}, tv);
+  halftone(scr, { x0: -360, y0: -308, w: 580, h: 500, step: 22, angle: 30, color: C.yellow, f: radial(-70, -180, 430, 1.2), maxK: 0.62 });
+  // podium silhouette
+  path(scr, 'M-70 172 L-70 20 C-70 -20 -40 -46 0 -46 C40 -46 70 -20 70 20 L70 172 Z', { fill: C.navy });
+  circle(scr, 0, -88, 44, { fill: C.navy });
+  rect(scr, -160, 118, 320, 86, { rx: 10, fill: C.blue, stroke: C.navy, 'stroke-width': 7 });
+  txt(scr, 'MARCOS', { x: 0, y: 176, 'font-size': 40, 'font-family': F.slab, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 3 });
+  // mic
+  line(scr, 84, 60, 84, 130, { stroke: C.navy, 'stroke-width': 8 });
+  circle(scr, 84, 40, 22, { fill: C.red, stroke: C.navy, 'stroke-width': 6 });
+  // live tag
+  rect(tv, 248, -322, 122, 54, { rx: 8, fill: C.red, stroke: C.navy, 'stroke-width': 5 });
+  txt(tv, 'LIVE', { x: 309, y: -284, 'font-size': 30, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 2 });
+  regText('addr-live', 'LIVE', 849, 716, 30, F.mono, 800, 'middle', 3.7, 9.68);
+  // knobs
+  circle(tv, 305, -160, 34, { fill: C.yellow, stroke: C.navy, 'stroke-width': 7 });
+  circle(tv, 305, -60, 34, { fill: C.pink, stroke: C.navy, 'stroke-width': 7 });
+  line(tv, 285, -160, 320, -184, { stroke: C.navy, 'stroke-width': 7, 'stroke-linecap': 'round' });
+  line(tv, 290, -80, 320, -40, { stroke: C.navy, 'stroke-width': 7, 'stroke-linecap': 'round' });
+  // name plate below
+  rect(tv, -350, 330, 700, 78, { rx: 8, fill: C.yellow, stroke: C.navy, 'stroke-width': 7 });
+  txt(tv, 'FERDINAND E. MARCOS · PRESIDENT', { x: 0, y: 381, 'font-size': 27, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle', 'letter-spacing': 1 });
+  regText('addr-plate', 'FERDINAND E. MARCOS · PRESIDENT', 540, 381, 27, F.mono, 800, 'middle', 3.7, 9.68);
+
+  // proclamation tag
+  const tag = el('g', {}, g);
+  rect(tag, -420, -48, 840, 96, { rx: 12, fill: C.cream, stroke: C.navy, 'stroke-width': 7 });
+  rect(tag, -420, -48, 180, 96, { rx: 12, fill: C.pink, stroke: C.navy, 'stroke-width': 7 });
+  txt(tag, 'EXHIBIT', { x: -330, y: 11, 'font-size': 31, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+  txt(tag, 'PROCLAMATION 1081 · 21 SEP 1972', { x: 90, y: 11, 'font-size': 28, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle' });
+  regText('addr-tag', 'PROCLAMATION 1081 · 21 SEP 1972', 630, 1491, 28, F.mono, 800, 'middle', 3.85, 9.68);
+  regText('addr-tag2', 'EXHIBIT', 210, 1491, 31, F.mono, 800, 'middle', 3.85, 9.68);
+
+  const cap = addCaption(g, 'address', [
+    [['September 23, 1972.', C.yellow]],
+    [['Marcos announces ', C.cream], ['martial law.', C.yellow]],
+  ], 'September 23, 1972. Marcos announces martial law.', 3.34, 9.74, 1640, 42);
+
+  return (t) => {
+    charsPop(hd, t, 3.34, 0.025, 0.34);
+    popIn(dg, t, 3.36, 540, 438, 0, 1, 60, 0.4);
+    popIn(tv, t, 3.48, 540, 1000, 0, 1, 120, 0.5);
+    popIn(tag, t, 3.85, 540, 1480, 0, 1, 70, 0.4);
+    zoom(g, 1 + 0.028 * E.io(seg(t, 3.4, 9.6)));
+    // screen flicker + scanline
+    const fl = 0.92 + 0.08 * Math.sin(t * 23);
+    op(scr, fl);
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S3: the purpose ----------
+scene(CUT[2], CUT[3], 'purpose', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.blue, step: 24, angle: 15, f: radial(880, 360, 760, 1.4), maxK: 0.66 });
+  halftone(g, { color: C.pink, step: 24, angle: 70, f: radial(60, 1600, 560, 1.3), maxK: 0.58 }).setAttribute('class', 'mul');
+  const hs = fitSize('THE PURPOSE', 900, F.slab, 106, 400);
+  const hd = chars(g, 'THE PURPOSE', { x: 64, y: 282, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  regText('purp-h', 'THE PURPOSE', 64, 282, hs, F.slab, 400, 'start', 9.82 + 0.025 * 10 + 0.34, 15.95);
+
+  const doc = el('g', {}, g);
+  rect(doc, -430, -350, 860, 700, { rx: 6, fill: C.cream, stroke: C.navy, 'stroke-width': 7 });
+  rect(doc, -430, -350, 860, 84, { fill: C.navy });
+  txt(doc, 'CONSTITUTION OF THE PHILIPPINES · 1935', { x: 0, y: -297, 'font-size': 26, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 1 });
+  rect(doc, -380, -230, 760, 64, { rx: 6, fill: C.yellow, stroke: C.navy, 'stroke-width': 4 });
+  txt(doc, 'ARTICLE VII, SECTION 10 (2)', { x: 0, y: -188, 'font-size': 31, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle' });
+  // text lines
+  txt(doc, 'The President shall be Commander-in-Chief', { x: -380, y: -112, 'font-size': 24, 'font-family': F.mono, 'font-weight': 500, fill: C.navy });
+  txt(doc, 'of all the Armed Forces of the Philippines...', { x: -380, y: -76, 'font-size': 24, 'font-family': F.mono, 'font-weight': 500, fill: C.navy });
+  rect(doc, -390, -38, 780, 112, { rx: 5, fill: 'rgba(255,90,135,0.22)', stroke: C.pink, 'stroke-width': 4 });
+  txt(doc, 'In case of invasion, insurrection or rebellion', { x: -380, y: 4, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.navy });
+  txt(doc, 'or imminent danger thereof, when the public', { x: -380, y: 38, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.navy });
+  txt(doc, 'safety requires it, he may... place the', { x: -380, y: 72, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.navy });
+  txt(doc, 'Philippines or any part thereof under martial law.', { x: -380, y: 106, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.navy });
+  rect(doc, -390, 140, 780, 110, { rx: 4, fill: 'rgba(46,85,214,0.13)', stroke: C.blue, 'stroke-width': 3 });
+  txt(doc, 'MARCOS: “save the Republic, reform our society”', { x: -380, y: 178, 'font-size': 25, 'font-family': F.mono, 'font-weight': 800, fill: C.blue });
+  txt(doc, '23 SEP 1972 · RADIO-TV ADDRESS', { x: -380, y: 220, 'font-size': 22, 'font-family': F.mono, 'font-weight': 500, fill: C.gray });
+  regText('purp-doc', 'ARTICLE VII, SECTION 10 (2)', 540, 502, 31, F.mono, 800, 'middle', 9.95, 15.95);
+
+  // quote plaque
+  const qg = el('g', {}, g);
+  rect(qg, -470, -185, 940, 370, { rx: 20, fill: C.navy, stroke: C.navy, 'stroke-width': 9 });
+  rect(qg, -456, -171, 912, 342, { rx: 12, fill: 'none', stroke: C.yellow, 'stroke-width': 4 });
+  txt(qg, '“', { x: -410, y: -80, 'font-size': 150, 'font-family': F.slab, fill: C.pink, opacity: 0.9 });
+  txt(qg, 'TO SAVE THE REPUBLIC', { x: 0, y: -28, 'font-size': 52, 'font-family': F.slab, fill: C.cream, 'text-anchor': 'middle' });
+  txt(qg, 'AND REFORM OUR SOCIETY.', { x: 0, y: 52, 'font-size': 46, 'font-family': F.slab, fill: C.yellow, 'text-anchor': 'middle' });
+  txt(qg, '— FERDINAND MARCOS · 23 SEP 1972', { x: 0, y: 120, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.pink, 'text-anchor': 'middle', 'letter-spacing': 1 });
+  regBox('purp-quote', 'TO SAVE THE REPUBLIC AND REFORM OUR SOCIETY.', 540 - 440, 1220 - 120, 540 + 440, 1220 + 80, 10.05, 15.95);
+  // highlight swipes
+  const sw1 = rect(g, 0, 0, 0, 14, { fill: C.pink, opacity: 0.8 });
+  const sw2 = rect(g, 0, 0, 0, 14, { fill: C.cream, opacity: 0.9 });
+  const sw1x = 540 - measure('TO SAVE THE REPUBLIC', 52, F.slab, 400) / 2, sw2x = 540 - measure('AND REFORM OUR SOCIETY.', 46, F.slab, 400) / 2;
+  const cap = addCaption(g, 'purpose', [
+    [['He claims one constitutional purpose:', C.cream]],
+    [['save the Republic, ', C.cream], ['reform our society.', C.yellow]],
+  ], 'He claims one constitutional purpose: save the Republic, reform our society.', 9.82, 15.90, 1640, 40);
+
+  return (t) => {
+    charsPop(hd, t, 9.82, 0.025, 0.34);
+    popIn(doc, t, 9.88, 540, 690, -1.5, 1, 100, 0.45);
+    popIn(qg, t, 10.55, 540, 1265, 0, 1, 120, 0.45);
+    // highlight swipes at save/reform
+    sw1.setAttribute('x', sw1x); sw1.setAttribute('y', 1250);
+    sw1.setAttribute('width', (measure('TO SAVE THE REPUBLIC', 52, F.slab, 400) * E.out(seg(t, 12.6, 13.1))).toFixed(1));
+    sw2.setAttribute('x', sw2x); sw2.setAttribute('y', 1336);
+    sw2.setAttribute('width', (measure('AND REFORM OUR SOCIETY.', 46, F.slab, 400) * E.out(seg(t, 13.6, 14.1))).toFixed(1));
+    zoom(g, 1 + 0.03 * E.io(seg(t, 9.9, 15.8)));
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S4: his evidence ----------
+scene(CUT[3], CUT[4], 'evidence', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.yellow, step: 24, angle: 25, f: radial(1000, 600, 680, 1.4), maxK: 0.62 });
+  halftone(g, { color: C.pink, step: 24, angle: 65, f: edge(1450, 1.7), maxK: 0.55 }).setAttribute('class', 'mul');
+  const hs = fitSize('HIS EVIDENCE', 920, F.slab, 108, 400);
+  const hd = chars(g, 'HIS EVIDENCE', { x: 64, y: 280, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.yellow, dx: 8, dy: 8 } });
+  regText('ev-h', 'HIS EVIDENCE', 64, 280, hs, F.slab, 400, 'start', 16.03 + 0.025 * 11 + 0.34, 22.0);
+
+  function card(y, num, col, title1, title2, tag, iconFn, tIn) {
+    const cg = el('g', {}, g);
+    rect(cg, -460, -140, 920, 280, { rx: 18, fill: C.cream, stroke: C.navy, 'stroke-width': 9 });
+    rect(cg, -460, -140, 126, 280, { rx: 18, fill: col, stroke: C.navy, 'stroke-width': 9 });
+    rect(cg, -455, -130, 116, 260, { rx: 10, fill: 'none', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 3 });
+    txt(cg, num, { x: -397, y: -20, 'font-size': 52, 'font-family': F.bagel, fill: C.navy, 'text-anchor': 'middle' });
+    txt(cg, new Date(0).getUTCFullYear ? 'EXHIBIT' : 'EXHIBIT', { x: -397, y: 34, 'font-size': 18, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle' });
+    // icon plate
+    const ig = el('g', {}, cg);
+    circle(ig, -210, 0, 92, { fill: C.paper, stroke: C.navy, 'stroke-width': 6 });
+    iconFn(ig, -210, 0);
+    const ts = fitSize(title1, 470, F.slab, 54, 400);
+    txt(cg, title1, { x: -78, y: -30, 'font-size': ts, 'font-family': F.slab, fill: C.navy });
+    txt(cg, title2, { x: -78, y: 42, 'font-size': ts, 'font-family': F.slab, fill: col === C.yellow ? C.blue : col });
+    txt(cg, tag, { x: -76, y: 98, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.gray, 'letter-spacing': 1 });
+    regText(`ev-${num}-a1`, title1, 540 - 78, y - 30, ts, F.slab, 400, 'start', tIn + 0.35, 22.0);
+    regText(`ev-${num}-a2`, title2, 540 - 78, y + 42, ts, F.slab, 400, 'start', tIn + 0.35, 22.0);
+    regText(`ev-${num}-b`, tag, 540 - 76, y + 98, 24, F.mono, 800, 'start', tIn + 0.35, 22.0);
+    return cg;
+  }
+  const c1 = card(460, '01', C.blue, 'COMMUNIST', 'INSURGENCY', 'NPA · ARMED REBELLION', (ig, x, y) => {
+    starIcon(ig, x, y, 58, C.red, C.navy, 6, 0.45, 5);
+    txt(ig, 'NPA', { x, y: y + 18, 'font-size': 32, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+  }, 16.95);
+  const c2 = card(850, '02', C.pink, 'MINDANAO', 'REVOLT', 'SEPARATIST REBELLION', (ig, x, y) => {
+    path(ig, `M${x - 62} ${y - 6} C${x - 40} ${y - 58} ${x + 20} ${y - 52} ${x + 50} ${y - 22} C${x + 84} ${y + 4} ${x + 56} ${y + 48} ${x + 14} ${y + 44} C${x - 20} ${y + 40} ${x - 34} ${y + 54} ${x - 54} ${y + 30} C${x - 76} ${y + 10} ${x - 78} ${y + 4} ${x - 62} ${y - 6}Z`, { fill: C.yellow, stroke: C.navy, 'stroke-width': 6, 'stroke-linejoin': 'round' });
+    circle(ig, x + 12, y - 2, 10, { fill: C.red, stroke: C.navy, 'stroke-width': 4 });
+  }, 18.75);
+  const c3 = card(1240, '03', C.yellow, 'MANILA', 'BOMBINGS', 'A WAVE OF ATTACKS', (ig, x, y) => {
+    starIcon(ig, x, y, 60, C.red, C.navy, 6, 0.42, 12);
+    circle(ig, x, y, 16, { fill: C.yellow, stroke: C.navy, 'stroke-width': 5 });
+  }, 18.85);
+
+  const cap = addCaption(g, 'evidence', [
+    [['His evidence: ', C.cream], ['communist insurgency,', C.yellow]],
+    [['Mindanao revolt, ', C.cream], ['Manila bombings.', C.yellow]],
+  ], 'His evidence: communist insurgency, Mindanao revolt, Manila bombings.', 16.03, 21.98, 1620, 40);
+
+  return (t) => {
+    charsPop(hd, t, 16.03, 0.025, 0.34);
+    popIn(c1, t, 16.95, 540, 460, -0.8, 1, 110, 0.45);
+    popIn(c2, t, 18.75, 540, 850, 0.7, 1, 110, 0.45);
+    popIn(c3, t, 18.85, 540, 1240, -0.5, 1, 110, 0.45);
+    const yShift = lerp(35, -35, E.io(seg(t, 16.05, 21.9)));
+    g.setAttribute('transform', `translate(0 ${yShift.toFixed(2)})`);
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S5: final spark / ambush ----------
+scene(CUT[4], CUT[5], 'ambush', (g) => {
+  bg(g, C.night);
+  halftone(g, { color: C.night2, step: 24, angle: 20, f: radial(540, 1000, 800, 1.2), maxK: 0.68 });
+  halftone(g, { color: C.pink, step: 24, angle: 70, f: radial(540, 980, 520, 1.8), maxK: 0.55 });
+  halftone(g, { color: C.navy, step: 24, angle: 45, f: edge(1300, 1.7), maxK: 0.55 });
+  const hs = fitSize('THE FINAL SPARK', 950, F.slab, 100, 400);
+  const hd = chars(g, 'THE FINAL SPARK', { x: 64, y: 280, size: hs, family: F.slab, weight: 400, fill: C.cream, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  regText('amb-h', 'THE FINAL SPARK', 64, 280, hs, F.slab, 400, 'start', 22.06 + 0.025 * 14 + 0.34, 26.95);
+
+  // date tag top right
+  const dt = el('g', {}, g);
+  rect(dt, -150, -36, 300, 72, { rx: 10, fill: C.yellow, stroke: C.navy, 'stroke-width': 5 });
+  txt(dt, '22 SEP 1972', { x: 0, y: 12, 'font-size': 34, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle' });
+  regText('amb-date', '22 SEP 1972', 860, 442, 34, F.mono, 800, 'middle', 22.2, 26.95);
+
+  // road
+  poly(g, [[-60, 1390], [1140, 1110], [1140, 1300], [-60, 1650]], { fill: '#232A4A', stroke: C.navy, 'stroke-width': 6 });
+  for (let i = 0; i < 7; i++) {
+    const x = 60 + i * 170, y = 1460 - i * 42;
+    rect(g, x, y, 88, 12, { fill: C.yellow, transform: `rotate(-13 ${x} ${y})`, rx: 5 });
+  }
+  // lamp
+  line(g, 920, 500, 920, 1240, { stroke: C.navy, 'stroke-width': 12 });
+  circle(g, 920, 500, 46, { fill: C.yellow, stroke: C.navy, 'stroke-width': 6 });
+  poly(g, [[900, 500], [760, 930], [1060, 900]], { fill: 'rgba(255,198,40,0.16)' });
+
+  // starburst behind car
+  const burst = el('g', {}, g);
+  starIcon(burst, 0, 0, 360, C.yellow, C.navy, 9, 0.46, 18);
+  starIcon(burst, 0, 0, 250, C.red, C.navy, 8, 0.44, 16);
+  txt(burst, 'AMBUSH', { x: 0, y: 20, 'font-size': 76, 'font-family': F.slab, fill: C.cream, stroke: C.navy, 'stroke-width': 8, 'paint-order': 'stroke', 'text-anchor': 'middle' });
+
+  // car
+  const car = el('g', {}, g);
+  const S = { stroke: C.navy, 'stroke-width': 9, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+  // body
+  path(car, 'M-330 30 L-340 -40 C-340 -85 -300 -105 -235 -110 L-140 -155 C-95 -185 -10 -190 55 -172 L140 -115 C245 -108 315 -85 338 -30 L345 40 L-330 40 Z', { fill: C.cream, ...S });
+  path(car, 'M-200 -105 L-130 -145 C-85 -162 -20 -165 28 -152 L95 -108 Z', { fill: C.blue, ...S });
+  line(car, -58, -160, -58, -105, { ...S });
+  // stripe
+  rect(car, -325, -35, 660, 26, { fill: C.pink, stroke: C.navy, 'stroke-width': 4 });
+  // wheels
+  for (const wx of [-215, 190]) {
+    circle(car, wx, 48, 72, { fill: C.navy, stroke: C.navy, 'stroke-width': 6 });
+    circle(car, wx, 48, 32, { fill: C.yellow, stroke: C.navy, 'stroke-width': 5 });
+    circle(car, wx, 48, 10, { fill: C.navy });
+  }
+  // windows shine, bullet holes
+  for (let i = 0; i < 6; i++) circle(car, -10 + i * 44, -20 + (i % 2) * 22, 9, { fill: C.navy });
+  // headlight
+  circle(car, -335, -5, 24, { fill: C.yellow, stroke: C.navy, 'stroke-width': 6 });
+  // door handle
+  rect(car, -120, -75, 44, 12, { rx: 5, fill: C.navy });
+  // car skid lines
+  line(car, 430, 80, 560, 58, { stroke: C.cream, 'stroke-width': 7, 'stroke-linecap': 'round' });
+  line(car, 450, 120, 590, 96, { stroke: C.cream, 'stroke-width': 5, 'stroke-linecap': 'round' });
+
+  // name plate
+  const plate = el('g', {}, g);
+  rect(plate, -430, -70, 860, 140, { rx: 12, fill: C.cream, stroke: C.navy, 'stroke-width': 9 });
+  rect(plate, -430, -70, 170, 140, { rx: 12, fill: C.red, stroke: C.navy, 'stroke-width': 9 });
+  txt(plate, 'TARGET', { x: -345, y: 10, 'font-size': 28, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+  txt(plate, 'DEFENSE SECRETARY', { x: 65, y: -18, 'font-size': 27, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle', 'letter-spacing': 1 });
+  txt(plate, 'JUAN PONCE ENRILE', { x: 65, y: 30, 'font-size': 38, 'font-family': F.slab, fill: C.navy, 'text-anchor': 'middle' });
+  regText('amb-plate1', 'DEFENSE SECRETARY', 605, 1302, 27, F.mono, 800, 'middle', 23.55, 26.95);
+  regText('amb-plate2', 'JUAN PONCE ENRILE', 605, 1350, 38, F.slab, 400, 'middle', 23.55, 26.95);
+  regText('amb-target', 'TARGET', 195, 1330, 28, F.mono, 800, 'middle', 23.55, 26.95);
+  const st = addStamp(g, 'ambush', 'AMBUSH', { size: 100, color: C.red, border: 10 }, 23.72, 26.95, 760, 620, 8);
+  SHAKES.push([23.72, 20, 0.36]); FLASHES.push([23.72, 0.32]);
+
+  const cap = addCaption(g, 'ambush', [
+    [['The final spark:', C.yellow]],
+    [['an ambush on Defense Secretary ', C.cream], ['Enrile.', C.yellow]],
+  ], 'The final spark: an ambush on Defense Secretary Enrile.', 22.06, 26.90, 1640, 40);
+
+  return (t) => {
+    charsPop(hd, t, 22.06, 0.025, 0.34);
+    popIn(dt, t, 22.1, 860, 430, 0, 1, 30, 0.35);
+    popIn(burst, t, 23.65, 540, 1000, Math.sin(t * 2) * 3, 1, 150, 0.35);
+    const cp = seg(t, 23.35, 24.0);
+    if (t < 23.35) { op(car, 0); }
+    else { op(car, 1); tf(car, lerp(-260, 540, E.out(cp)) + 8 * Math.sin(t * 30) * Math.exp(-Math.max(0, t - 23.7) * 4), 1010, 1, -4, 1); }
+    popIn(plate, t, 23.45, 540, 1310, 0, 1, 80, 0.42);
+    stampAnim(st, t, 23.72, 760, 620, 8);
+    zoom(g, 1 + 0.055 * E.io(seg(t, 22.1, 26.8)));
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S6: one day before ----------
+scene(CUT[5], CUT[6], 'date', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.blue, step: 24, angle: 15, f: radial(900, 420, 700, 1.4), maxK: 0.62 });
+  halftone(g, { color: C.pink, step: 24, angle: 65, f: edge(1450, 1.7), maxK: 0.54 }).setAttribute('class', 'mul');
+  const hs = fitSize('THE DATE PROBLEM', 940, F.slab, 98, 400);
+  const hd = chars(g, 'THE DATE PROBLEM', { x: 64, y: 274, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  regText('date-h', 'THE DATE PROBLEM', 64, 274, hs, F.slab, 400, 'start', 27.01 + 0.025 * 16 + 0.34, 32.32);
+
+  function row(y, date, label, col, tIn, id) {
+    const rg = el('g', {}, g);
+    rect(rg, -460, -95, 920, 190, { rx: 16, fill: C.cream, stroke: C.navy, 'stroke-width': 8 });
+    rect(rg, -460, -95, 270, 190, { rx: 16, fill: col, stroke: C.navy, 'stroke-width': 8 });
+    txt(rg, date, { x: -325, y: 26, 'font-size': 66, 'font-family': F.bagel, fill: C.navy, 'text-anchor': 'middle' });
+    txt(rg, label, { x: -155, y: -8, 'font-size': 36, 'font-family': F.slab, fill: C.navy });
+    txt(rg, id, { x: -155, y: 36, 'font-size': 21, 'font-family': F.mono, 'font-weight': 800, fill: C.gray, 'letter-spacing': 1 });
+    regText(`date-lab-${id}`, label, 540 - 155, y - 8, 36, F.slab, 400, 'start', tIn + 0.35, 32.32);
+    return rg;
+  }
+  const r1 = row(480, '21 SEP', 'PROCLAMATION SIGNED', C.yellow, 27.25, '01');
+  const r2 = row(760, '22 SEP', 'ENRILE AMBUSH', C.pink, 28.9, '02');
+  const r3 = row(1040, '23 SEP', 'ANNOUNCED', C.blue, 29.75, '03');
+  // arrow 21 -> 22
+  const arrow = el('g', {}, g);
+  const defs = el('defs', {}, arrow);
+  const marker = el('marker', { id: 'arr', markerWidth: 10, markerHeight: 10, refX: 5, refY: 5, orient: 'auto' }, defs);
+  el('path', { d: 'M0 0 L10 5 L0 10 Z', fill: C.red }, marker);
+  path(arrow, 'M360 600 C410 640 400 680 370 710', { fill: 'none', stroke: C.red, 'stroke-width': 9, 'stroke-linecap': 'round', 'marker-end': 'url(#arr)' });
+  const st = addStamp(g, 'date', 'SIGNED FIRST', { size: 86, color: C.red, border: 9 }, 29.55, 32.32, 720, 1230, -6);
+  SHAKES.push([29.55, 14, 0.3]); FLASHES.push([29.55, 0.25]);
+
+  const cap = addCaption(g, 'date', [
+    [['But Marcos had already signed', C.cream]],
+    [['the proclamation ', C.cream], ['the day before.', C.yellow]],
+  ], 'But Marcos had already signed the proclamation the day before.', 27.01, 32.26, 1640, 42);
+
+  return (t) => {
+    charsPop(hd, t, 27.01, 0.025, 0.34);
+    popIn(r1, t, 27.35, 540, 480, -0.6, 1, 100, 0.4);
+    popIn(r2, t, 28.95, 540, 760, 0.6, 1, 100, 0.4);
+    popIn(r3, t, 29.75, 540, 1040, -0.4, 1, 100, 0.4);
+    op(arrow, seg(t, 29.1, 29.4));
+    stampAnim(st, t, 29.55, 720, 1230, -6);
+    zoom(g, 1 + 0.035 * E.io(seg(t, 27.05, 32.25)));
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S7: the promise ----------
+scene(CUT[6], CUT[7], 'promise', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.yellow, step: 24, angle: 20, f: radial(540, 960, 820, 1.3), maxK: 0.66 });
+  halftone(g, { color: C.pink, step: 24, angle: 65, f: edge(1450, 1.7), maxK: 0.54 }).setAttribute('class', 'mul');
+  const hs = fitSize('THE PROMISE', 900, F.slab, 108, 400);
+  const hd = chars(g, 'THE PROMISE', { x: 64, y: 276, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.yellow, dx: 8, dy: 8 } });
+  regText('prom-h', 'THE PROMISE', 64, 276, hs, F.slab, 400, 'start', 32.39 + 0.025 * 11 + 0.34, 37.56);
+
+  // folder
+  const fg = el('g', {}, g);
+  folder(fg, 940, 1050, C.yellow, C.navy, 10);
+  rect(fg, -350, -455, 700, 82, { rx: 10, fill: C.cream, stroke: C.navy, 'stroke-width': 6 });
+  txt(fg, 'PROGRAM FOR A NEW SOCIETY', { x: 0, y: -399, 'font-size': 29, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle', 'letter-spacing': 1 });
+  regText('prom-folder', 'PROGRAM FOR A NEW SOCIETY', 540, 960 - 399, 29, F.mono, 800, 'middle', 32.55, 37.56);
+
+  function tab(y, title, sub, col, tIn, iconFn, id) {
+    const tg = el('g', {}, g);
+    rect(tg, -420, -95, 840, 190, { rx: 14, fill: C.cream, stroke: C.navy, 'stroke-width': 8 });
+    rect(tg, -420, -95, 190, 190, { rx: 14, fill: col, stroke: C.navy, 'stroke-width': 8 });
+    iconFn(tg, -325, 0);
+    const ts = fitSize(title, 560, F.slab, 46, 400);
+    txt(tg, title, { x: -190, y: -4, 'font-size': ts, 'font-family': F.slab, fill: C.navy });
+    txt(tg, sub, { x: -188, y: 42, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: C.gray, 'letter-spacing': 1 });
+    regText(`prom-${id}`, title, 540 - 190, y - 4, ts, F.slab, 400, 'start', tIn + 0.35, 37.56);
+    return tg;
+  }
+  const tab1 = tab(730, 'LAND REFORM', 'PROMISE 01', C.mint, 33.35, (ig, x, y) => {
+    line(ig, x, y + 46, x, y - 12, { stroke: C.navy, 'stroke-width': 8, 'stroke-linecap': 'round' });
+    path(ig, `M${x} ${y - 6} C${x - 50} ${y - 16} ${x - 52} ${y - 62} ${x - 10} ${y - 58} C${x - 8} ${y - 24} ${x - 4} ${y - 8} ${x} ${y - 6}Z`, { fill: C.navy });
+    path(ig, `M${x} ${y + 8} C${x + 50} ${y} ${x + 58} ${y - 40} ${x + 18} ${y - 42} C${x + 14} ${y - 12} ${x + 8} ${y + 4} ${x} ${y + 8}Z`, { fill: C.navy });
+  }, '01');
+  const tab2 = tab(970, "CLEANER GOV'T", 'PROMISE 02', C.pink, 34.1, (ig, x, y) => {
+    line(ig, x - 38, y - 40, x + 18, y + 28, { stroke: C.navy, 'stroke-width': 10, 'stroke-linecap': 'round' });
+    path(ig, `M${x + 8} ${y + 10} L${x + 56} ${y + 46} L${x + 32} ${y + 52} L${x + 4} ${y + 28}Z`, { fill: C.navy });
+    line(ig, x - 48, y - 48, x - 10, y - 62, { stroke: C.navy, 'stroke-width': 8, 'stroke-linecap': 'round' });
+  }, '02');
+  const tab3 = tab(1210, 'A NEW SOCIETY', 'PROMISE 03', C.blue, 34.65, (ig, x, y) => {
+    starIcon(ig, x, y, 50, C.yellow, C.navy, 6, 0.45, 10);
+    circle(ig, x, y, 14, { fill: C.navy });
+  }, '03');
+  const st = addStamp(g, 'promise', 'PROMISED', { size: 86, color: C.red, border: 9 }, 32.42, 37.56, 780, 1400, -7);
+  SHAKES.push([32.42, 12, 0.28]);
+
+  const cap = addCaption(g, 'promise', [
+    [['He promises ', C.cream], ['land reform,', C.yellow]],
+    [['cleaner government, ', C.cream], ['a New Society.', C.yellow]],
+  ], 'He promises land reform, cleaner government, a New Society.', 32.39, 37.50, 1640, 40);
+
+  return (t) => {
+    charsPop(hd, t, 32.39, 0.025, 0.34);
+    popIn(fg, t, 32.45, 540, 960, 2, 1, 140, 0.5);
+    popIn(tab1, t, 33.35, 540, 730, -0.7, 1, 100, 0.4);
+    popIn(tab2, t, 34.1, 540, 970, 0.6, 1, 100, 0.4);
+    popIn(tab3, t, 34.65, 540, 1210, -0.4, 1, 100, 0.4);
+    stampAnim(st, t, 32.42, 780, 1400, -7);
+    zoom(g, 1 + 0.04 * E.io(seg(t, 32.42, 37.5)));
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S8: counter-file ----------
+scene(CUT[7], CUT[8], 'counter', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.blue, step: 24, angle: 15, f: radial(80, 300, 700, 1.4), maxK: 0.62 });
+  halftone(g, { color: C.pink, step: 24, angle: 70, f: edge(1450, 1.7), maxK: 0.55 }).setAttribute('class', 'mul');
+  const hs = fitSize('THE COUNTER-FILE', 920, F.slab, 92, 400);
+  const hd = chars(g, 'THE COUNTER-FILE', { x: 64, y: 276, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  regText('cnt-h', 'THE COUNTER-FILE', 64, 276, hs, F.slab, 400, 'start', 37.63 + 0.025 * 16 + 0.34, 43.08);
+
+  const page = el('g', {}, g);
+  rect(page, -460, -520, 920, 1040, { rx: 8, fill: C.cream, stroke: C.navy, 'stroke-width': 9 });
+  rect(page, -460, -520, 920, 96, { fill: C.navy });
+  txt(page, 'COUNTER-FILE · WHAT CRITICS SAW', { x: 0, y: -457, 'font-size': 28, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 1 });
+  regText('cnt-file', 'COUNTER-FILE · WHAT CRITICS SAW', 540, 503, 28, F.mono, 800, 'middle', 37.68, 43.08);
+
+  const rows = [
+    { y: -250, txt: 'KEEP POWER', col: C.blue, tRev: 39.5, id: '01' },
+    { y: -10, txt: 'SHUT CONGRESS', col: C.pink, tRev: 40.32, id: '02' },
+    { y: 230, txt: 'JAIL RIVALS', col: C.red, tRev: 40.05, id: '03' },
+  ];
+  rows.forEach((r, i) => {
+    rect(page, -380, r.y - 78, 760, 156, { rx: 10, fill: C.paper, stroke: C.navy, 'stroke-width': 5 });
+    txt(page, r.id, { x: -334, y: r.y - 38, 'font-size': 26, 'font-family': F.mono, 'font-weight': 800, fill: C.gray });
+    txt(page, r.txt, { x: -290, y: r.y + 24, 'font-size': 64, 'font-family': F.slab, fill: C.navy });
+    r.bar = rect(page, -380, r.y - 78, 760, 156, { rx: 10, fill: C.navy });
+    // halftone dots on bar
+    r.dots = el('g', { class: 'mul' }, r.bar);
+    regText(`cnt-${r.id}`, r.txt, 540 - 290, 960 + r.y + 24, 64, F.slab, 400, 'start', r.tRev + 0.4, 43.08);
+  });
+  const st = addStamp(g, 'counter', 'COVER-UP?', { size: 96, color: C.red, border: 10 }, 38.8, 43.08, 650, 1410, 7);
+  SHAKES.push([38.8, 16, 0.32]); FLASHES.push([38.8, 0.25]);
+
+  const cap = addCaption(g, 'counter', [
+    [['Critics see ', C.cream], ['another aim:', C.yellow]],
+    [['keep power, shut Congress, ', C.cream], ['jail rivals.', C.yellow]],
+  ], 'Critics see another aim: keep power, shut Congress, jail rivals.', 37.63, 43.02, 1640, 40);
+
+  return (t) => {
+    charsPop(hd, t, 37.63, 0.024, 0.34);
+    popIn(page, t, 37.7, 540, 960, 0.5, 1, 110, 0.45);
+    zoom(g, 1 + 0.035 * E.io(seg(t, 37.7, 43.0)));
+    rows.forEach((r) => {
+      const p = E.io(seg(t, r.tRev, r.tRev + 0.42));
+      // bar shrinks to the right / peels off
+      const barX = -380 + 760 * p;
+      r.bar.setAttribute('x', barX.toFixed(1));
+      r.bar.setAttribute('width', (760 * (1 - p)).toFixed(1));
+      op(r.bar, 1 - seg(t, r.tRev + 0.35, r.tRev + 0.46));
+      r.bar.setAttribute('transform', `translate(0 ${(-28 * p).toFixed(1)}) rotate(${(-2 * p).toFixed(2)} ${-380 + barX} ${r.y})`);
+    });
+    stampAnim(st, t, 38.8, 650, 1410, 7);
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S9: the twist / retraction ----------
+scene(CUT[8], CUT[9], 'twist', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.red, step: 24, angle: 20, f: radial(960, 360, 720, 1.5), maxK: 0.62 });
+  halftone(g, { color: C.blue, step: 24, angle: 65, f: edge(1450, 1.7), maxK: 0.55 }).setAttribute('class', 'mul');
+  const hs = fitSize('THE TWIST', 900, F.slab, 110, 400);
+  const hd = chars(g, 'THE TWIST', { x: 64, y: 278, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  regText('tw-h', 'THE TWIST', 64, 278, hs, F.slab, 400, 'start', 43.15 + 0.025 * 9 + 0.34, 48.18);
+
+  // card A 1986 staged
+  const ca = el('g', {}, g);
+  rect(ca, -450, -165, 900, 330, { rx: 18, fill: C.cream, stroke: C.navy, 'stroke-width': 9 });
+  rect(ca, -450, -165, 190, 330, { rx: 18, fill: C.red, stroke: C.navy, 'stroke-width': 9 });
+  txt(ca, '1986', { x: -355, y: 18, 'font-size': 54, 'font-family': F.bagel, fill: C.cream, 'text-anchor': 'middle' });
+  txt(ca, 'ENRILE', { x: 40, y: -68, 'font-size': 54, 'font-family': F.slab, fill: C.navy, 'text-anchor': 'middle' });
+  txt(ca, 'SAYS THE AMBUSH', { x: 40, y: -12, 'font-size': 29, 'font-family': F.mono, 'font-weight': 800, fill: C.gray, 'text-anchor': 'middle' });
+  txt(ca, 'WAS STAGED', { x: 40, y: 66, 'font-size': 64, 'font-family': F.slab, fill: C.red, 'text-anchor': 'middle' });
+  regText('tw-a1', 'ENRILE', 580, 540 - 68, 54, F.slab, 400, 'middle', 43.4, 48.18);
+  regText('tw-a2', 'WAS STAGED', 580, 540 + 66, 64, F.slab, 400, 'middle', 43.4, 48.18);
+  regText('tw-a3', 'SAYS THE AMBUSH', 580, 540 - 12, 29, F.mono, 800, 'middle', 43.4, 48.18);
+
+  // card B later retracted
+  const cb = el('g', {}, g);
+  rect(cb, -450, -165, 900, 330, { rx: 18, fill: C.cream, stroke: C.navy, 'stroke-width': 9 });
+  rect(cb, -450, -165, 190, 330, { rx: 18, fill: C.blue, stroke: C.navy, 'stroke-width': 9 });
+  txt(cb, 'LATER', { x: -355, y: 18, 'font-size': 40, 'font-family': F.slab, fill: C.cream, 'text-anchor': 'middle' });
+  txt(cb, 'HIS ACCOUNT', { x: 40, y: -68, 'font-size': 52, 'font-family': F.slab, fill: C.navy, 'text-anchor': 'middle' });
+  txt(cb, 'CHANGED AGAIN', { x: 40, y: -12, 'font-size': 29, 'font-family': F.mono, 'font-weight': 800, fill: C.gray, 'text-anchor': 'middle' });
+  txt(cb, 'RETRACTED', { x: 40, y: 66, 'font-size': 64, 'font-family': F.slab, fill: C.blue, 'text-anchor': 'middle' });
+  regText('tw-b1', 'HIS ACCOUNT', 580, 1340 - 68, 52, F.slab, 400, 'middle', 43.4, 48.18);
+  regText('tw-b2', 'RETRACTED', 580, 1340 + 66, 64, F.slab, 400, 'middle', 43.4, 48.18);
+  regText('tw-b3', 'CHANGED AGAIN', 580, 1340 - 12, 29, F.mono, 800, 'middle', 43.4, 48.18);
+
+  // mic icon center? small badges
+  const st = addStamp(g, 'twist', 'STAGED?', { size: 110, color: C.red, border: 11 }, 44.65, 48.18, 770, 760, 9);
+  SHAKES.push([44.65, 18, 0.32]); FLASHES.push([44.65, 0.28]);
+
+  const cap = addCaption(g, 'twist', [
+    [['Enrile later says the ambush ', C.cream], ['was staged,', C.yellow]],
+    [['then ', C.cream], ['retracts it.', C.yellow]],
+  ], 'Enrile later says the ambush was staged, then retracts it.', 43.15, 48.12, 1640, 40);
+
+  return (t) => {
+    charsPop(hd, t, 43.15, 0.025, 0.34);
+    popIn(ca, t, 43.22, 540, 540, -1.4, 1, 110, 0.45);
+    popIn(cb, t, 43.35, 540, 1340, 1.2, 1, 110, 0.45);
+    // highlight pulse on each card at word times, dim the non-active slightly
+    const actA = 1 - 0.12 * seg(t, 45.0, 46.0);
+    op(ca, Math.max(0.82, actA));
+    const actB = seg(t, 46.05, 46.4);
+    op(cb, 1 - 0.2 * (1 - actB));
+    stampAnim(st, t, 44.65, 770, 760, 9);
+    zoom(g, 1 + 0.04 * E.io(seg(t, 43.2, 48.1)));
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S10: aftermath 1981 / 1986 ----------
+scene(CUT[9], CUT[10], 'after', (g) => {
+  bg(g, C.paper);
+  halftone(g, { color: C.yellow, step: 24, angle: 15, f: radial(760, 700, 780, 1.35), maxK: 0.65 });
+  halftone(g, { color: C.blue, step: 24, angle: 70, f: edge(1450, 1.7), maxK: 0.55 }).setAttribute('class', 'mul');
+  const hs = fitSize('THE AFTERMATH', 920, F.slab, 104, 400);
+  const hd = chars(g, 'THE AFTERMATH', { x: 64, y: 276, size: hs, family: F.slab, weight: 400, fill: C.navy, shadow: { fill: C.blue, dx: 8, dy: 8 } });
+  regText('aft-h', 'THE AFTERMATH', 64, 276, hs, F.slab, 400, 'start', 48.26 + 0.025 * 13 + 0.34, 55.65);
+
+  // timeline rail
+  line(g, 150, 470, 150, 1390, { stroke: C.navy, 'stroke-width': 10, 'stroke-linecap': 'round' });
+  circle(g, 150, 470, 22, { fill: C.navy });
+  circle(g, 150, 760, 22, { fill: C.yellow, stroke: C.navy, 'stroke-width': 6 });
+  circle(g, 150, 1210, 22, { fill: C.pink, stroke: C.navy, 'stroke-width': 6 });
+  txt(g, '1972', { x: 204, y: 482, 'font-size': 36, 'font-family': F.mono, 'font-weight': 800, fill: C.gray });
+
+  // 1981 card
+  const y81 = el('g', {}, g);
+  rect(y81, -380, -130, 760, 260, { rx: 18, fill: C.yellow, stroke: C.navy, 'stroke-width': 9 });
+  txt(y81, '1981', { x: -190, y: 46, 'font-size': 132, 'font-family': F.bagel, fill: C.navy, 'text-anchor': 'middle' });
+  txt(y81, 'MARTIAL LAW', { x: 115, y: -38, 'font-size': 34, 'font-family': F.slab, fill: C.navy, 'text-anchor': 'middle' });
+  txt(y81, 'LIFTED', { x: 115, y: 30, 'font-size': 52, 'font-family': F.slab, fill: C.red, 'text-anchor': 'middle' });
+  regText('aft-81', '1981', 350, 696, 132, F.bagel, 400, 'middle', 49.34, 55.65);
+  regText('aft-81l', 'MARTIAL LAW LIFTED', 655, 668, 42, F.slab, 400, 'middle', 49.34, 55.65);
+
+  // 1986 card
+  const y86 = el('g', {}, g);
+  rect(y86, -380, -130, 760, 260, { rx: 18, fill: C.cream, stroke: C.navy, 'stroke-width': 9 });
+  txt(y86, '1986', { x: -190, y: 46, 'font-size': 132, 'font-family': F.bagel, fill: C.pink, 'text-anchor': 'middle' });
+  txt(y86, 'MARCOS', { x: 115, y: -40, 'font-size': 36, 'font-family': F.slab, fill: C.navy, 'text-anchor': 'middle' });
+  txt(y86, 'OUSTED', { x: 115, y: 28, 'font-size': 52, 'font-family': F.slab, fill: C.red, 'text-anchor': 'middle' });
+  regText('aft-86', '1986', 350, 1196, 132, F.bagel, 400, 'middle', 53.12, 55.65);
+  regText('aft-86l', 'MARCOS OUSTED', 655, 1148, 42, F.slab, 400, 'middle', 53.12, 55.65);
+
+  // note strip
+  const note2 = el('g', {}, g);
+  rect(note2, -430, -38, 860, 76, { rx: 10, fill: C.navy });
+  txt(note2, 'LIFTED 1981 · MARCOS OUT 1986', { x: 0, y: 12, 'font-size': 31, 'font-family': F.mono, 'font-weight': 800, fill: C.yellow, 'text-anchor': 'middle' });
+  regText('aft-note', 'LIFTED 1981 · MARCOS OUT 1986', 540, 1450 + 12, 31, F.mono, 800, 'middle', 50.0, 55.65);
+
+  const cap = addCaption(g, 'after', [
+    [['Martial law ended in ', C.cream], ['1981.', C.yellow]],
+    [['Marcos held power until ', C.cream], ['1986.', C.yellow]],
+  ], 'Martial law ended in 1981. Marcos held power until 1986.', 48.26, 55.58, 1640, 40);
+
+  return (t) => {
+    charsPop(hd, t, 48.26, 0.025, 0.34);
+    popIn(note2, t, 48.3, 540, 1460, 0, 1, 60, 0.4);
+    popIn(y81, t, 49.3, 540, 650, -0.8, 1, 130, 0.45);
+    popIn(y86, t, 53.1, 540, 1150, 0.8, 1, 130, 0.45);
+    const sh = lerp(35, -35, E.io(seg(t, 48.3, 55.5)));
+    g.setAttribute('transform', `translate(0 ${sh.toFixed(1)})`);
+    captionAnim(cap.cap, t, cap.capStart);
+  };
+});
+
+// ---------- S11: end card ----------
+scene(CUT[10], DUR, 'endcard', (g) => {
+  bg(g, C.navy);
+  halftone(g, { color: C.yellow, step: 25, angle: 15, f: radial(840, 360, 800, 1.3), maxK: 0.66 });
+  halftone(g, { color: C.pink, step: 25, angle: 70, f: radial(100, 1600, 720, 1.5), maxK: 0.56 }).setAttribute('class', 'mul');
+  const num = chars(g, '1081', { x: 540, y: 1210, size: 390, family: F.bagel, weight: 400, fill: C.night2, anchor: 'middle' });
+  num.g.setAttribute('opacity', 0.72);
+
+  rect(g, 44, 186, 992, 330, { rx: 20, fill: C.navy, stroke: C.yellow, 'stroke-width': 6 });
+  const s1 = fitSize('MARTIAL LAW:', 880, F.slab, 108, 400);
+  const s2 = fitSize('THE JUSTIFICATION', 880, F.slab, 92, 400);
+  const h1 = chars(g, 'MARTIAL LAW:', { x: 84, y: 306, size: s1, family: F.slab, weight: 400, fill: C.cream, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  const h2 = chars(g, 'THE JUSTIFICATION', { x: 84, y: 444, size: s2, family: F.slab, weight: 400, fill: C.yellow, shadow: { fill: C.pink, dx: 8, dy: 8 } });
+  regText('end-h1', 'MARTIAL LAW:', 84, 306, s1, F.slab, 400, 'start', 55.75 + 0.02 * 11 + 0.30, 59.5);
+  regText('end-h2', 'THE JUSTIFICATION', 84, 444, s2, F.slab, 400, 'start', 55.95 + 0.02 * 16 + 0.30, 59.5);
+
+  const fg = el('g', {}, g);
+  folder(fg, 840, 520, C.cream, C.yellow, 9);
+  txt(fg, 'CASE FILE 1081', { x: 0, y: -128, 'font-size': 46, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle', 'letter-spacing': 2 });
+  const st = addStamp(g, 'endcard', 'RESCUE OR RULE?', { size: 90, color: C.red, border: 10 }, 56.3, 59.5, 540, 1090, -6);
+  SHAKES.push([56.3, 16, 0.34]); FLASHES.push([56.3, 0.25]);
+  const mark = el('g', {}, g);
+  txt(mark, 'PHISTORY', { x: 0, y: 0, 'font-size': 52, 'font-family': F.slab, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 8 });
+  rect(mark, -200, 28, 400, 8, { rx: 4, fill: C.yellow });
+  regText('end-mark', 'PHISTORY', 540, 1710, 52, F.slab, 400, 'middle', 55.85, 59.5);
+
+  return (t) => {
+    charsPop(h1, t, 55.75, 0.02, 0.30);
+    charsPop(h2, t, 55.95, 0.02, 0.30);
+    popIn(fg, t, 55.9, 540, 920, -3, 1, 130, 0.45);
+    popIn(mark, t, 55.85, 540, 1710, 0, 1, 40, 0.35);
+    stampAnim(st, t, 56.3, 540, 1090, -6);
+    zoom(g, 1.05 - 0.05 * E.out(seg(t, 55.75, 56.6)));
+  };
+});
+
+// ============================================================
+// HUD + wipes + paper + grain
+// ============================================================
+(function buildHud() {
+  const hudG = el('g', {}, hud);
+  const caseNo = txt(hudG, 'CASE FILE 1081', { x: 60, y: 78, 'font-size': 25, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'letter-spacing': 1 });
+  const chip = el('g', {}, hudG);
+  const chipBg = el('rect', { x: 60, y: 96, height: 44, rx: 7 }, chip);
+  const chipA = txt(chip, '', { x: 74, y: 128, 'font-size': 25, 'font-family': F.mono, 'font-weight': 800 });
+  const chipB = txt(chip, '', { x: 0, y: 128, 'font-size': 25, 'font-family': F.slab });
+  const date = el('g', {}, hudG);
+  const dateBg = el('rect', { x: 756, y: 54, width: 264, height: 56, rx: 10, fill: 'none', 'stroke-width': 4 }, date);
+  const rec = el('circle', { cx: 786, cy: 82, r: 10, fill: C.red }, date);
+  const dateT = txt(date, '', { x: 808, y: 94, 'font-size': 27, 'font-family': F.mono, 'font-weight': 800 });
+  const chips = [
+    [CUT[1], CUT[2], 'EXHIBIT A', 'THE ADDRESS', '23 SEP 1972', false],
+    [CUT[2], CUT[3], 'EXHIBIT B', 'THE PURPOSE', '1935 / 1972', false],
+    [CUT[3], CUT[4], 'EXHIBIT C', 'THE EVIDENCE', '1972', false],
+    [CUT[4], CUT[5], 'EXHIBIT D', 'THE AMBUSH', '22 SEP 1972', true],
+    [CUT[5], CUT[6], 'EXHIBIT E', 'THE DATE PROBLEM', '21–23 SEP 1972', false],
+    [CUT[6], CUT[7], 'EXHIBIT F', 'THE PROMISE', '1972', false],
+    [CUT[7], CUT[8], 'EXHIBIT G', 'THE COUNTER-FILE', '1972', false],
+    [CUT[8], CUT[9], 'EXHIBIT H', 'THE TWIST', '1986 / 2012', false],
+    [CUT[9], CUT[10], 'EXHIBIT I', 'THE AFTERMATH', '1972–1986', false],
+  ];
+  hudUpdate = (t) => {
+    const c = chips.find(c => t >= c[0] && t < c[1]);
+    show(hudG, !!c);
+    if (!c) return;
+    const dark = c[5];
+    const ink = dark ? C.cream : C.navy;
+    caseNo.setAttribute('fill', ink);
+    chipBg.setAttribute('fill', dark ? C.cream : C.navy);
+    chipA.textContent = c[2]; chipA.setAttribute('fill', dark ? C.red : C.yellow);
+    chipB.textContent = c[3]; chipB.setAttribute('fill', dark ? C.navy : C.cream);
+    const wa = measure(c[2], 25, F.mono, 800), wb = measure(c[3], 25, F.slab, 400);
+    chipB.setAttribute('x', 74 + wa + 14);
+    chipBg.setAttribute('width', wa + wb + 44);
+    dateBg.setAttribute('stroke', ink); dateT.setAttribute('fill', ink);
+    dateT.textContent = c[4];
+    const dw = measure(c[4], 27, F.mono, 800);
+    dateBg.setAttribute('width', Math.max(170, dw + 92));
+    dateBg.setAttribute('x', 1020 - Math.max(170, dw + 92));
+    rec.setAttribute('cx', 1020 - Math.max(170, dw + 92) + 30);
+    dateT.setAttribute('x', 1020 - Math.max(170, dw + 92) + 52);
+    op(rec, Math.floor(t * 2) % 2 ? 0.3 : 1);
+    // register visible HUD text per scene for readcheck once
+    if (!hud._reg) hud._reg = new Set();
+    for (const ch of chips) {
+      const key = ch[2] + ch[3];
+      if (!hud._reg.has(key)) {
+        hud._reg.add(key);
+        regText('hud-chip-' + key, ch[2] + ' ' + ch[3], 60, 128, 25, F.mono, 800, 'start', ch[0] + 0.1, ch[1] - 0.1);
+        const wdate = Math.max(170, measure(ch[4], 27, F.mono, 800) + 92);
+        regBox('hud-date-' + key, ch[4], 1020 - wdate + 52, 54 + 8, 1020 - 16, 54 + 48, ch[0] + 0.1, ch[1] - 0.1);
+      }
+    }
+    regText('hud-case', 'CASE FILE 1081', 60, 78, 25, F.mono, 800, 'start', CUT[1] + 0.1, CUT[10] - 0.1);
+  };
+})();
+
+(function buildWipe() {
+  const dotsG = el('g', {}, wipe);
+  const dots = [];
+  const step = 80;
+  for (let y = -80; y <= H + 80; y += step) for (let x = -40; x <= W + 80; x += step) {
+    dots.push({ el: el('circle', { cx: x, cy: y, r: 0 }, dotsG), x, y });
+  }
+  const WIPES = [
+    [CUT[1], C.yellow], [CUT[2], C.pink], [CUT[3], C.blue], [CUT[4], C.red], [CUT[5], C.yellow],
+    [CUT[6], C.pink], [CUT[7], C.navy], [CUT[8], C.yellow], [CUT[9], C.blue], [CUT[10], C.pink],
+  ];
+  wipeUpdate = (t) => {
+    const w = WIPES.find(([b]) => Math.abs(t - b) < 0.22);
+    show(dotsG, !!w);
+    if (!w) return;
+    dotsG.setAttribute('fill', w[1]);
+    const u = (t - w[0] + 0.22) / 0.44;
+    dots.forEach(d => {
+      const delay = (d.x / W * 0.55 + d.y / H * 0.45) * 0.35;
+      const p = clamp((u - delay) / 0.65);
+      d.el.setAttribute('r', (Math.sin(p * Math.PI) * 66).toFixed(1));
+    });
+  };
+})();
+} // end buildAll
+
+function buildPaper() {
+  const cv = document.getElementById('paper'), ctx = cv.getContext('2d');
+  const img = ctx.createImageData(W, H);
+  const r = rng(3);
+  const small = document.createElement('canvas'); small.width = 54; small.height = 96;
+  const sctx = small.getContext('2d'); const sim = sctx.createImageData(54, 96);
+  for (let i = 0; i < sim.data.length; i += 4) { const v = 242 + r() * 13; sim.data[i] = sim.data[i + 1] = sim.data[i + 2] = v; sim.data[i + 3] = 255; }
+  sctx.putImageData(sim, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(small, 0, 0, W, H);
+  const base = ctx.getImageData(0, 0, W, H);
+  for (let i = 0; i < base.data.length; i += 4) {
+    const n = (r() - 0.5) * 26;
+    base.data[i] = clamp(base.data[i] + n, 0, 255);
+    base.data[i + 1] = clamp(base.data[i + 1] + n, 0, 255);
+    base.data[i + 2] = clamp(base.data[i + 2] + n - 4, 0, 255);
+  }
+  ctx.putImageData(base, 0, 0);
+  const gr = ctx.createRadialGradient(W / 2, H / 2, 620, W / 2, H / 2, 1800);
+  gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(120,100,80,0.35)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(140,120,100,0.16)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, 960); ctx.lineTo(W, 962); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(540, 0); ctx.lineTo(542, H); ctx.stroke();
+}
+function drawFx(frame) {
+  const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+  const r = rng(1000 + Math.floor(frame / 2));
+  ctx.fillStyle = 'rgba(255,248,235,0.75)';
+  for (let i = 0; i < 720; i++) { const x = r() * W, y = r() * H, s = 0.6 + r() * 1.8; ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill(); }
+  ctx.fillStyle = 'rgba(29,35,64,0.25)';
+  for (let i = 0; i < 120; i++) { ctx.beginPath(); ctx.arc(r() * W, r() * H, 0.6 + r() * 1.3, 0, 7); ctx.fill(); }
+}
+
+const boilT = document.getElementById('boilT');
+function render(t) {
+  const frame = Math.round(t * FPS);
+  boilT.setAttribute('seed', 1 + (Math.floor(t * 10) % 40));
+  for (const s of scenes) {
+    const on = t >= s.t0 && t < s.t1;
+    show(s.g, on);
+    if (on) s.update(t);
+  }
+  let dx = 0, dy = 0;
+  for (const [t0, a, d] of SHAKES) {
+    if (t >= t0 && t < t0 + d) { const k = 1 - (t - t0) / d; dx += a * k * k * Math.sin(t * 91 + t0); dy += a * k * k * Math.cos(t * 77 + t0 * 3); }
+  }
+  const inGroove = true;
+  const pulse = inGroove ? 1 + 0.005 * Math.exp(-((t % 0.5) / 0.07)) : 1;
+  cam.setAttribute('transform', `translate(${(dx + W / 2 * (1 - pulse)).toFixed(2)} ${(dy + H / 2 * (1 - pulse)).toFixed(2)}) scale(${pulse.toFixed(4)})`);
+  let fl = 0;
+  for (const [f, mx] of FLASHES) if (t >= f && t < f + 0.16) fl = Math.max(fl, mx * Math.pow(1 - (t - f) / 0.16, 2));
+  op(flash, fl);
+  op(fade, seg(t, DUR - 0.55, DUR - 0.05));
+  hudUpdate(t);
+  wipeUpdate(t);
+  drawFx(frame);
+}
+window.TEXTS = (t) => readTexts.filter(x => t >= x.t0 && t <= x.t1).map(x => ({
+  id: x.id, text: x.text, x0: x.x0, y0: x.y0, x1: x.x1, y1: x.y1, ...(x.pass ? { pass: true } : {}),
+}));
+
+async function init() {
+  const all = document.documentElement.innerHTML;
+  const fams = [
+    '400 50px "Alfa Slab One"', '400 50px "Bagel Fat One"',
+    '500 50px "JetBrains Mono"', '800 50px "JetBrains Mono"',
+    '500 50px "Noto Sans"', '900 50px "Noto Sans"',
+  ];
+  const sample = all.replace(/[\x00-\x2f]/g, '') + 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789:.,!?—–·”’';
+  await Promise.all(fams.map(f => document.fonts.load(f, sample)));
+  await document.fonts.ready;
+  buildAll();
+  buildPaper();
+  const q = new URLSearchParams(location.search);
+  // build happens at parse time; ensure initial render after fonts
+  const all2 = document.getElementById('stage').textContent;
+  await Promise.all(fams.map(f => document.fonts.load(f, all2)));
+  await document.fonts.ready;
+  render(parseFloat(q.get('t') || '0'));
+  window.READY = true;
+}
+window.render = render;
+init();
+</script>
+</body>
+</html>

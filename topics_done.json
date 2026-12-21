@@ -8,6 +8,15 @@
    "source": "user-requested topic (not sourced from competitor research)",
    "path": "results/map-shorts/philippines-claim-on-sabah",
    "skill": "map-shorts"
+  },
+  {
+   "id": "marcos-martial-law-justification",
+   "date": "2026-12-21",
+   "title": "What Was Marcos Sr.'s Justification for Martial Law?",
+   "topic": "Ferdinand Marcos Sr.'s justification for declaring martial law in 1972",
+   "source": "user-requested topic (not sourced from competitor research)",
+   "path": "results/lemo-opuscar/marcos-martial-law-justification",
+   "skill": "lemo-opuscar"
   }
  ]
 }

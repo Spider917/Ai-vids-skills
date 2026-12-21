@@ -1,0 +1,65 @@
+[
+ {
+  "id": "l01",
+  "text": "He called it a rescue.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "l02",
+  "text": "September 23, 1972. Marcos announces martial law.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "l03",
+  "text": "He claims one constitutional purpose: save the Republic, reform our society.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "l04",
+  "text": "His evidence: communist insurgency, Mindanao revolt, Manila bombings.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "l05",
+  "text": "The final spark: an ambush on Defense Secretary En-ree-lay.",
+  "asr": "The final spark: an ambush on Defense Secretary Enrile.",
+  "voice": "am_michael",
+  "speed": 0.9
+ },
+ {
+  "id": "l06",
+  "text": "But Marcos had already signed the proclamation the day before.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "l07",
+  "text": "He promises land reform, cleaner government, a New Society.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "l08",
+  "text": "Critics see another aim: keep power, shut Congress, jail rivals.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "l09",
+  "text": "En-ree-lay later says the ambush was staged, then retracts it.",
+  "asr": "Enrile later says the ambush was staged, then retracts it.",
+  "voice": "am_michael",
+  "speed": 0.9
+ },
+ {
+  "id": "l10",
+  "text": "Martial law ended in 1981. Marcos held power until 1986.",
+  "asr": "Marshall law ended in 1981. Marco's held power until 1986.",
+  "voice": "am_michael",
+  "speed": 1.0
+ }
+]

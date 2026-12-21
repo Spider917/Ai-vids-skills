@@ -1,0 +1,9 @@
+# Local tool binaries (installed for local rendering, too large for git)
+tools/ffmpeg/
+tools/uv/
+
+# Generated render intermediates
+results/**/out/
+results/**/stills*/
+results/**/node_modules
+results/**/contact_final.jpg.tmp

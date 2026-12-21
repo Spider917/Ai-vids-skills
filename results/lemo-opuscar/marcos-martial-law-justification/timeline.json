@@ -1,0 +1,98 @@
+{
+ "dur": 59.8,
+ "cuts": [
+  0.0,
+  3.33,
+  9.81,
+  16.02,
+  22.05,
+  27.0,
+  32.38,
+  37.62,
+  43.14,
+  48.25,
+  55.73
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "text": "He called it a rescue.",
+   "start": 0.45,
+   "end": 1.7,
+   "cap_end": 3.15,
+   "need": 2.7
+  },
+  {
+   "id": "l02",
+   "text": "September 23, 1972. Marcos announces martial law.",
+   "start": 3.5,
+   "end": 9.09,
+   "cap_end": 9.69,
+   "need": 4.37
+  },
+  {
+   "id": "l03",
+   "text": "He claims one constitutional purpose: save the Republic, reform our society.",
+   "start": 9.94,
+   "end": 15.2,
+   "cap_end": 15.84,
+   "need": 5.9
+  },
+  {
+   "id": "l04",
+   "text": "His evidence: communist insurgency, Mindanao revolt, Manila bombings.",
+   "start": 16.19,
+   "end": 21.34,
+   "cap_end": 21.93,
+   "need": 5.63
+  },
+  {
+   "id": "l05",
+   "text": "The final spark: an ambush on Defense Secretary Enrile.",
+   "start": 22.18,
+   "end": 26.49,
+   "cap_end": 26.82,
+   "need": 4.63
+  },
+  {
+   "id": "l06",
+   "text": "But Marcos had already signed the proclamation the day before.",
+   "start": 27.17,
+   "end": 30.74,
+   "cap_end": 32.2,
+   "need": 5.03
+  },
+  {
+   "id": "l07",
+   "text": "He promises land reform, cleaner government, a New Society.",
+   "start": 32.55,
+   "end": 36.55,
+   "cap_end": 37.45,
+   "need": 4.9
+  },
+  {
+   "id": "l08",
+   "text": "Critics see another aim: keep power, shut Congress, jail rivals.",
+   "start": 37.8,
+   "end": 42.14,
+   "cap_end": 42.97,
+   "need": 5.17
+  },
+  {
+   "id": "l09",
+   "text": "Enrile later says the ambush was staged, then retracts it.",
+   "start": 43.32,
+   "end": 47.56,
+   "cap_end": 48.08,
+   "need": 4.77
+  },
+  {
+   "id": "l10",
+   "text": "Martial law ended in 1981. Marcos held power until 1986.",
+   "start": 48.43,
+   "end": 55.03,
+   "cap_end": 55.63,
+   "need": 4.63
+  }
+ ]
+}
