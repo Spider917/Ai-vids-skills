@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:04,129
+Compression alone ignites the diesel, firing one, three, four, two.
+

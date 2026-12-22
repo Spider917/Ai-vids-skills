@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lamigo Muffler · Machine Skill</title>
-<meta name="description" content="How a Lamigo four-divider muffler turns a jeepney's exhaust pulses into that loud, crackling lagapak. An interactive, physics-based 3D explainer.">
+<meta name="description" content="How a Lamigo four-divider muffler turns a jeepney's exhaust pulses into that loud, sharp pop. An interactive, physics-based 3D explainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1557,6 +1557,9 @@ BREAK: lift off / over-fuel => unburnt diesel reaches the hot exhaust and ignite
   This is a small honest model, not CFD/FEA or a certified acoustic simulation.
 */
 const { THREE, Lab, MAT, GEO, heatGlow, clamp, lerp, approach, fmt, smoothstep } = window.LabKit
+const SHORT = new URLSearchParams(location.search).get('shot') === 'short'
+if (SHORT) document.documentElement.classList.add('lab-short')
+let shortHzEl = null, shortRpmEl = null
 
 // ---------------------------------------------------------------- solver constants
 const ENG = {
@@ -1614,6 +1617,33 @@ document.head.appendChild(extraCss)
 const scrim = document.createElement('div')
 scrim.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(to left,rgba(243,242,238,0.985) 0%,rgba(243,242,238,0.97) 21%,rgba(243,242,238,0) 32%),linear-gradient(to top,rgba(243,242,238,0.97) 0%,rgba(243,242,238,0) 15%);'
 document.body.appendChild(scrim)
+
+if (SHORT) {
+  scrim.style.background = 'linear-gradient(to bottom,rgba(243,242,238,0.97) 0%,rgba(243,242,238,0.82) 12%,rgba(243,242,238,0) 27%),linear-gradient(to top,rgba(243,242,238,0.98) 0%,rgba(243,242,238,0.9) 11%,rgba(243,242,238,0) 25%)'
+  extraCss.textContent += `
+    .lab-short .lab-side, .lab-short .lab-prompt, .lab-short .lab-pills, .lab-short .lab-modes,
+    .lab-short .lab-how, .lab-short .lab-scale, .lab-short .lab-cursor { display: none !important; }
+    .lab-short .lab-lab { font-size: 19px !important; padding: 4px 9px 5px; border-radius: 3px; line-height: 1.16 !important; max-width: 196px; white-space: normal; }
+    .lab-short .lab-lab small { font-size: .78em !important; }
+    .lab-short .lab-beat { left: 5vw; right: 5vw; bottom: 4.8vh; max-width: none !important; font-size: 42px !important; align-items: flex-start; gap: 0; background: rgba(243,242,238,0.93); padding: 20px 24px 22px; border-radius: 12px; box-shadow: 0 10px 28px rgba(30,20,10,0.10); }
+    .lab-short .lab-beat .n { display: none; }
+    .lab-short .lab-beat > div { display: flex; flex-direction: column; gap: 6px; }
+    .lab-short .lab-beat b { font-weight: 600; line-height: 1.06; letter-spacing: -0.015em; color: #141414; }
+    .lab-short .lab-beat span { font-size: .68em; line-height: 1.25; color: #4c4a45 !important; }
+    #short-head { position: fixed; left: 5vw; right: 5vw; top: 3.7vh; z-index: 4; pointer-events: none; font-family: 'Inter', system-ui, sans-serif; color: #141414; }
+    #short-head .kicker { font-size: 17px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6a6862; }
+    #short-head .title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 76px; line-height: .92; letter-spacing: -0.015em; margin-top: 10px; }
+    #short-head .title em { font-style: italic; color: #6b6964; }
+    #short-head .row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 10px; gap: 16px; }
+    #short-head .sub { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 34px; line-height: 1; color: #66645f; }
+    #short-head .live { flex: none; display: inline-flex; align-items: center; gap: 10px; background: #141414; color: #f3f2ee; border-radius: 999px; padding: 9px 15px 10px; font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    #short-head .live i { width: 9px; height: 9px; border-radius: 50%; background: #f1542f; display: inline-block; }
+  `
+  const sh = document.createElement('div'); sh.id = 'short-head'
+  sh.innerHTML = `<div class="kicker">Jeepney physics · Machine file 07</div><div class="title">The Lamigo <em>Muffler</em></div><div class="row"><div class="sub">Why a jeepney pops</div><div class="live"><i></i><span id="sh-hz">25 Hz</span><span>·</span><span id="sh-rpm">750 rpm</span></div></div>`
+  document.body.appendChild(sh)
+  shortHzEl = sh.querySelector('#sh-hz'); shortRpmEl = sh.querySelector('#sh-rpm')
+}
 
 // ---------------------------------------------------------------- canvas textures (signs / plates)
 function canvasTex(w, h, draw) {
@@ -2135,6 +2165,7 @@ lab.onTick((dt, lab) => {
     ? `<span class="bad">afterfire ${fmt((sim.popEnergy || r.E) / 1000, 2)} kJ · unburnt fuel ignites</span>`
     : `gas ${fmt(r.v, 1)} m/s · flow ${fmt(r.Qhot * 1000, 0)} L/s · ${fmt(r.T - 273, 0)} °C`
   lab.setHero(r.fire, { state: st, sub, bad: sim.broken || p > 0.08 })
+  if (SHORT) { if (shortHzEl) shortHzEl.textContent = `${fmt(r.fire, 0)} Hz`; if (shortRpmEl) shortRpmEl.textContent = `${fmt(sim.rpm, 0)} rpm` }
 })
 
 // ================================================================ FILM
@@ -2180,7 +2211,7 @@ lab.film('main', {
     { t: 28.0, beat: ['07', 'Expand. Turn. Repeat.', 'Each chamber slows the pulse and reflects the wave.'] },
     { t: 31.95, beat: ['08', 'No fibreglass packing.', 'The sharp crack survives.'] },
     { t: 35.25, set: { cut: 0, xray: 0, labels: 0 }, do: (l) => { sim.hideBody = false } },
-    { t: 35.7, beat: ['09', 'The lagapak.', 'Unburnt diesel meets the red-hot exhaust.'] },
+    { t: 35.7, beat: ['09', 'The pop.', 'Unburnt diesel meets the red-hot exhaust.'] },
     { t: 36.55, cursor: { to: 'button:break', dur: 0.9 } },
     { t: 37.95, cursor: { click: true }, do: (l) => l.breakNow() },
     { t: 38.2, cursor: { hide: true } },
@@ -2236,6 +2267,33 @@ lab.render = function (dt) {
   this.renderer.render(this.scene, this.camera)
   this._updateLabels()
   this._updateScale()
+}
+
+// ================================================================ SHORTS (9:16 vertical) FILM
+{
+  const S = (o) => ({ ...V, frameX: 0, ...o })
+  lab.film('short', {
+    len: 52.9,
+    shots: [
+      { t: 0.0, ...S({ az: 82, el: 13, dist: 1.66, target: [0.05, 1.00, 0] }) },
+      { t: 4.15, ...S({ az: 77, el: 12.5, dist: 1.58, target: [0.10, 1.00, 0] }) },
+      { t: 8.15, ...S({ az: 70, el: 12, dist: 1.50, target: [0.15, 1.00, 0] }) },
+      { t: 9.55, ...S({ az: 35, el: 14, dist: 0.62, target: [1.70, 0.93, 0.0] }) },
+      { t: 15.0, ...S({ az: 44, el: 10.5, dist: 0.58, target: [1.72, 0.915, 0.0] }) },
+      { t: 21.85, ...S({ az: 54, el: 12, dist: 0.62, target: [1.72, 0.925, 0.0] }) },
+      { t: 22.78, ...S({ az: 44, el: 14, dist: 1.15, target: [0.30, 0.68, -0.24] }) },
+      { t: 23.55, ...S({ az: 37, el: 12.5, dist: 0.78, target: [-1.02, 0.405, -0.55] }) },
+      { t: 28.0, ...S({ az: 32, el: 10.5, dist: 0.74, target: [-1.02, 0.405, -0.55] }) },
+      { t: 31.95, ...S({ az: 45, el: 14, dist: 0.76, target: [-1.03, 0.405, -0.55] }) },
+      { t: 35.3, ...S({ az: 55, el: 12.5, dist: 0.80, target: [-1.03, 0.405, -0.55] }) },
+      { t: 36.35, ...S({ az: 253, el: 12, dist: 1.55, target: [-0.25, 0.95, -0.10] }) },
+      { t: 40.2, ...S({ az: 249, el: 11, dist: 1.32, target: [-0.50, 0.88, -0.16] }) },
+      { t: 45.3, ...S({ az: 244, el: 10.5, dist: 1.38, target: [-0.42, 0.90, -0.12] }) },
+      { t: 47.0, ...S({ az: 80, el: 13, dist: 1.58, target: [0.10, 1.00, 0] }) },
+      { t: 52.9, ...S({ az: 74, el: 12.5, dist: 1.48, target: [0.12, 1.00, 0] }) },
+    ],
+    events: lab.films.main.events,
+  })
 }
 
 lab.start()

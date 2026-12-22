@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,070
+It ignites.
+
+2
+00:00:01,020 --> 00:00:05,418
+That afterfire is a mini explosion in the pipe, shaped into a chest-thumping crack.
+

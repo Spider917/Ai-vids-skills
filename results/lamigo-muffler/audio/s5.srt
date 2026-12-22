@@ -1,8 +1,0 @@
-1
-00:00:00,100 --> 00:00:03,680
-Four dividers, five chambers, one red-hot pulse.
-
-2
-00:00:03,630 --> 00:00:06,330
-That's how a Lamigo gives the jeepney its voice.
-

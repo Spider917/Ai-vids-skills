@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:06,283
+Under the hood is the Isuzu four B C two: three point three liters, four cylinders, no spark plugs.
+

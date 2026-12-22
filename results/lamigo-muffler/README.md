@@ -7,10 +7,14 @@ A Machine Skill explainer: a stylised 3D jeepney, its Isuzu 4BC2 diesel, and a c
 | File | What it is |
 |---|---|
 | `lamigo-muffler.html` | Self-contained interactive 3D page. Opens from disk (loads Three.js and Google Fonts from the CDN). |
-| `lamigo-muffler.mp4` | 1280×720, 24 fps film with narration, captions, music and SFX (~53 s). |
+| `lamigo-muffler.mp4` | 1280×720, 24 fps landscape film with narration, captions, music and SFX (~53 s). |
+| `lamigo-muffler-shorts.mp4` | 1080×1920, 24 fps vertical Shorts cut of the same film (~53 s). |
+| `lamigo-muffler-shorts-poster.jpg` | Shorts cover frame. |
+| `audio_lines/` | Per-line English narration (MP3 + text + subtitles) used for the revised mix. |
 | `audio/mix.wav` | Final mixed audio bed. |
 | `scripts/record.mjs` | Frame-exact film renderer for this codespace. | |
 | `scripts/audio_build.py` | Procedural diesel/afterfire sound synthesis. |
+| `scripts/render-shorts.sh` / `finalize-shorts.sh` | Segmented 9:16 render and stitch. |
 
 ## The film
 

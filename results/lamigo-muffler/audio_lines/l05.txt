@@ -1,0 +1,1 @@
+At idle, that's twenty-five pulses every second.

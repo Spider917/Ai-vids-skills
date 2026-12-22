@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:03,236
+With no fiberglass packing, the sharp crack survives.
+

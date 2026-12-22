@@ -12,7 +12,7 @@ const root = resolve('/workspaces/Ai-vids-skills')
 const pagePath = 'results/lamigo-muffler/lamigo-muffler.html'
 const W = Number(opt('--w', 1280)), H = Number(opt('--h', 720)), FPS = Number(opt('--fps', 24))
 const OUT = resolve(opt('--out', '/workspaces/Ai-vids-skills/results/lamigo-muffler/out/lamigo-muffler.silent.mp4'))
-const FROM = Number(opt('--from', 0)), TO = Number(opt('--to', -1))
+const FROM = Number(opt('--from', 0)), TO = Number(opt('--to', -1)), SHOT = opt('--shot', 'main')
 const FFMPEG = process.env.FFMPEG || '/workspaces/Ai-vids-skills/tools/ffmpeg/bin/ffmpeg'
 mkdirSync(dirname(OUT), { recursive: true })
 const srv = await serve(root, 0)
@@ -24,7 +24,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })
 page.setDefaultTimeout(240000)
 page.on('pageerror', (e) => console.log('PAGE ERROR', e.message.split('\n')[0]))
-const url = `${srv.url}/${relative(root, resolve(root, pagePath)).split('\\').join('/')}?film=1&shot=main`
+const url = `${srv.url}/${relative(root, resolve(root, pagePath)).split('\\').join('/')}?film=1&shot=${SHOT}`
 console.log('open', url)
 await page.goto(url, { waitUntil: 'load', timeout: 180000 })
 await page.waitForFunction(() => window.__film?.ready && window.__film.loaded(), null, { timeout: 180000, polling: 500 })
