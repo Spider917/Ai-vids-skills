@@ -1,0 +1,22 @@
+CREDITS — "He Started a Revolution With 60 Fighters — on Mao's Birthday" (Phistory)
+
+PICTURE
+- Original Canvas 2D animation coded in index.html / film.js (film_head.js, film_p1.js, film_p2.js, film_p3.js recombined). Characters rendered with the Ricks Clips style character renderer (characters/rick.js from Ricks Clips Style Kit by @caesarscales, MIT / style-kit licence).
+- World/sets, signs, props, effects and backgrounds are original code drawings. New cast designed for this film.
+
+VOICE
+- ElevenLabs v3 TTS, voice: George — Warm, Captivating Storyteller (voice ID JBFqnCBsd6RMkjVDRZzb). Generated in one take from script.txt; silence-tightened and sped to 1.18x with the kit's tighten_voice.py.
+
+MUSIC AND SFX
+- Original score and sound effects synthesized in code in music.py (NumPy; no third-party samples). This is an adaptation from the Ricks rulebook's downloaded-audio preference because the workspace has no local licensed SFX/music library.
+
+TYPOGRAPHY
+- Lilita One — SIL Open Font License 1.1 (Google Fonts; used for captions and display text).
+
+TOOLS / PIPELINE
+- Playwright headless Chromium for frame capture; FFmpeg for encoding and loudness mastering.
+- Ricks Clips Style Kit (tools/ricks-clips-style) — measured style guides, QA tools, captions.py, timing.py, tighten_voice.py, tts.py, character renderer.
+- Lemo-Opuscar toolkit (installed here) used for Python environment/browser support.
+
+LICENCE / DISCLAIMER
+- Factual educational history short. Sources and disputed-figure caveats are documented in FACTS.md and the video description. The video does not glorify political violence or armed struggle.

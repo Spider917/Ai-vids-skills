@@ -1,0 +1,352 @@
+{
+ "duration": 75.197271,
+ "frames30": 2256,
+ "source": "whisper",
+ "segments": [
+  [
+   0.0,
+   2.181646
+  ],
+  [
+   2.421667,
+   3.71475
+  ],
+  [
+   3.889042,
+   5.848854
+  ],
+  [
+   6.088875,
+   8.244271
+  ],
+  [
+   8.484271,
+   9.756792
+  ],
+  [
+   9.996792,
+   11.642667
+  ],
+  [
+   11.831729,
+   12.638583
+  ],
+  [
+   12.85225,
+   13.52175
+  ],
+  [
+   13.76175,
+   16.106896
+  ],
+  [
+   16.346875,
+   18.102875
+  ],
+  [
+   18.342875,
+   19.432292
+  ],
+  [
+   19.589187,
+   20.545188
+  ],
+  [
+   20.785187,
+   22.233042
+  ],
+  [
+   22.473042,
+   24.747854
+  ],
+  [
+   24.987875,
+   25.765771
+  ],
+  [
+   25.991167,
+   27.920292
+  ],
+  [
+   28.160312,
+   29.624437
+  ],
+  [
+   29.864417,
+   32.085417
+  ],
+  [
+   32.325437,
+   34.919021
+  ],
+  [
+   35.159021,
+   37.473875
+  ],
+  [
+   37.713854,
+   38.230354
+  ],
+  [
+   38.470375,
+   39.510104
+  ],
+  [
+   39.729937,
+   41.955271
+  ],
+  [
+   42.195292,
+   42.4525
+  ],
+  [
+   42.692479,
+   43.520208
+  ],
+  [
+   43.760229,
+   45.310604
+  ],
+  [
+   45.550604,
+   46.520479
+  ],
+  [
+   46.745042,
+   47.941604
+  ],
+  [
+   48.181583,
+   49.224396
+  ],
+  [
+   49.464375,
+   51.507062
+  ],
+  [
+   51.747062,
+   52.895229
+  ],
+  [
+   53.135208,
+   54.148187
+  ],
+  [
+   54.3505,
+   55.569187
+  ],
+  [
+   55.800083,
+   58.624104
+  ],
+  [
+   58.864104,
+   61.192062
+  ],
+  [
+   61.432063,
+   62.485208
+  ],
+  [
+   62.725208,
+   66.39
+  ],
+  [
+   66.630021,
+   68.418771
+  ],
+  [
+   68.654729,
+   69.716771
+  ],
+  [
+   69.95675,
+   71.906063
+  ],
+  [
+   72.10375,
+   73.182688
+  ],
+  [
+   73.422687,
+   75.197271
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "On Mao Zedong's birthday in 1968,",
+   "s": 0.0,
+   "e": 1.82
+  },
+  {
+   "text": "a 29 -year -old professor restarted the Philippine Communist movement.",
+   "s": 2.4,
+   "e": 5.58
+  },
+  {
+   "text": "The Partido communist Aung Pilipinas formed in 1930.",
+   "s": 6.06,
+   "e": 9.44
+  },
+  {
+   "text": "Its farmers formed the Hukbalahap to fight Japan,",
+   "s": 9.98,
+   "e": 12.26
+  },
+  {
+   "text": "then rebelled.",
+   "s": 12.88,
+   "e": 13.32
+  },
+  {
+   "text": "Luis Taruk surrendered in 1954.",
+   "s": 13.92,
+   "e": 15.58
+  },
+  {
+   "text": "Jose Maria Ceason broke away.",
+   "s": 16.54,
+   "e": 17.9
+  },
+  {
+   "text": "On December 26,",
+   "s": 18.4,
+   "e": 19.22
+  },
+  {
+   "text": "1968,",
+   "s": 20.26,
+   "e": 20.26
+  },
+  {
+   "text": "Mao's 75th birthday,",
+   "s": 20.76,
+   "e": 22.1
+  },
+  {
+   "text": "he founded a new Communist Party of the Philippines.",
+   "s": 22.48,
+   "e": 24.44
+  },
+  {
+   "text": "Three months later,",
+   "s": 24.96,
+   "e": 25.64
+  },
+  {
+   "text": "with Huk commander Bernabe Buscano,",
+   "s": 25.88,
+   "e": 27.72
+  },
+  {
+   "text": "he launched the new People's Army.",
+   "s": 28.12,
+   "e": 29.48
+  },
+  {
+   "text": "About 60 fighters and 35 guns,",
+   "s": 29.48,
+   "e": 31.8
+  },
+  {
+   "text": "Marcos declared martial law in 1972.",
+   "s": 32.32,
+   "e": 34.46
+  },
+  {
+   "text": "The CPP and NPA went underground and grew.",
+   "s": 35.18,
+   "e": 38.02
+  },
+  {
+   "text": "By 1987,",
+   "s": 38.4,
+   "e": 38.92
+  },
+  {
+   "text": "they peaked at about 25 ,000 fighters.",
+   "s": 39.6,
+   "e": 41.72
+  },
+  {
+   "text": "Wait,",
+   "s": 42.1,
+   "e": 42.26
+  },
+  {
+   "text": "why didn't they win?",
+   "s": 42.54,
+   "e": 43.34
+  },
+  {
+   "text": "A bloody purge killed hundreds.",
+   "s": 43.74,
+   "e": 45.0
+  },
+  {
+   "text": "In the 1990s,",
+   "s": 45.58,
+   "e": 46.56
+  },
+  {
+   "text": "rival factions split.",
+   "s": 46.62,
+   "e": 47.72
+  },
+  {
+   "text": "In 1992,",
+   "s": 48.16,
+   "e": 48.76
+  },
+  {
+   "text": "Manila repealed the Anti -Subversion Act.",
+   "s": 49.44,
+   "e": 51.32
+  },
+  {
+   "text": "Peace talks kept failing.",
+   "s": 51.78,
+   "e": 52.72
+  },
+  {
+   "text": "In 2017,",
+   "s": 53.12,
+   "e": 53.78
+  },
+  {
+   "text": "Duterte ended talks and designated the CPPNPA as terrorist.",
+   "s": 54.24,
+   "e": 58.34
+  },
+  {
+   "text": "Ceason died in exile in 2022.",
+   "s": 58.78,
+   "e": 60.8
+  },
+  {
+   "text": "By 2025,",
+   "s": 61.46,
+   "e": 62.16
+  },
+  {
+   "text": "the government estimated only 780 NPA fighters remained.",
+   "s": 62.66,
+   "e": 66.1
+  },
+  {
+   "text": "The CPP rejected that number and admitted setbacks.",
+   "s": 66.66,
+   "e": 69.3
+  },
+  {
+   "text": "From 60 fighters to 25 ,000 to 780,",
+   "s": 69.98,
+   "e": 72.78
+  },
+  {
+   "text": "the professor's revolution outlived him.",
+   "s": 73.38,
+   "e": 75.04
+  }
+ ]
+}

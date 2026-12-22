@@ -1,31 +1,40 @@
 {
- "done": [
-  {
-   "id": "ms01_sabah_claim",
-   "date": "2026-12-21",
-   "title": "Where Did The Philippines' Claim On Sabah Come From?",
-   "topic": "Origin of the Philippines' claim on Sabah",
-   "source": "user-requested topic (not sourced from competitor research)",
-   "path": "results/map-shorts/philippines-claim-on-sabah",
-   "skill": "map-shorts"
-  },
-  {
-   "id": "marcos-martial-law-justification",
-   "date": "2026-12-21",
-   "title": "What Was Marcos Sr.'s Justification for Martial Law?",
-   "topic": "Ferdinand Marcos Sr.'s justification for declaring martial law in 1972",
-   "source": "user-requested topic (not sourced from competitor research)",
-   "path": "results/lemo-opuscar/marcos-martial-law-justification",
-   "skill": "lemo-opuscar"
-  },
-  {
-   "id": "ricks_time_travel_martial_law",
-   "date": "2026-12-21",
-   "title": "What If You Woke Up On The Day Marcos Declared Martial Law?",
-   "topic": "Time-travel what-if: reacting to the first day of martial law in the Philippines (Sept 23, 1972)",
-   "source": "user-requested topic (not sourced from competitor research)",
-   "path": "results/ricks-clips-style/time-travel-martial-law",
-   "skill": "ricks-clips-style"
-  }
- ]
+  "done": [
+    {
+      "id": "ms01_sabah_claim",
+      "date": "2026-12-21",
+      "title": "Where Did The Philippines' Claim On Sabah Come From?",
+      "topic": "Origin of the Philippines' claim on Sabah",
+      "source": "user-requested topic (not sourced from competitor research)",
+      "path": "results/map-shorts/philippines-claim-on-sabah",
+      "skill": "map-shorts"
+    },
+    {
+      "id": "marcos-martial-law-justification",
+      "date": "2026-12-21",
+      "title": "What Was Marcos Sr.'s Justification for Martial Law?",
+      "topic": "Ferdinand Marcos Sr.'s justification for declaring martial law in 1972",
+      "source": "user-requested topic (not sourced from competitor research)",
+      "path": "results/lemo-opuscar/marcos-martial-law-justification",
+      "skill": "lemo-opuscar"
+    },
+    {
+      "id": "ricks_time_travel_martial_law",
+      "date": "2026-12-21",
+      "title": "What If You Woke Up On The Day Marcos Declared Martial Law?",
+      "topic": "Time-travel what-if: reacting to the first day of martial law in the Philippines (Sept 23, 1972)",
+      "source": "user-requested topic (not sourced from competitor research)",
+      "path": "results/ricks-clips-style/time-travel-martial-law",
+      "skill": "ricks-clips-style"
+    },
+    {
+      "id": "ricks_communist_groups_philippines",
+      "date": "2026-12-22",
+      "title": "He Started a Revolution With 60 Fighters — on Mao's Birthday",
+      "topic": "History of communist groups in the Philippines: PKP (1930), Hukbalahap, CPP (1968), NPA (1969) to the 2025 government estimate",
+      "source": "user-requested topic (not sourced from competitor research)",
+      "path": "results/ricks-clips-style/communist-groups-philippines",
+      "skill": "ricks-clips-style"
+    }
+  ]
 }
