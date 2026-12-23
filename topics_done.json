@@ -35,6 +35,15 @@
       "source": "user-requested topic (not sourced from competitor research)",
       "path": "results/ricks-clips-style/communist-groups-philippines",
       "skill": "ricks-clips-style"
+    },
+    {
+      "id": "machine_lamigo_muffler",
+      "date": "2026-12-22",
+      "title": "Why Does a Jeepney's Lamigo Muffler Pop?",
+      "topic": "How a Lamigo 4-divider jeepney muffler shapes Isuzu 4BC2 diesel exhaust pulses into the 'lagapak' pop",
+      "source": "user-requested topic (not sourced from competitor research)",
+      "path": "results/lamigo-muffler",
+      "skill": "machine-skill"
     }
   ]
 }

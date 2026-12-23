@@ -1,0 +1,22 @@
+Every jeepney ride has a soundtrack — that loud, sharp pop known as the lamigo lagapak. But why does a Lamigo muffler sound like that?
+
+In this cutaway:
+🔧 The Isuzu 4BC2 under the hood: 3,268 cc inline-4 diesel, 102 × 100 mm bore/stroke, no spark plugs, firing order 1-3-4-2.
+💥 Compression ignition: at 750 rpm idle, the engine fires 25 pulses every second.
+🛠️ A representative Lamigo 4-divider: four steel baffles make five chambers with offset ports and no fibreglass packing.
+🔥 Lift off: unburnt diesel meets the red-hot exhaust and ignites — an afterfire that becomes a chest-thumping crack.
+📏 Philippine LTO exhaust-noise threshold cited in coverage: 99 dB, measured at 2,000–2,500 rpm.
+
+⚠️ NOTES: The Lamigo 4-divider internals are a representative model — exact baffle spacing varies by shop build. The physics solver is an engineering-style estimate, not CFD/FEA or a certified acoustic simulation. The 99 dB figure is the LTO exhaust-noise limit cited in Philippine guidance/coverage; compliance also depends on DTI/PS/ICC certification and local rules. This is an independent educational explainer, not affiliated with or endorsed by Lamigo or Isuzu.
+
+📚 SOURCES & NOTES
+• Isuzu 4BC2 specs (3,268 cc, 102 × 100 mm, ~88–90 PS @ 3,500 rpm, 200 Nm @ 2,000 rpm, firing order 1-3-4-2): https://tractorgearbox.com/isuzu_4bc2_engine_specs.html and https://en.wikipedia.org/wiki/List_of_Isuzu_engines
+• Jeepney engine context (Isuzu 4BC2 common in larger conventional jeepneys): Blacksmith Institute & Clean Air Asia, "Alternative Technologies for the Philippine Utility Jeepney" (2016): https://cleanairasia.org/sites/default/files/2021-05/10.%20Alternative%20Technologies%20for%20the%20Philippines%20Utility%20Jeepney%20-%20A%20Cost-Benefit%20Study.pdf ; Bacero & Vergel, UP NCTS: https://ncts.upd.edu.ph/tssp/wp-content/uploads/2018/08/Bacero09.pdf
+• Muffler acoustics (reactive chambers, baffles, packing): Acoustical Society of America, "How does a muffler work?": https://acoustics.org/pressroom/httpdocs/161st/Rong.html ; Potente, "General Design Principles for an Automotive Muffler": https://acoustics.asn.au/conference_proceedings/AAS2005/papers/34.pdf
+• Afterfire (unburnt fuel igniting in a hot exhaust): https://en.wikipedia.org/wiki/Back-fire
+• Lamigo product context (3/4/5/7-divider versions and "lagapak"): https://www.autos1000.com/PH/Dasmari%C3%B1as/280685882869968/Lamigo-muffler-shop
+• LTO 99 dB exhaust-noise threshold: https://www.zigwheels.ph/car-news/heres-how-to-determine-if-a-muffler-is-legal-or-not ; https://www.philstar.com/the-freeman/cebu-news/2026/03/06/2512447/lto-clarifies-rules-use-modified-mufflers
+
+Voice: edge-tts en-PH-JamesNeural. Music: "Bit Bit Loop" by Kevin MacLeod (FreePD, CC0). 3D model, cutaway, solver and SFX made in code with Machine Skill.
+
+#Jeepney #Lamigo #Muffler #HowItWorks #Engineering #Philippines #Shorts

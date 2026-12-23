@@ -1,0 +1,23 @@
+CREDITS — "Why Does a Jeepney's Lamigo Muffler Pop?" (Phistory / Machine Skill)
+
+PICTURE
+- Interactive 3D page, cutaway/flow system, engineering solver, film timeline and Shorts framing built on Machine Skill by AirsupHQ (MIT licence) — page runtime, lab kit and film format in tools/machine-skill.
+- Stylised 3D jeepney, Isuzu 4BC2 diesel and representative Lamigo 4-divider modelled in code in lamigo-muffler.html (Three.js 0.170.0, MIT).
+- Landscape film rendered by scripts/record.mjs and scripts/render-all.sh / finalize.sh; 9:16 Shorts cut rendered by scripts/record.mjs --shot short and scripts/render-shorts.sh / finalize-shorts.sh.
+
+VOICE
+- edge-tts voice en-PH-JamesNeural; per-line English narration in audio_lines/l01–l11 (MP3 + SRT + TXT), assembled into audio/mix.wav.
+
+MUSIC AND SFX
+- Music: "Bit Bit Loop" by Kevin MacLeod, released on FreePD (public domain / CC0), audio/music.mp3.
+- Diesel engine bed and afterfire pops synthesized in code in scripts/audio_build.py (NumPy; no third-party samples).
+
+TYPOGRAPHY
+- Instrument Serif, Inter and JetBrains Mono via Google Fonts — SIL Open Font License 1.1.
+
+TOOLS / PIPELINE
+- Playwright headless Chromium (frame capture), FFmpeg (encoding and muxing), Node.js, Python/NumPy.
+- Machine Skill toolkit (tools/machine-skill).
+
+LICENCE / DISCLAIMER
+- Independent educational engineering explainer. The Lamigo 4-divider internals are a representative model and the solver is an engineering-style estimate, not CFD/FEA or a certified acoustic simulation. Not affiliated with or endorsed by Lamigo Muffler Shop or Isuzu. Sources and caveats are in FACTS.md and the upload pack.
