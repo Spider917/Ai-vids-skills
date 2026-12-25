@@ -1,0 +1,26 @@
+CREDITS — "Why Filipinos Blow Up the Sky on New Year's Eve" (Phistory)
+
+PICTURE
+- Original artwork drawn procedurally in code in index.html (SVG scene graph + Canvas 2D paper/grain overlays): paper texture, halftone fields, church, alarm clock, trader, 2027 calendar character, firecrackers, skyline, fireworks, stamps, title overlay and transitions. No stock images, photos, footage or generated images.
+- Halftone Dossier style methodology from the Lemo-Opuscar style library (official GitHub snapshot) for print-inspired dots, misregistration, stamp slams and dot wipes. This is an original Phistory production with no LemoLab credit or watermark.
+
+VOICE
+- Kokoro offline TTS (kokoro-onnx) via the Lemo-Opuscar core voice tool. Voice: am_michael. Generated from lines.json (15 lines; numbers spelled out for TTS, digits shown in subtitles). Speech-to-text check passed on all 15 lines. No third-party voice recording used.
+
+MUSIC AND SOUND EFFECTS
+- Original score and all sound effects synthesized from scratch in music.py (NumPy + SciPy): kick, snare, clap, hat, bass, pad, marimba-like pluck, pizzicato, snaps, bell, fireworks, honk, pot clang, paper slides, typewriter ticks, pops, whooshes, stamp booms. No samples, loops or third-party recordings.
+
+FONTS (downloaded from Google Fonts into fonts/ + fonts.css; all SIL Open Font License 1.1)
+- Alfa Slab One — JM Type Foundry / Centro Tipo Editorial — OFL 1.1 — headlines
+- Bagel Fat One — Kyungwon Kim (JAMO) — OFL 1.1 — giant numerals / dates
+- JetBrains Mono (weights 500, 800) — JetBrains — OFL 1.1 — HUD, labels, metadata
+- Noto Sans (weights 500, 900) — Adobe / Google — OFL 1.1 — caption bars and stamps
+  OFL text: https://openfontlicense.org
+
+TOOLS
+- Playwright / Chromium headless shell (Apache-2.0) for frame-by-frame capture.
+- FFmpeg (LGPL/GPL) for encoding, concat, loudness normalisation and muxing.
+- Lemo-Opuscar core render/voice/audio tools; see the library's own licences.
+
+LICENCE / DISCLAIMER
+- Independent educational culture/history explainer. Figures are official estimates from the cited sources; local rules and family traditions vary. Not affiliated with any firework brand, manufacturer or government agency. Sources and caveats are in FACTS.md and the upload pack.

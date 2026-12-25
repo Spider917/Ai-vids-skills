@@ -44,6 +44,15 @@
       "source": "user-requested topic (not sourced from competitor research)",
       "path": "results/lamigo-muffler",
       "skill": "machine-skill"
+    },
+    {
+      "id": "new_year_fireworks_philippines",
+      "date": "2026-12-25",
+      "title": "Why Filipinos Blow Up the Sky on New Year's Eve",
+      "topic": "Why Filipinos light fireworks and make noise on New Year's Eve: 1867 Bulacan church-alarm origin, Chinese-rooted belief, DOH injury data, EO 28 and New Year PM2.5",
+      "source": "user-requested topic (not sourced from competitor research)",
+      "path": "results/lemo-opuscar/new-year-fireworks-philippines",
+      "skill": "lemo-opuscar"
     }
   ]
 }

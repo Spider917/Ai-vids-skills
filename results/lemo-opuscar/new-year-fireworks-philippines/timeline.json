@@ -1,0 +1,143 @@
+{
+ "dur": 68.9,
+ "cuts": [
+  0,
+  4.3,
+  7.3,
+  14.48,
+  16.7,
+  21.28,
+  26.8,
+  33.27,
+  35.32,
+  43.55,
+  49.1,
+  52.1,
+  58.0,
+  60.85,
+  63.45,
+  68.9
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Every New Year's Eve, the Philippines tries to blow up the sky.",
+   "start": 0.35,
+   "end": 4.207,
+   "cap_end": 4.25,
+   "need": 4.97
+  },
+  {
+   "id": "l02",
+   "text": "But fireworks here started as a church alarm clock.",
+   "start": 4.427,
+   "end": 7.184,
+   "cap_end": 7.27,
+   "need": 4.37
+  },
+  {
+   "id": "l03",
+   "text": "In 1867, a Bulacan priest taught Valentin Santa Ana to make kwitis — little rockets.",
+   "start": 7.404,
+   "end": 14.413,
+   "cap_end": 14.44,
+   "need": 6.17
+  },
+  {
+   "id": "l04",
+   "text": "They woke villagers for dawn Mass.",
+   "start": 14.563,
+   "end": 16.545,
+   "cap_end": 16.66,
+   "need": 3.43
+  },
+  {
+   "id": "l05",
+   "text": "Santa Maria built them. Bocaue sold them. The country lit up.",
+   "start": 16.785,
+   "end": 21.202,
+   "cap_end": 21.25,
+   "need": 4.9
+  },
+  {
+   "id": "l06",
+   "text": "Chinese traders brought the belief that loud cracks scare away evil spirits and bad luck.",
+   "start": 21.442,
+   "end": 26.644,
+   "cap_end": 26.76,
+   "need": 6.5
+  },
+  {
+   "id": "l07",
+   "text": "So Filipinos honk, bang pots, and light firecrackers — trying to scare the future into being kind.",
+   "start": 26.824,
+   "end": 33.27,
+   "cap_end": 33.24,
+   "need": 6.97
+  },
+  {
+   "id": "l08",
+   "text": "But the noise has a cost.",
+   "start": 33.51,
+   "end": 35.102,
+   "cap_end": 35.29,
+   "need": 2.83
+  },
+  {
+   "id": "l09",
+   "text": "In the 2025 holidays, 655 people were hurt — 351 of them children and teenagers.",
+   "start": 35.38,
+   "end": 43.487,
+   "cap_end": 43.5,
+   "need": 5.9
+  },
+  {
+   "id": "l10",
+   "text": "In 2017, Duterte confined firecrackers to licensed community displays.",
+   "start": 43.727,
+   "end": 49.039,
+   "cap_end": 49.06,
+   "need": 5.63
+  },
+  {
+   "id": "l11",
+   "text": "Every December, the streets still fill with smoke.",
+   "start": 49.219,
+   "end": 51.975,
+   "cap_end": 52.07,
+   "need": 4.37
+  },
+  {
+   "id": "l12",
+   "text": "In Metro Manila, New Year's air pollution hit 104 micrograms per cubic metre —",
+   "start": 52.215,
+   "end": 57.968,
+   "cap_end": 57.95,
+   "need": 5.83
+  },
+  {
+   "id": "l13",
+   "text": "seven times the WHO guideline.",
+   "start": 58.108,
+   "end": 60.763,
+   "cap_end": 60.8,
+   "need": 3.23
+  },
+  {
+   "id": "l14",
+   "text": "Fireworks began as a call to prayer.",
+   "start": 61.003,
+   "end": 63.362,
+   "cap_end": 63.42,
+   "need": 3.5
+  },
+  {
+   "id": "l15",
+   "text": "Now they're a prayer for luck — loud enough to wake the whole country.",
+   "start": 63.522,
+   "end": 67.314,
+   "cap_end": 68.0,
+   "need": 5.3
+  }
+ ]
+}
