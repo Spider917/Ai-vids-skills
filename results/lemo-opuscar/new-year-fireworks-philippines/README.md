@@ -2,23 +2,23 @@
 
 A Lemo-Opuscar **Halftone Dossier** explainer for Phistory: a festive holiday case file that traces Philippine New Year fireworks from an 1867 Bulacan church alarm clock to the 2025–26 injury toll and New Year 2026 air-quality data.
 
-Two language variants share the same artwork, title overlay, score and SFX:
+Two language variants share the same artwork/layout, score and SFX, with every overlay localized:
 
-- **English** — Kokoro `am_michael` narration with burned-in English captions.
-- **Tagalog** — Edge TTS `fil-PH-AngeloNeural` narration with burned-in Tagalog captions (the page switches captions with `?lang=tl`).
+- **English** — Kokoro `am_michael` narration with burned-in English captions and English overlays.
+- **Tagalog** — Edge TTS `fil-PH-AngeloNeural` narration with burned-in Tagalog captions and Tagalog word overlays: title, headlines, HUD, stamps, labels and captions (`?lang=tl`).
 
 ## Deliverables
 
 | File | What it is |
 |---|---|
 | `new-year-fireworks-philippines.mp4` | English variant — 1080×1920, 30 fps, 2,067 frames, 68.9 s; H.264 + AAC 48 kHz stereo; −14.2 LUFS, −1.6 dBTP; Kokoro `am_michael`, burned-in English captions and title overlay. |
-| `new-year-fireworks-philippines-tl.mp4` | Tagalog variant — same picture/timing/title overlay, Edge TTS `fil-PH-AngeloNeural` narration and burned-in Tagalog captions. |
+| `new-year-fireworks-philippines-tl.mp4` | Tagalog variant — same artwork/timing, Edge TTS `fil-PH-AngeloNeural` narration, and Tagalog word overlays + burned-in Tagalog captions. |
 | `subtitles_tl.srt` | Tagalog subtitle sidecar matching the burned-in Tagalog captions. |
 | `upload_tl/` | Tagalog upload pack: `title.txt`, `description.txt`, `tags.txt`, `pinned_comment.txt`, `hashtags.txt`. |
 | `lines_tl.json` / `voice_tl/` | Tagalog script + per-line Edge TTS stems and durations. |
 | `timeline_tl.json` / `make_voice_tl.py` | Tagalog line timings and voice generator. |
 | `poster.jpg` | 1080×1920 English cover frame (title overlay + fireworks). |
-| `poster_tl.jpg` | 1080×1920 Tagalog cover frame (same title overlay + Tagalog caption). |
+| `poster_tl.jpg` | 1080×1920 Tagalog cover frame (Tagalog title overlay + caption). |
 | `contact_final.jpg` | English contact sheet of all 15 scenes for visual QA. |
 | `contact_final_tl.jpg` | Tagalog variant contact sheet. |
 | `subtitles_en.srt` | English subtitle sidecar matching the burned-in captions. |
@@ -45,7 +45,7 @@ Tagalog (`upload_tl/`) — target is the vertical Short (`new-year-fireworks-phi
 
 - **Title:** `Bakit Pinapasabog ng Pilipinas ang Langit sa Bagong Taon? #shorts`
 - **Hashtags:** `#Pilipinas #BagongTaon #Paputok #Kultura #Kasaysayan #HowItWorks #Shorts`
-- Same structure; `poster.jpg` is shared because the artwork and title overlay are identical.
+- Same structure; the Tagalog poster is `poster_tl.jpg`.
 
 ## Rebuild
 

@@ -6,7 +6,7 @@ PICTURE
 
 VOICE
 - Kokoro offline TTS (kokoro-onnx) via the Lemo-Opuscar core voice tool. Voice: am_michael. Generated from lines.json (15 lines; numbers spelled out for TTS, digits shown in subtitles). Speech-to-text check passed on all 15 lines. No third-party voice recording used.
-- Tagalog variant: Microsoft Edge TTS (edge-tts), voice fil-PH-AngeloNeural, generated per line from lines_tl.json and silence-trimmed by make_voice_tl.py into voice_tl/. Shared artwork, title overlay, score and SFX.
+- Tagalog variant: Microsoft Edge TTS (edge-tts), voice fil-PH-AngeloNeural, generated per line from lines_tl.json and silence-trimmed by make_voice_tl.py into voice_tl/. Same artwork, layout, score and SFX; Tagalog word overlays (title, headlines, HUD, stamps, labels) and burned-in Tagalog captions.
 
 MUSIC AND SOUND EFFECTS
 - Original score and all sound effects synthesized from scratch in music.py (NumPy + SciPy): kick, snare, clap, hat, bass, pad, marimba-like pluck, pizzicato, snaps, bell, fireworks, honk, pot clang, paper slides, typewriter ticks, pops, whooshes, stamp booms. No samples, loops or third-party recordings.

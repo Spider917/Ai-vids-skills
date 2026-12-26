@@ -1,6 +1,6 @@
 #!/bin/sh
 # One-command rebuild of the Tagalog variant: voice check -> music -> mix -> srt -> picture -> mux
-# Reuses the shared artwork/title overlay/soundtrack; renders the page with ?lang=tl for Tagalog captions.
+# Reuses the shared artwork/layout/soundtrack; renders the page with ?lang=tl for Tagalog word overlays and captions.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
