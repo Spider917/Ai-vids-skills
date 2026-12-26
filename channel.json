@@ -2,6 +2,23 @@
   "name": "Phistory",
   "handle": "@Ph.istory",
   "watermark": "PHISTORY",
-  "voice": {"engine": "edge", "voice": "en-US-ChristopherNeural", "rate": "+18%"},
-  "competitors": ["@WorldJike", "@GeoGlobeTales", "@GeoLoopog"]
+  "voice": {
+    "engine": "edge",
+    "voice": "en-US-ChristopherNeural",
+    "rate": "+18%"
+  },
+  "competitors": [
+    "@WorldJike",
+    "@GeoGlobeTales",
+    "@GeoLoopog"
+  ],
+  "languages": [
+    "en",
+    "tl"
+  ],
+  "voice_tl": {
+    "engine": "edge",
+    "voice": "fil-PH-AngeloNeural",
+    "rate": "+0%"
+  }
 }

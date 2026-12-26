@@ -13,7 +13,10 @@ except Exception:
     S = None
 
 SR = 48000
-tl = json.load(open(os.path.join(HERE, "timeline.json")))
+TIMELINE = os.environ.get("TIMELINE", "timeline.json")
+VOICE_DIR = os.environ.get("VOICE_DIR", "voice")
+MIX_OUT = os.environ.get("MIX_OUT", os.path.join("out", "mix.wav"))
+tl = json.load(open(os.path.join(HERE, TIMELINE)))
 DUR = tl["dur"]
 N = int(round(DUR * SR))
 
@@ -38,7 +41,7 @@ def rms(x):
 # --- voice track ---
 voice = np.zeros((N, 2), dtype=np.float32)
 for L in tl["lines"]:
-    a, sr = sf.read(os.path.join(HERE, "voice", L["id"] + ".wav"), always_2d=False)
+    a, sr = sf.read(os.path.join(HERE, VOICE_DIR, L["id"] + ".wav"), always_2d=False)
     if a.ndim > 1: a = a.mean(axis=1)
     a = a.astype(np.float32)
     if sr != SR:
@@ -89,6 +92,7 @@ mix[:f] *= np.linspace(0, 1, f)[:, None]
 fo = int(0.8 * SR)
 mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 
-out = os.path.join(HERE, "out", "mix.wav")
+out = os.path.join(HERE, MIX_OUT)
+os.makedirs(os.path.dirname(out), exist_ok=True)
 sf.write(out, mix, SR, subtype="PCM_16")
 print(f"mix ok: {out}  dur={len(mix)/SR:.2f}s  voice_rms={rms(voice[vmask]):.4f}  music_rms={rms(music[mmask]):.4f}  peak={np.max(np.abs(mix)):.3f}")

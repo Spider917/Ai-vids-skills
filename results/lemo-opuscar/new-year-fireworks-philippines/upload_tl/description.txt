@@ -1,0 +1,28 @@
+Tuwing Bisperas ng Bagong Taon, pinapasabog ng Pilipinas ang langit. Pero nagsimula ang paputok dito bilang alarm clock sa simbahan.
+
+Sa holiday case file na ito:
+⏰ 1867: tinuruan ng pari sa Santa Maria, Bulacan si Valentin Sta. Ana na gumawa ng kwitis — maliliit na stick rocket — para gisingin ang mga tao para sa Misa de Gallo.
+🏭 Ginawa sa Santa Maria, ibinebenta sa Bocaue; tinatayang may ~500 pyrotechnic manufacturers/workshops sa Bulacan.
+🧨 Dala ng mga Chinese trader ang paputok at ang paniniwalang nakakataboy ng masamang espiritu at malas ang malakas na ingay. Kaya nagbubusina, nagbabangga ng kaldero, at nagsisindi ng paputok ang mga Pilipino.
+📊 Ang halaga: 655 firework injuries ang naitala ng DOH noong 2025–26 holiday season (Dec 21, 2025–Jan 3, 2026). 351 ang 19 pababa; 19 ang nawalan ng kamay o daliri, 11 sa kanila ay minors.
+📜 2017: inilimita ng EO No. 28 ang paputok sa mga licensed community fireworks display — pero tuwing Disyembre, puno pa rin ng usok ang kalsada.
+🌫️ Bagong Taon 2026 sa Metro Manila: 104 µg/m³ ang 24-hour average PM2.5 — pitong beses ang WHO daily guideline na 15.
+
+⚠️ MGA PAALALA: Ang "2025" sa narration ay tumutukoy sa 2025–26 holiday surveillance period (Dec 21, 2025–Jan 3, 2026) ayon sa DOH noong Jan 3, 2026; maaari pang madagdagan ang bilang. Ang ~500 ay provincial estimate ng pyrotechnic manufacturers/workshops, hindi 500 modernong pabrika. Ang "Chinese trader" ay shorthand para sa mga Chinese merchant at immigrant community na nagdala ng paputok at ng paniniwala; ang 1867 Bulacan story ay ang pinakadokumentadong origin account ng probinsya. Iba-iba ang local rules — may ban sa Davao City since 2002, may licensed community displays sa ilalim ng EO 28. Mapanganib ang paputok; iwan sa mga lisensyadong propesyonal ang displays. Independent educational explainer.
+
+Tagalog voice variant ito ng Phistory video; pareho ang artwork at title overlay, may Tagalog narration at burned-in Tagalog captions. Voice: Microsoft Edge TTS fil-PH-AngeloNeural. Artwork, halftone, score and SFX made in code.
+
+📚 SOURCES & NOTES
+• Bulacan Province, Major Industries — Pyrotechnics (1867 Valentin Sta. Ana, Misa de Gallo, Santa Maria/Bocaue, ~500 manufacturers): https://bulacan.gov.ph/major-industries/
+• U.S. Army, "Ringing in the New Year Safely" (Chinese immigrants brought firecrackers and the belief that noise drives away evil spirits): https://www.army.mil/article/180168/ringing_in_the_new_year_safely
+• Asian Journal, "Jumping at midnight, driving away evil spirits: Filipino traditions to welcome the new year": https://asianjournal.com/magazines/mdwk-magazine/jump-midnight-evil-spirits-filipino-traditions-to-welcome-the-new-year/
+• GMA News, "Fireworks-related injuries hit 655, down 20% from last year" (Jan 3, 2026): https://www.gmanetwork.com/news/topstories/nation/971532/fireworks-related-injuries-down-20/story/
+• Philstar, "Over half of the 655 firework injuries involve children" (Jan 3, 2026): https://www.philstar.com/headlines/2026/01/03/2498506/over-half-655-firework-injuries-involve-children
+• Executive Order No. 28, s. 2017 (June 20, 2017), full text: https://lawphil.net/executive/execord/eo2017/eo_28_2017.html
+• Republic Act No. 7183 (1992): https://lawphil.net/statutes/repacts/ra1992/ra_7183_1992.html
+• City Government of Davao, firecracker ban (City Ordinance No. 060-02, 2002): https://davaocity.gov.ph/peace-and-order/dabawenyos-visitors-told-firecrackers-banned-in-davao-city/
+• Manila Observatory, "From Fireworks to Fine Particles: Tracking Metro Manila's Air Quality during the 2026 New Year's Celebration": https://www.observatory.ph/2026/04/20/from-fireworks-to-fine-particles-tracking-metro-manilas-air-quality-during-the-2026-new-years-celebration/
+
+Artwork, halftone, score and SFX made in code. Tagalog voice: edge-tts fil-PH-AngeloNeural. English voice: Kokoro am_michael. Fonts: Alfa Slab One, Bagel Fat One, JetBrains Mono, Noto Sans (OFL).
+
+#Pilipinas #BagongTaon #Paputok #Kultura #Kasaysayan #HowItWorks #Shorts

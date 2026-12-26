@@ -1,0 +1,143 @@
+{
+ "dur": 68.9,
+ "cuts": [
+  0,
+  4.3,
+  7.3,
+  14.48,
+  16.7,
+  21.28,
+  26.8,
+  33.27,
+  35.32,
+  43.55,
+  49.1,
+  52.1,
+  58.0,
+  60.85,
+  63.45,
+  68.9
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Tuwing Bisperas ng Bagong Taon, pinapasabog ng Pilipinas ang langit.",
+   "start": 0.35,
+   "end": 3.969,
+   "cap_end": 4.25,
+   "need": 5.43
+  },
+  {
+   "id": "l02",
+   "text": "Pero nagsimula ito bilang alarm clock sa simbahan.",
+   "start": 4.427,
+   "end": 7.129,
+   "cap_end": 7.27,
+   "need": 4.37
+  },
+  {
+   "id": "l03",
+   "text": "Noong 1867, tinuruan ng pari sa Bulacan si Valentin Santa Ana na gumawa ng kwitis.",
+   "start": 7.404,
+   "end": 14.356,
+   "cap_end": 14.44,
+   "need": 6.03
+  },
+  {
+   "id": "l04",
+   "text": "Panggising ng baryo para sa Misa de Gallo.",
+   "start": 14.563,
+   "end": 16.573,
+   "cap_end": 16.66,
+   "need": 3.83
+  },
+  {
+   "id": "l05",
+   "text": "Gawa sa Santa Maria, binebenta sa Bocaue, umilaw ang bansa.",
+   "start": 16.785,
+   "end": 20.258,
+   "cap_end": 21.25,
+   "need": 4.83
+  },
+  {
+   "id": "l06",
+   "text": "Dala ng Chinese trader ang paniniwalang nakakataboy ng masamang espiritu at malas ang ingay.",
+   "start": 21.442,
+   "end": 26.398,
+   "cap_end": 26.76,
+   "need": 6.77
+  },
+  {
+   "id": "l07",
+   "text": "Kaya nagbubusina, nagbabangga ng kaldero, at nagsisindi ng paputok — para takutin ang kinabukasan nang maging mabait.",
+   "start": 26.824,
+   "end": 33.054,
+   "cap_end": 33.24,
+   "need": 8.23
+  },
+  {
+   "id": "l08",
+   "text": "May kapalit ang ingay.",
+   "start": 33.51,
+   "end": 34.69,
+   "cap_end": 35.29,
+   "need": 2.77
+  },
+  {
+   "id": "l09",
+   "text": "Noong 2025, 655 katao ang nasugatan ng paputok — 351 ay mga bata at teenager.",
+   "start": 35.38,
+   "end": 43.411,
+   "cap_end": 43.5,
+   "need": 5.7
+  },
+  {
+   "id": "l10",
+   "text": "Noong 2017, inilimita ni Duterte ang paputok sa mga licensed community display.",
+   "start": 43.727,
+   "end": 48.9,
+   "cap_end": 49.06,
+   "need": 6.03
+  },
+  {
+   "id": "l11",
+   "text": "Pero tuwing Disyembre, usok pa rin ang kalsada.",
+   "start": 49.219,
+   "end": 51.71,
+   "cap_end": 52.07,
+   "need": 4.17
+  },
+  {
+   "id": "l12",
+   "text": "Sa Metro Manila, umabot sa 104 micrograms per cubic meter ang air pollution sa Bagong Taon —",
+   "start": 52.215,
+   "end": 57.819,
+   "cap_end": 57.95,
+   "need": 6.57
+  },
+  {
+   "id": "l13",
+   "text": "pitong beses ang daily guideline ng WHO.",
+   "start": 58.108,
+   "end": 60.23,
+   "cap_end": 60.8,
+   "need": 3.77
+  },
+  {
+   "id": "l14",
+   "text": "Nagsimula ang paputok bilang tawag sa dasal.",
+   "start": 61.003,
+   "end": 63.293,
+   "cap_end": 63.42,
+   "need": 4.03
+  },
+  {
+   "id": "l15",
+   "text": "Ngayon, dasal na ito para sa suwerte — sapat ang ingay para gisingin ang bansa.",
+   "start": 63.522,
+   "end": 67.806,
+   "cap_end": 68.0,
+   "need": 5.83
+  }
+ ]
+}

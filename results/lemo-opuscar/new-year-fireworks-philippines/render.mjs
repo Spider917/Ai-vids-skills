@@ -6,7 +6,9 @@ import { fileURLToPath } from 'url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const P = (...a) => path.join(DIR, ...a);
-const URL = 'file://' + P('index.html');
+const opt = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
+const LANG = opt('--lang', '');
+const URL = 'file://' + P('index.html') + (LANG ? '?lang=' + LANG : '');
 const FPS = 30, DUR = 68.9, TOTAL = Math.round(FPS * DUR);
 const W = 1080, H = 1920;
 const args = process.argv.slice(2);
@@ -36,7 +38,7 @@ if (mode === 'stills') {
   const outDir = di > 0 ? path.resolve(DIR, args[di + 1]) : P('stills');
   const times = [];
   for (let i = 1; i < args.length; i++) {
-    if (di > 0 && (i === di || i === di + 1)) { if (i === di) i++; continue; }
+    if (args[i].startsWith('--')) { i++; continue; }
     times.push(args[i]);
   }
   fs.mkdirSync(outDir, { recursive: true });

@@ -45,6 +45,7 @@
 const NS = 'http://www.w3.org/2000/svg';
 const W = 1080, H = 1920, FPS = 30, DUR = 68.9;
 window.DUR = DUR;
+const TL = new URLSearchParams(location.search).get('lang') === 'tl';
 const C = {
   paper: '#F4ECDD', cream: '#FFF4E2', navy: '#1D2340', blue: '#2E55D6', pink: '#FF5A87',
   yellow: '#FFC628', red: '#E8384F', night: '#18203F', night2: '#2A3568', mint: '#56C29E', gray: '#8A8174',
@@ -366,10 +367,13 @@ scene(0, CUT[1], 'hook', (g) => {
     bursts.push({ g: b, x, y, ph, R });
   });
 
-  const cap = addCaption(g, 'hook', [
+  const cap = addCaption(g, 'hook', TL ? [
+    [['Tuwing Bisperas ng Bagong Taon,', C.cream]],
+    [['pinapasabog ng Pilipinas ang ', C.cream], ['langit.', C.yellow]],
+  ] : [
     [["Every New Year's Eve,", C.cream]],
     [['the Philippines tries to ', C.cream], ['blow up the sky.', C.yellow]],
-  ], "Every New Year's Eve, the Philippines tries to blow up the sky.", 0.34, 4.25, 1630, 42);
+  ], TL ? "Tuwing Bisperas ng Bagong Taon, pinapasabog ng Pilipinas ang langit." : "Every New Year's Eve, the Philippines tries to blow up the sky.", 0.34, 4.25, 1630, 42);
 
   return (t) => {
     charsPop(h1, t, 0.02, 0.03, 0.36);
@@ -439,10 +443,13 @@ scene(CUT[1], CUT[2], 'alarm', (g) => {
   const st = addStamp(g, 'alarm', 'ALARM', { size: 92, color: C.red, border: 10 }, 5.15, 7.29, 825, 760, 9);
   SHAKES.push([5.15, 14, 0.3]);
 
-  const cap = addCaption(g, 'alarm', [
+  const cap = addCaption(g, 'alarm', TL ? [
+    [['Pero nagsimula ito bilang', C.cream]],
+    [['alarm clock sa ', C.cream], ['simbahan.', C.yellow]],
+  ] : [
     [['But fireworks here started', C.cream]],
     [['as a ', C.cream], ['church alarm clock.', C.yellow]],
-  ], 'But fireworks here started as a church alarm clock.', 4.43, 7.27, 1640, 42);
+  ], TL ? 'Pero nagsimula ito bilang alarm clock sa simbahan.' : 'But fireworks here started as a church alarm clock.', 4.43, 7.27, 1640, 42);
 
   return (t) => {
     charsPop(hd, t, 4.36, 0.025, 0.34);
@@ -535,11 +542,14 @@ scene(CUT[2], CUT[3], 'origin', (g) => {
   const st = addStamp(g, 'origin', '1867', { size: 100, color: C.red, border: 10 }, 8.15, 14.43, 790, 1330, 8);
   SHAKES.push([8.15, 16, 0.32]); FLASHES.push([8.15, 0.22]);
 
-  const cap = addCaption(g, 'origin', [
+  const cap = addCaption(g, 'origin', TL ? [
+    [['Noong 1867, tinuruan ng pari sa Bulacan', C.cream]],
+    [['si Valentin Santa Ana na gumawa ng ', C.cream], ['kwitis.', C.yellow]],
+  ] : [
     [['In 1867, a Bulacan priest taught', C.cream]],
     [['Valentin Santa Ana to make ', C.cream], ['kwitis', C.yellow], [' —', C.cream]],
     [['little rockets.', C.cream]],
-  ], 'In 1867, a Bulacan priest taught Valentin Santa Ana to make kwitis — little rockets.', 7.40, 14.44, 1600, 36);
+  ], TL ? 'Noong 1867, tinuruan ng pari sa Bulacan si Valentin Santa Ana na gumawa ng kwitis.' : 'In 1867, a Bulacan priest taught Valentin Santa Ana to make kwitis — little rockets.', 7.40, 14.44, 1600, TL ? 35 : 36);
 
   return (t) => {
     charsPop(hd, t, 7.34, 0.025, 0.34);
@@ -602,9 +612,11 @@ scene(CUT[3], CUT[4], 'dawn', (g) => {
   rect(stripe, -410, -46, 820, 92, { rx: 14, fill: C.yellow, stroke: C.navy, 'stroke-width': 7 });
   txt(stripe, 'DAWN MASS · THE FIRST ALARM', { x: 0, y: 12, 'font-size': 32, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle', 'letter-spacing': 1 });
 
-  const cap = addCaption(g, 'dawn', [
+  const cap = addCaption(g, 'dawn', TL ? [
+    [['Panggising ng baryo para sa ', C.cream], ['Misa de Gallo.', C.yellow]],
+  ] : [
     [['They woke villagers for ', C.cream], ['dawn Mass.', C.yellow]],
-  ], 'They woke villagers for dawn Mass.', 14.56, 16.66, 1640, 42);
+  ], TL ? 'Panggising ng baryo para sa Misa de Gallo.' : 'They woke villagers for dawn Mass.', 14.56, 16.66, 1640, TL ? 36 : 42);
 
   return (t) => {
     charsPop(hd, t, 14.48, 0.028, 0.34);
@@ -678,10 +690,13 @@ scene(CUT[4], CUT[5], 'industry', (g) => {
   txt(badge, '~500 WORKSHOPS IN BULACAN', { x: 0, y: 12, 'font-size': 34, 'font-family': F.slab, fill: C.yellow, 'text-anchor': 'middle' });
   regText('ind-500', '~500 WORKSHOPS IN BULACAN', 540 - 330, 1340 - 36, 30, F.slab, 400, 'start', 17.55, 21.24);
 
-  const cap = addCaption(g, 'industry', [
+  const cap = addCaption(g, 'industry', TL ? [
+    [['Gawa sa ', C.cream], ['Santa Maria', C.yellow], [', binebenta sa ', C.cream], ['Bocaue', C.yellow], [',', C.cream]],
+    [['umilaw ang ', C.cream], ['bansa.', C.yellow]],
+  ] : [
     [['Santa Maria built them. ', C.cream], ['Bocaue', C.yellow], [' sold them.', C.cream]],
     [['The country ', C.cream], ['lit up.', C.yellow]],
-  ], 'Santa Maria built them. Bocaue sold them. The country lit up.', 16.79, 21.25, 1630, 40);
+  ], TL ? 'Gawa sa Santa Maria, binebenta sa Bocaue, umilaw ang bansa.' : 'Santa Maria built them. Bocaue sold them. The country lit up.', 16.79, 21.25, 1630, TL ? 36 : 40);
 
   return (t) => {
     charsPop(hd, t, 16.72, 0.026, 0.34);
@@ -751,11 +766,15 @@ scene(CUT[5], CUT[6], 'belief', (g) => {
   const st = addStamp(g, 'belief', 'BAD LUCK OUT', { size: 74, color: C.red, border: 9 }, 23.25, 26.75, 690, 1270, -7);
   SHAKES.push([23.25, 15, 0.3]);
 
-  const cap = addCaption(g, 'belief', [
+  const cap = addCaption(g, 'belief', TL ? [
+    [['Dala ng Chinese trader ang paniniwalang', C.cream]],
+    [['nakakataboy ng masamang espiritu at ', C.cream], ['malas', C.yellow]],
+    [['ang ingay.', C.cream]],
+  ] : [
     [['Chinese traders brought the belief', C.cream]],
     [['that loud cracks scare away', C.cream]],
     [['evil spirits and bad luck.', C.yellow]],
-  ], 'Chinese traders brought the belief that loud cracks scare away evil spirits and bad luck.', 21.44, 26.76, 1595, 37);
+  ], TL ? 'Dala ng Chinese trader ang paniniwalang nakakataboy ng masamang espiritu at malas ang ingay.' : 'Chinese traders brought the belief that loud cracks scare away evil spirits and bad luck.', 21.44, 26.76, 1595, TL ? 35 : 37);
 
   return (t) => {
     charsPop(hd, t, 21.36, 0.025, 0.34);
@@ -854,11 +873,15 @@ scene(CUT[6], CUT[7], 'scare', (g) => {
   txt(bubble, 'BE KIND!', { x: 0, y: 20, 'font-size': 64, 'font-family': F.slab, fill: C.red, 'text-anchor': 'middle' });
   regText('sc-kind', 'BE KIND!', 780 - 168, 600 + 20, 64, F.slab, 400, 'start', 29.15, 33.22);
 
-  const cap = addCaption(g, 'scare', [
+  const cap = addCaption(g, 'scare', TL ? [
+    [['Kaya nagbubusina, nagbabangga ng kaldero,', C.cream]],
+    [['at nagsisindi ng paputok — para takutin', C.cream]],
+    [['ang kinabukasan nang maging ', C.cream], ['mabait.', C.yellow]],
+  ] : [
     [['So Filipinos honk, bang pots,', C.cream]],
     [['and light firecrackers — trying to scare', C.cream]],
     [['the future into ', C.cream], ['being kind.', C.yellow]],
-  ], 'So Filipinos honk, bang pots, and light firecrackers — trying to scare the future into being kind.', 26.82, 33.24, 1595, 36);
+  ], TL ? 'Kaya nagbubusina, nagbabangga ng kaldero, at nagsisindi ng paputok — para takutin ang kinabukasan nang maging mabait.' : 'So Filipinos honk, bang pots, and light firecrackers — trying to scare the future into being kind.', 26.82, 33.24, 1595, TL ? 34 : 36);
 
   return (t) => {
     charsPop(hd, t, 26.72, 0.024, 0.34);
@@ -902,9 +925,11 @@ scene(CUT[7], CUT[8], 'cost', (g) => {
   const hd = chars(g, 'THE COST', { x: 540, y: 1030, size: hs, family: F.slab, weight: 400, fill: C.cream, shadow: { fill: C.red, dx: 10, dy: 10 }, anchor: 'middle' });
   regText('cost-h', 'THE COST', 540 - measure('THE COST', hs, F.slab, 400) / 2, 1030, hs, F.slab, 400, 'start', 33.27, 35.30);
 
-  const cap = addCaption(g, 'cost', [
+  const cap = addCaption(g, 'cost', TL ? [
+    [['May kapalit ang ', C.cream], ['ingay.', C.yellow]],
+  ] : [
     [['But the noise has a ', C.cream], ['cost.', C.yellow]],
-  ], 'But the noise has a cost.', 33.51, 35.29, 1640, 44);
+  ], TL ? 'May kapalit ang ingay.' : 'But the noise has a cost.', 33.51, 35.29, 1640, 44);
 
   SHAKES.push([33.3, 20, 0.35]); FLASHES.push([33.3, 0.3]);
 
@@ -958,10 +983,13 @@ scene(CUT[8], CUT[9], 'data', (g) => {
   const st = addStamp(g, 'data', 'PREVENTABLE', { size: 78, color: C.red, border: 9 }, 41.15, 43.50, 760, 1440, -5);
   SHAKES.push([41.15, 14, 0.3]);
 
-  const cap = addCaption(g, 'data', [
+  const cap = addCaption(g, 'data', TL ? [
+    [['Noong 2025, ', C.cream], ['655', C.yellow], [' katao ang nasugatan', C.cream]],
+    [['ng paputok — ', C.cream], ['351', C.yellow], [' ay mga bata at teenager.', C.cream]],
+  ] : [
     [['In the 2025 holidays, ', C.cream], ['655', C.yellow], [' people were hurt —', C.cream]],
     [['351', C.yellow], [' of them children and teenagers.', C.cream]],
-  ], 'In the 2025 holidays, 655 people were hurt — 351 of them children and teenagers.', 35.38, 43.50, 1640, 39);
+  ], TL ? 'Noong 2025, 655 katao ang nasugatan ng paputok — 351 ay mga bata at teenager.' : 'In the 2025 holidays, 655 people were hurt — 351 of them children and teenagers.', 35.38, 43.50, 1640, TL ? 35 : 39);
 
   return (t) => {
     charsPop(hd, t, 35.34, 0.03, 0.32);
@@ -1020,10 +1048,13 @@ scene(CUT[9], CUT[10], 'order', (g) => {
   const st = addStamp(g, 'order', 'LICENSED ONLY', { size: 72, color: C.red, border: 9 }, 45.25, 49.05, 700, 1320, -7);
   SHAKES.push([45.25, 15, 0.3]);
 
-  const cap = addCaption(g, 'order', [
+  const cap = addCaption(g, 'order', TL ? [
+    [['Noong 2017, inilimita ni Duterte ang paputok', C.cream]],
+    [['sa mga ', C.cream], ['licensed community display.', C.yellow]],
+  ] : [
     [['In 2017, Duterte confined firecrackers', C.cream]],
     [['to ', C.cream], ['licensed community displays.', C.yellow]],
-  ], 'In 2017, Duterte confined firecrackers to licensed community displays.', 43.73, 49.06, 1640, 40);
+  ], TL ? 'Noong 2017, inilimita ni Duterte ang paputok sa mga licensed community display.' : 'In 2017, Duterte confined firecrackers to licensed community displays.', 43.73, 49.06, 1640, TL ? 34 : 40);
 
   return (t) => {
     charsPop(hd, t, 43.62, 0.025, 0.34);
@@ -1071,10 +1102,13 @@ scene(CUT[10], CUT[11], 'smoke', (g) => {
   const smokeLbl = el('g', {}, g);
   txt(smokeLbl, 'SMOKE', { x: 760, y: 1140, 'font-size': 58, 'font-family': F.slab, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 4, stroke: C.navy, 'stroke-width': 8, 'paint-order': 'stroke' });
 
-  const cap = addCaption(g, 'smoke', [
+  const cap = addCaption(g, 'smoke', TL ? [
+    [['Pero tuwing Disyembre,', C.cream]],
+    [['usok pa rin ang ', C.cream], ['kalsada.', C.yellow]],
+  ] : [
     [['Every December,', C.cream]],
     [['the streets still fill with ', C.cream], ['smoke.', C.yellow]],
-  ], 'Every December, the streets still fill with smoke.', 49.22, 52.07, 1640, 42);
+  ], TL ? 'Pero tuwing Disyembre, usok pa rin ang kalsada.' : 'Every December, the streets still fill with smoke.', 49.22, 52.07, 1640, 42);
 
   return (t) => {
     charsPop(hd, t, 49.14, 0.026, 0.34);
@@ -1131,10 +1165,14 @@ scene(CUT[11], CUT[12], 'air', (g) => {
   const c1 = smokeCloud(g, 80, 1460, 0.9, C.night2);
   const c2 = smokeCloud(g, 1010, 1460, 0.95, C.night2);
 
-  const cap = addCaption(g, 'air', [
+  const cap = addCaption(g, 'air', TL ? [
+    [['Sa Metro Manila, umabot sa ', C.cream], ['104', C.yellow], [' micrograms', C.cream]],
+    [['per cubic meter ang air pollution', C.cream]],
+    [['sa Bagong Taon —', C.cream]],
+  ] : [
     [['In Metro Manila, New Year\'s air pollution hit', C.cream]],
     [['104', C.yellow], [' micrograms per cubic metre —', C.cream]],
-  ], "In Metro Manila, New Year's air pollution hit 104 micrograms per cubic metre —", 52.22, 57.95, 1620, 38);
+  ], TL ? 'Sa Metro Manila, umabot sa 104 micrograms per cubic meter ang air pollution sa Bagong Taon —' : "In Metro Manila, New Year's air pollution hit 104 micrograms per cubic metre —", 52.22, 57.95, 1620, TL ? 34 : 38);
 
   return (t) => {
     charsPop(hd, t, 52.14, 0.026, 0.34);
@@ -1189,9 +1227,11 @@ scene(CUT[12], CUT[13], 'seven', (g) => {
   regText('seven-man', 'MANILA 104', 150, 1164, 38, F.slab, 400, 'start', 58.1, 60.82);
   txt(g, 'µg/m³ · WHO DAILY GUIDELINE 15', { x: 540, y: 1310, 'font-size': 25, 'font-family': F.mono, 'font-weight': 800, fill: C.navy, 'text-anchor': 'middle', 'letter-spacing': 1 });
 
-  const cap = addCaption(g, 'seven', [
+  const cap = addCaption(g, 'seven', TL ? [
+    [['pitong beses', C.yellow], [' ang daily guideline ng WHO.', C.cream]],
+  ] : [
     [['seven times', C.yellow], [' the WHO guideline.', C.cream]],
-  ], 'seven times the WHO guideline.', 58.11, 60.80, 1640, 44);
+  ], TL ? 'pitong beses ang daily guideline ng WHO.' : 'seven times the WHO guideline.', 58.11, 60.80, 1640, TL ? 36 : 44);
 
   return (t) => {
     charsPop(hd, t, 57.9, 0.025, 0.34);
@@ -1229,9 +1269,11 @@ scene(CUT[13], CUT[14], 'call', (g) => {
   const stars = [[150, 760, 16], [860, 660, 20], [950, 980, 13], [110, 1040, 12], [300, 560, 10]];
   stars.forEach(([x, y, rr]) => starIcon(g, x, y, rr, C.cream, C.navy, 4, 0.42, 8));
 
-  const cap = addCaption(g, 'call', [
+  const cap = addCaption(g, 'call', TL ? [
+    [['Nagsimula ang paputok bilang ', C.cream], ['tawag sa dasal.', C.yellow]],
+  ] : [
     [['Fireworks began as a ', C.cream], ['call to prayer.', C.yellow]],
-  ], 'Fireworks began as a call to prayer.', 61.00, 63.42, 1640, 42);
+  ], TL ? 'Nagsimula ang paputok bilang tawag sa dasal.' : 'Fireworks began as a call to prayer.', 61.00, 63.42, 1640, TL ? 36 : 42);
 
   return (t) => {
     charsPop(hd, t, 60.86, 0.028, 0.34);
@@ -1280,11 +1322,14 @@ scene(CUT[14], DUR, 'finale', (g) => {
     const b = burstArt(g, R, c1, c2, 16);
     bursts.push({ g: b, x, y, ph, R });
   });
-  const cap = addCaption(g, 'finale', [
+  const cap = addCaption(g, 'finale', TL ? [
+    [['Ngayon, ', C.cream], ['dasal na ito para sa suwerte', C.yellow], [' —', C.cream]],
+    [['sapat ang ingay para gisingin ang bansa.', C.cream]],
+  ] : [
     [["Now they're a ", C.cream], ['prayer for luck', C.yellow], [' —', C.cream]],
     [['loud enough to wake', C.cream]],
     [['the whole country.', C.yellow]],
-  ], "Now they're a prayer for luck — loud enough to wake the whole country.", 63.52, 68.05, 1600, 38);
+  ], TL ? 'Ngayon, dasal na ito para sa suwerte — sapat ang ingay para gisingin ang bansa.' : "Now they're a prayer for luck — loud enough to wake the whole country.", 63.52, 68.05, 1600, TL ? 35 : 38);
 
   const mark = el('g', {}, g);
   txt(mark, 'PHISTORY', { x: 0, y: 0, 'font-size': 46, 'font-family': F.slab, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 8 });

@@ -52,7 +52,11 @@
       "topic": "Why Filipinos light fireworks and make noise on New Year's Eve: 1867 Bulacan church-alarm origin, Chinese-rooted belief, DOH injury data, EO 28 and New Year PM2.5",
       "source": "user-requested topic (not sourced from competitor research)",
       "path": "results/lemo-opuscar/new-year-fireworks-philippines",
-      "skill": "lemo-opuscar"
+      "skill": "lemo-opuscar",
+      "languages": [
+        "en",
+        "tl"
+      ]
     }
   ]
 }
